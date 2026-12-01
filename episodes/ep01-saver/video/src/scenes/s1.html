@@ -29,6 +29,7 @@
   <!--@icon id=s1-b1 name=building-2 x=1500 y=762 size=70-->
   <!--@icon id=s1-b2 name=building-2 x=1580 y=762 size=70-->
   <!--@icon id=s1-b3 name=building-2 x=1660 y=762 size=70-->
+  <!--@ring id=s1-r0 x=1420 y=762 r=44--><!--@ring id=s1-r1 x=1500 y=762 r=44--><!--@ring id=s1-r2 x=1580 y=762 r=44--><!--@ring id=s1-r3 x=1660 y=762 r=44-->
   <!--@money id=s1-big x=1260 y=372 text="$0"-->
   <!--@label id=s1-owns x=1260 y=858 text="OWNS: 0" color=#d8d8d8-->
 <!--@/world-->
@@ -56,5 +57,8 @@
   });
   K.swapPill(tl, "#s1-pill", "#s1-pill-a", "#s1-pill-b", T(11, -0.05));    // "stays BROKE"
   tl.to("#s1-saver", { y: 8, duration: 0.4, ease: "power2.out" }, T(12));  // slumps on "broke"
+  [0.45, 1.35, 2.25, 3.15].forEach(function (t, i) { K.ring(tl, "#s1-r" + i, t + 0.32, { to: 1.8 }); });
+  [0.15, 1.15, 2.15, 3.15].forEach(function (t) { K.gesture(tl, "#s1-saver-arm", t - 0.08, 28, 0.12); });
+  K.punch(tl, PUNCH, T(5), 0.02); K.punch(tl, PUNCH, T(12), 0.035);
   K.exit(tl, CAM, BLUR, DUR, 985, 615, 1.15);
 </script>

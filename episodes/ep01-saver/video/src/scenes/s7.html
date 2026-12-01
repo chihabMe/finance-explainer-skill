@@ -13,6 +13,8 @@
     <!--@icon id=s7-b0 name=building-2 x=1180 y=800 size=84--><!--@icon id=s7-b1 name=store x=1300 y=800 size=84--><!--@icon id=s7-b2 name=factory x=1420 y=800 size=84-->
     <!--@icon id=s7-b3 name=building-2 x=1240 y=700 size=84--><!--@icon id=s7-b4 name=store x=1360 y=700 size=84-->
   </g>
+  <g id="s7-ups" fill="none" stroke="#fff" stroke-width="2.2" filter="url(#KP_glow-s)"><g transform="translate(1180 690)"><g id="s7-u0"><circle r="12"/><text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(1260 690)"><g id="s7-u1"><circle r="12"/><text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(1340 690)"><g id="s7-u2"><circle r="12"/><text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(1420 690)"><g id="s7-u3"><circle r="12"/><text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" stroke="none">$</text></g></g></g>
+  <!--@ring id=s7-r0 x=960 y=1000 r=120-->
   <!--@label id=s7-ll x=620 y=920 text="SITTING IN A JAR"-->
   <!--@label id=s7-rl x=1300 y=920 text="SITTING IN COMPANIES" color=#d8d8d8-->
   <!--@pill id=s7-where x=960 y=1000 text="WHERE IT SITS"-->
@@ -32,5 +34,10 @@
   for (var i = 0; i < 5; i++) K.pop(tl, "#s7-b" + i, T(166, 0.05 + i * 0.06), { from: 0.4, impact: true });
   K.rise(tl, "#s7-ll", T(168)); K.rise(tl, "#s7-rl", T(169));
   K.pop(tl, "#s7-where", T(172, -0.1), { impact: true });          // "...was SITTING"
+  K.draw(tl, "#s7-l > rect", T(158, 0.1), 0.45); K.draw(tl, "#s7-r > rect", T(161), 0.45);
+  K.draw(tl, "#s7-jar path, #s7-jar rect", T(166), 0.6);
+  for (var u = 0; u < 4; u++) { var n = Math.floor((DUR - T(167)) / 1.1);
+    tl.fromTo("#s7-u" + u, { y: 0, opacity: 0 }, { y: -160, opacity: 0.9, duration: 0.55, ease: "power1.out", repeat: n, repeatDelay: 0.55, immediateRender: true }, T(167, u * 0.27)); }
+  K.ring(tl, "#s7-r0", T(172, -0.05), { to: 1.6 }); K.punch(tl, PUNCH, T(160), 0.02);
   K.exit(tl, CAM, BLUR, DUR, 960, 640, 0.96);
 </script>

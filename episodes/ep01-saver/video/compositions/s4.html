@@ -75,7 +75,8 @@
 <g id="s4-bk" filter="url(#s4-bokeh)"><circle cx="260" cy="250" r="150" fill="#fff" opacity="0.06"/><circle cx="1650" cy="210" r="190" fill="#fff" opacity="0.055"/><circle cx="1500" cy="880" r="130" fill="#fff" opacity="0.05"/><circle cx="420" cy="900" r="210" fill="#fff" opacity="0.045"/><circle cx="980" cy="120" r="110" fill="#fff" opacity="0.04"/></g><g filter="url(#s4-whip)"><g id="s4-punch"><g id="s4-cam"><rect x="-3000" y="-2000" width="9000" height="5000" fill="url(#s4-dots)"/>
   <line x1="200" y1="820" x2="1720" y2="820" stroke="#4d4d4d" stroke-width="2"/>
   <g transform="translate(960 170)"><g id="s4-moves" class="pill"><rect height="56" fill="#fff" filter="url(#s4-glow-s)"/><text id="s4-moves-a" y="11" text-anchor="middle" font-size="30" font-weight="700" letter-spacing="4.5" fill="#000">MONEY DOESN'T SIT STILL</text></g></g>
-  <g transform="translate(430 820) scale(0.8)"><g id="s4-jar"><g id="s4-jar-coins"></g><path d="M-95 -250 L-95 -18 Q-95 0 -77 0 L77 0 Q95 0 95 -18 L95 -250 Q95 -268 77 -272 L-77 -272 Q-95 -268 -95 -250 Z" fill="#ffffff" fill-opacity="0.03" stroke="#e8e8e8" stroke-width="3" filter="url(#s4-glow-s)" pathLength="1"/><rect x="-78" y="-300" width="156" height="30" rx="8" fill="#0e0e0e" stroke="#e8e8e8" stroke-width="3"/><path d="M-72 -230 L-72 -40" stroke="#fff" stroke-opacity="0.18" stroke-width="10" stroke-linecap="round"/></g></g>
+  <g id="s4-stream" fill="none" stroke="#fff" stroke-width="2.5" filter="url(#s4-glow-s)"><g transform="translate(-160 260)"><g id="s4-f0"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 330)"><g id="s4-f1"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 400)"><g id="s4-f2"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 260)"><g id="s4-f3"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 330)"><g id="s4-f4"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 400)"><g id="s4-f5"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 260)"><g id="s4-f6"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 330)"><g id="s4-f7"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 400)"><g id="s4-f8"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 260)"><g id="s4-f9"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g></g>
+  <g transform="translate(430 820) scale(0.8)"><g id="s4-jar"><g id="s4-jar-coins"></g><path d="M-95 -250 L-95 -18 Q-95 0 -77 0 L77 0 Q95 0 95 -18 L95 -250 Q95 -268 77 -272 L-77 -272 Q-95 -268 -95 -250 Z" fill="#ffffff" fill-opacity="0.03" stroke="#e8e8e8" stroke-width="3" filter="url(#s4-glow-s)" pathLength="1"/><rect x="-78" y="-300" width="156" height="30" rx="8" fill="#0e0e0e" stroke="#e8e8e8" stroke-width="3" pathLength="1"/><path d="M-72 -230 L-72 -40" stroke="#fff" stroke-opacity="0.18" stroke-width="10" stroke-linecap="round" pathLength="1"/></g></g>
   <text id="s4-still" x="430" y="880" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="4.5" fill="#9a9a9a">SITS STILL</text>
   <text id="s4-year" x="1300" y="250" text-anchor="middle" font-size="30" font-weight="700" letter-spacing="4.8" fill="#d8d8d8">YEAR 0</text>
   <g transform="translate(982 332)"><g id="s4-i0"><use href="#s4-ic-milk" width="96" height="96" stroke="#fff" stroke-width="0.600" filter="url(#s4-glow-s)"/></g></g>
@@ -255,7 +256,7 @@ var K = (function () {
   function ring(tl, sel, t, o) {
     o = o || {};
     tl.fromTo(sel, { scale: 0.3, opacity: 0.85, transformOrigin: "50% 50%" },
-      { scale: o.to || 2.0, opacity: 0, transformOrigin: "50% 50%", duration: o.dur || 0.6, ease: "power2.out" }, t);
+      { scale: o.to || 2.0, opacity: 0, transformOrigin: "50% 50%", duration: o.dur || 0.6, ease: "power2.out", immediateRender: false }, t);
   }
   // Camera punch on a key word: a quick 3% zoom that settles (on the punch wrapper, so it stacks with camera moves).
   function punch(tl, sel, t, amt) {
@@ -325,6 +326,14 @@ K.motes(tl,'#s4-motes',DUR,536);
   K.pop(tl, "#s4-bill", T(63));
   tl.fromTo("#s4-bar", { attr: { width: 360 } }, { attr: { width: 250 }, duration: T(69) - T(66), ease: "power1.inOut" }, T(66));   // "BUYS a little less"
   K.pop(tl, "#s4-less", T(69, -0.05), { impact: true });
+  for (var f = 0; f < 10; f++) {
+    tl.fromTo("#s4-f" + f, { x: 0, opacity: 0, rotation: 0, transformOrigin: "50% 50%" }, { x: 2300, opacity: 1, rotation: 360, duration: 1.9, ease: "none" }, T(47, -0.2 + f * 0.17));
+    tl.to("#s4-f" + f, { opacity: 0, duration: 0.2 }, T(47, 1.5 + f * 0.17));
+  }
+  tl.set("#s4-jar", { opacity: 0 }, 0); tl.set("#s4-jar", { opacity: 1 }, 0.1);
+  K.draw(tl, "#s4-jar path, #s4-jar rect", 0.1, 0.8);
+  K.draw(tl, "#s4-bill > rect", T(63), 0.5);
+  K.punch(tl, PUNCH, T(47), 0.025); K.punch(tl, PUNCH, T(66), 0.02);
   K.exit(tl, CAM, BLUR, DUR, 960, 540, 1.04);
 
 window.__timelines['s4']=tl;})();</script></template>

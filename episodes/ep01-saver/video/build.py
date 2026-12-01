@@ -127,8 +127,8 @@ def m_jar(a):
             f'<g id="{a["id"]}-coins"></g>'
             f'<path d="M-95 -250 L-95 -18 Q-95 0 -77 0 L77 0 Q95 0 95 -18 L95 -250 Q95 -268 77 -272 L-77 -272 Q-95 -268 -95 -250 Z" '
             f'fill="#ffffff" fill-opacity="0.03" stroke="#e8e8e8" stroke-width="3" filter="url(#KP_glow-s)" pathLength="1"/>'
-            f'<rect x="-78" y="-300" width="156" height="30" rx="8" fill="#0e0e0e" stroke="#e8e8e8" stroke-width="3"/>'
-            f'<path d="M-72 -230 L-72 -40" stroke="#fff" stroke-opacity="0.18" stroke-width="10" stroke-linecap="round"/></g></g>')
+            f'<rect x="-78" y="-300" width="156" height="30" rx="8" fill="#0e0e0e" stroke="#e8e8e8" stroke-width="3" pathLength="1"/>'
+            f'<path d="M-72 -230 L-72 -40" stroke="#fff" stroke-opacity="0.18" stroke-width="10" stroke-linecap="round" pathLength="1"/></g></g>')
 
 
 WORLD_OPEN = ('<g id="KP_bk" filter="url(#KP_bokeh)">'

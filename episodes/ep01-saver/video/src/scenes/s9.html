@@ -19,6 +19,7 @@
   <g id="s9-lit">
     <!--@icon id=s9-l0 name=building-2 x=1420 y=762 size=70--><!--@icon id=s9-l1 name=store x=1500 y=762 size=70--><!--@icon id=s9-l2 name=factory x=1580 y=762 size=70--><!--@icon id=s9-l3 name=building-2 x=1660 y=762 size=70-->
   </g>
+  <!--@ring id=s9-r0 x=1420 y=762 r=44--><!--@ring id=s9-r1 x=1500 y=762 r=44--><!--@ring id=s9-r2 x=1580 y=762 r=44--><!--@ring id=s9-r3 x=1660 y=762 r=44--><!--@ring id=s9-rf x=1260 y=470 r=200-->
   <!--@money id=s9-big x=1260 y=372 text="$248,310"-->
   <!--@pill id=s9-work x=1260 y=470 text="PUTS EVERY DOLLAR TO WORK"-->
 <!--@/world-->
@@ -40,5 +41,8 @@
     K.pop(tl, "#s9-l" + i, t + 0.3, { impact: true, from: 0.7 });
   });
   K.pop(tl, "#s9-work", T(200, -0.1), { impact: true });
+  [197, 198, 199, 200].forEach(function (w, i) { K.ring(tl, "#s9-r" + i, T(w, 0.25), { to: 1.8 }); });
+  K.ring(tl, "#s9-rf", T(201, 0.1), { to: 1.4, dur: 0.9 }); K.punch(tl, PUNCH, T(201), 0.035);
+  K.gesture(tl, "#s9-saver-arm", T(192), 45, 0.0);
   tl.fromTo("#s9-hero-arm", { rotation: 0, svgOrigin: "0 -64" }, { rotation: -45, svgOrigin: "0 -64", duration: 0.3, ease: "back.out(2)", immediateRender: false }, T(201));
 </script>

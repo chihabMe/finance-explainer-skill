@@ -97,6 +97,7 @@
   <g transform="translate(1465 727)"><g id="s1-b1"><use href="#s1-ic-building-2" width="70" height="70" stroke="#fff" stroke-width="0.823" filter="url(#s1-glow-s)"/></g></g>
   <g transform="translate(1545 727)"><g id="s1-b2"><use href="#s1-ic-building-2" width="70" height="70" stroke="#fff" stroke-width="0.823" filter="url(#s1-glow-s)"/></g></g>
   <g transform="translate(1625 727)"><g id="s1-b3"><use href="#s1-ic-building-2" width="70" height="70" stroke="#fff" stroke-width="0.823" filter="url(#s1-glow-s)"/></g></g>
+  <circle id="s1-r0" class="ring" cx="1420" cy="762" r="44" fill="none" stroke="#fff" stroke-width="3" opacity="0" filter="url(#s1-glow-s)"/><circle id="s1-r1" class="ring" cx="1500" cy="762" r="44" fill="none" stroke="#fff" stroke-width="3" opacity="0" filter="url(#s1-glow-s)"/><circle id="s1-r2" class="ring" cx="1580" cy="762" r="44" fill="none" stroke="#fff" stroke-width="3" opacity="0" filter="url(#s1-glow-s)"/><circle id="s1-r3" class="ring" cx="1660" cy="762" r="44" fill="none" stroke="#fff" stroke-width="3" opacity="0" filter="url(#s1-glow-s)"/>
   <text id="s1-big" x="1260" y="372" text-anchor="middle" font-size="128" font-weight="900" letter-spacing="-2" fill="#fff" filter="url(#s1-glow-m)" style="font-variant-numeric: tabular-nums">$0</text>
   <text id="s1-owns" x="1260" y="858" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="4.5" fill="#d8d8d8">OWNS: 0</text>
 </g></g></g><g id="s1-motes" opacity="0.85" filter="url(#s1-glow-s)"><circle cx="1098" cy="717" r="1.7" fill="#fff"/><circle cx="1287" cy="784" r="1.5" fill="#fff"/><circle cx="1653" cy="310" r="2.0" fill="#fff"/><circle cx="330" cy="149" r="2.1" fill="#fff"/><circle cx="1167" cy="888" r="2.5" fill="#fff"/><circle cx="1683" cy="363" r="1.9" fill="#fff"/><circle cx="722" cy="288" r="1.7" fill="#fff"/><circle cx="1488" cy="305" r="1.9" fill="#fff"/><circle cx="1878" cy="172" r="2.9" fill="#fff"/><circle cx="1818" cy="439" r="1.6" fill="#fff"/><circle cx="718" cy="253" r="1.4" fill="#fff"/><circle cx="1847" cy="393" r="2.5" fill="#fff"/><circle cx="1841" cy="922" r="2.4" fill="#fff"/><circle cx="1372" cy="732" r="2.0" fill="#fff"/><circle cx="166" cy="623" r="1.3" fill="#fff"/><circle cx="616" cy="430" r="2.7" fill="#fff"/><circle cx="981" cy="609" r="2.2" fill="#fff"/><circle cx="874" cy="826" r="2.2" fill="#fff"/><circle cx="1764" cy="453" r="1.3" fill="#fff"/><circle cx="1294" cy="680" r="2.7" fill="#fff"/><circle cx="832" cy="927" r="1.8" fill="#fff"/><circle cx="261" cy="181" r="2.4" fill="#fff"/><circle cx="1733" cy="1007" r="3.1" fill="#fff"/><circle cx="1421" cy="777" r="1.3" fill="#fff"/><circle cx="1446" cy="849" r="2.4" fill="#fff"/><circle cx="88" cy="553" r="1.7" fill="#fff"/><circle cx="1160" cy="181" r="2.2" fill="#fff"/><circle cx="1424" cy="185" r="2.3" fill="#fff"/><circle cx="208" cy="418" r="2.8" fill="#fff"/><circle cx="937" cy="475" r="3.0" fill="#fff"/><circle cx="1813" cy="265" r="1.9" fill="#fff"/><circle cx="1126" cy="504" r="2.8" fill="#fff"/><circle cx="1564" cy="390" r="2.2" fill="#fff"/><circle cx="1574" cy="909" r="2.9" fill="#fff"/><circle cx="1054" cy="637" r="1.9" fill="#fff"/><circle cx="1158" cy="492" r="2.6" fill="#fff"/><circle cx="906" cy="658" r="2.6" fill="#fff"/><circle cx="880" cy="889" r="2.1" fill="#fff"/><circle cx="1003" cy="802" r="2.4" fill="#fff"/><circle cx="671" cy="607" r="2.2" fill="#fff"/><circle cx="1205" cy="282" r="3.2" fill="#fff"/><circle cx="66" cy="529" r="1.4" fill="#fff"/><circle cx="969" cy="1174" r="1.3" fill="#fff"/><circle cx="163" cy="426" r="2.1" fill="#fff"/><circle cx="1012" cy="695" r="2.8" fill="#fff"/><circle cx="842" cy="629" r="3.1" fill="#fff"/></g><rect width="1920" height="1080" fill="url(#s1-vignette)" pointer-events="none"/><rect width="1920" height="1080" filter="url(#s1-grain)" opacity="0.05" pointer-events="none"/>
@@ -260,7 +261,7 @@ var K = (function () {
   function ring(tl, sel, t, o) {
     o = o || {};
     tl.fromTo(sel, { scale: 0.3, opacity: 0.85, transformOrigin: "50% 50%" },
-      { scale: o.to || 2.0, opacity: 0, transformOrigin: "50% 50%", duration: o.dur || 0.6, ease: "power2.out" }, t);
+      { scale: o.to || 2.0, opacity: 0, transformOrigin: "50% 50%", duration: o.dur || 0.6, ease: "power2.out", immediateRender: false }, t);
   }
   // Camera punch on a key word: a quick 3% zoom that settles (on the punch wrapper, so it stacks with camera moves).
   function punch(tl, sel, t, amt) {
@@ -329,6 +330,9 @@ K.motes(tl,'#s1-motes',DUR,999);K.idle(tl,'#s1-saver-idle',DUR,{amp:0.022,period
   });
   K.swapPill(tl, "#s1-pill", "#s1-pill-a", "#s1-pill-b", T(11, -0.05));    // "stays BROKE"
   tl.to("#s1-saver", { y: 8, duration: 0.4, ease: "power2.out" }, T(12));  // slumps on "broke"
+  [0.45, 1.35, 2.25, 3.15].forEach(function (t, i) { K.ring(tl, "#s1-r" + i, t + 0.32, { to: 1.8 }); });
+  [0.15, 1.15, 2.15, 3.15].forEach(function (t) { K.gesture(tl, "#s1-saver-arm", t - 0.08, 28, 0.12); });
+  K.punch(tl, PUNCH, T(5), 0.02); K.punch(tl, PUNCH, T(12), 0.035);
   K.exit(tl, CAM, BLUR, DUR, 985, 615, 1.15);
 
 window.__timelines['s1']=tl;})();</script></template>

@@ -18,6 +18,11 @@
   <text id="s5-buys" x="1440" y="640" text-anchor="middle" font-size="64" font-weight="900" fill="#d8d8d8" style="font-variant-numeric: tabular-nums">$10,000</text>
   <!--@icon id=s5-up name=trending-up x=1225 y=745 size=56 color=#bdbdbd-->
   <!--@label id=s5-infl x=1470 y=756 text="PRICES +3% / YEAR" size=28 color=#bdbdbd-->
+  <text id="s5-pc0" x="1230" y="820" text-anchor="middle" font-size="30" font-weight="900" fill="#d8d8d8" opacity="0">+3%</text><text id="s5-pc1" x="1400" y="820" text-anchor="middle" font-size="30" font-weight="900" fill="#d8d8d8" opacity="0">+3%</text><text id="s5-pc2" x="1570" y="820" text-anchor="middle" font-size="30" font-weight="900" fill="#d8d8d8" opacity="0">+3%</text><text id="s5-pc3" x="1230" y="780" text-anchor="middle" font-size="30" font-weight="900" fill="#d8d8d8" opacity="0">+3%</text><text id="s5-pc4" x="1400" y="780" text-anchor="middle" font-size="30" font-weight="900" fill="#d8d8d8" opacity="0">+3%</text><text id="s5-pc5" x="1570" y="780" text-anchor="middle" font-size="30" font-weight="900" fill="#d8d8d8" opacity="0">+3%</text>
+  <rect x="1300" y="664" width="280" height="12" rx="6" fill="#2a2a2a" id="s5-track"/><rect id="s5-bar" x="1300" y="664" width="280" height="12" rx="6" fill="#d8d8d8"/>
+  <!--@ring id=s5-r0 x=860 y=300 r=60--><!--@ring id=s5-r1 x=860 y=590 r=160-->
+  <g transform="translate(860 560)"><g id="s5-mag"><use href="#KP_ic-search" x="-60" y="-60" width="120" height="120" stroke="#fff" stroke-width="0.48" filter="url(#KP_glow-s)"/></g></g>
+  <g transform="translate(1010 420)"><g id="s5-ok"><circle r="38" fill="#0e0e0e" stroke="#fff" stroke-width="3" filter="url(#KP_glow-s)"/><polyline points="-16,2 -4,14 18,-12" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></g>
   <!--@pill id=s5-pill x=860 y=140 text="NOTHING WAS STOLEN" text2="IT JUST STOOD STILL"-->
   <g id="s5-world" fill="none" stroke="#c4c4c4">
     <g transform="translate(150 980)"><g id="s5-m0"><use href="#KP_ic-tag" width="72" height="72" stroke-width="0.8"/></g></g>
@@ -30,7 +35,7 @@
 <!--@/world-->
 <script>
   // icons used only through <use> above
-  /* @icon tag shopping-cart house car fuel */
+  /* @icon tag shopping-cart house car fuel search */
   K.enter(tl, CAM, BLUR, 700, 560, 1.15);
   K.drift(tl, "#s5-bk", DUR, 40, 14, 3);
   tl.set(["#s5-lock", "#s5-untouched", "#s5-cal", "#s5-years", "#s5-bl", "#s5-bal", "#s5-buysl", "#s5-buys", "#s5-up", "#s5-infl"], { opacity: 0 }, 0);
@@ -63,7 +68,24 @@
   K.swapPill(tl, "#s5-pill", "#s5-pill-a", "#s5-pill-b", T(115, -0.1));
   K.camMove(tl, CAM, T(115), DUR - T(115), 960, 540, 0.93, "power1.inOut");
   for (var i = 0; i < 6; i++) {                          // the world keeps moving around the vault
-    tl.fromTo("#s5-m" + i, { y: 0, opacity: 0 }, { y: -900 - i * 40, opacity: 1, duration: 3.2, ease: "none" }, T(117, -0.6 + i * 0.12));
+    tl.fromTo("#s5-m" + i, { y: 0, opacity: 0 }, { y: -1150 - i * 40, opacity: 1, duration: DUR - T(93), ease: "none" }, T(93, i * 0.35));
   }
+  tl.set(["#s5-track", "#s5-bar", "#s5-mag", "#s5-ok"], { opacity: 0 }, 0);
+  tl.fromTo("#s5-saver", { x: -200 }, { x: 0, duration: 1.0, ease: "power2.out" }, T(71, -0.1));
+  [0, 0.33, 0.66].forEach(function (d) { K.hop(tl, "#s5-saver", T(71, -0.1 + d), { h: 12 }); });
+  tl.set("#s5-vault", { opacity: 1 }, 0); K.draw(tl, "#s5-vault use", 0.15, 1.1);
+  K.ring(tl, "#s5-r0", T(81, 0.05)); K.punch(tl, PUNCH, T(81), 0.03);
+  tl.fromTo("#s5-cal", { rotation: -10, transformOrigin: "50% 50%" }, { rotation: 10, duration: 0.11, yoyo: true, repeat: 7, ease: "sine.inOut", immediateRender: false }, T(84, 0.05));
+  K.punch(tl, PUNCH, T(91), 0.025);
+  for (var c = 0; c < 6; c++) tl.fromTo("#s5-pc" + c, { y: 0, opacity: 0 }, { y: -130, opacity: 1, duration: 0.5, ease: "power2.out" }, T(94, c * 0.55))
+      .to("#s5-pc" + c, { opacity: 0, y: -190, duration: 0.45, ease: "power1.in" }, T(94, c * 0.55 + 0.55));
+  K.rise(tl, "#s5-track", T(102)); K.rise(tl, "#s5-bar", T(102));
+  tl.fromTo("#s5-bar", { attr: { width: 280 } }, { attr: { width: 155 }, duration: T(107) - T(104) + 0.25, ease: "power2.inOut", immediateRender: false }, T(104));
+  K.punch(tl, PUNCH, T(106), 0.03);
+  tl.set("#s5-mag", { opacity: 1 }, T(110, -0.05));
+  tl.fromTo("#s5-mag", { x: -170, y: 40 }, { x: 160, y: -30, duration: 0.85, ease: "power2.inOut" }, T(110, -0.05))
+    .to("#s5-mag", { opacity: 0, duration: 0.2 }, T(110, 0.8));
+  K.stamp(tl, "#s5-ok", T(112, 0.1)); K.ring(tl, "#s5-r1", T(112, 0.1), { to: 1.6 });
+  tl.to("#s5-ok", { opacity: 0, duration: 0.25 }, T(115, -0.1));
   K.exit(tl, CAM, BLUR, DUR, 960, 540, 0.93);
 </script>

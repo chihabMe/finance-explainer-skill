@@ -1,7 +1,7 @@
 <!-- s2 (4.49 - 8.89): "Most people grow up believing that saving is the same thing as getting rich." -->
 <!--@world-->
   <!--@floor x1=200 x2=1720 y=800-->
-  <path id="s2-br" d="M500 600 L500 580 L1420 580 L1420 600" fill="none" stroke="#7a7a7a" stroke-width="2"/>
+  <path id="s2-br" pathLength="1" d="M500 600 L500 580 L1420 580 L1420 600" fill="none" stroke="#7a7a7a" stroke-width="2"/>
   <!--@label id=s2-mpb x=960 y=555 text="MOST PEOPLE BELIEVE" size=28 color=#9a9a9a-->
   <!--@pawn id=s2-p0 x=560 y=800 kind=grey s=0.75-->
   <!--@pawn id=s2-p1 x=693 y=800 kind=grey s=0.75-->
@@ -25,7 +25,7 @@
   K.enter(tl, CAM, BLUR, 960, 600, 1.22);
   K.camMove(tl, CAM, 0.24, DUR - 0.24, 960, 605, 1.28, "none");
   K.drift(tl, "#s2-bk", DUR, 40, 14, 3);
-  K.rise(tl, "#s2-br", T(13));
+  K.draw(tl, "#s2-br", T(13), 0.5);
   K.rise(tl, "#s2-mpb", T(13, 0.05));
   for (var i = 0; i < 7; i++) {                         // "grow up": the crowd grows from kids to adults
     tl.fromTo("#s2-p" + i, { scale: 0.55, transformOrigin: "50% 100%" }, { scale: 1, transformOrigin: "50% 100%", duration: 0.45, ease: "back.out(1.6)" }, T(15, i * 0.05));
@@ -33,5 +33,7 @@
   K.pop(tl, "#s2-eq1", T(19), { dy: 20 });
   K.pop(tl, "#s2-eq2", T(22), { from: 0.4 });
   K.pop(tl, "#s2-eq3", T(26, -0.05), { impact: true, from: 0.6 });
+  for (var k = 0; k < 7; k++) { K.pop(tl, "#s2-k" + k, T(16, 0.2 + k * 0.05), { from: 0.3, impact: true }); K.hop(tl, "#s2-p" + k, T(25, -0.1 + k * 0.05), { h: 26 }); }
+  K.punch(tl, PUNCH, T(26), 0.03);
   K.exit(tl, CAM, BLUR, DUR, 960, 605, 1.28);
 </script>

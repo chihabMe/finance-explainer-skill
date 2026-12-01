@@ -90,6 +90,8 @@
     <path id="s6-line" d="M760 760 L820 742 L860 752 L910 720 L950 730 L1000 690 L1040 704 L1090 660 L1130 676 L1180 620 L1220 640 L1270 580 L1310 596 L1360 520 L1400 540 L1450 452 L1490 470 L1540 380 L1580 392 L1620 300"
       stroke="#fff" stroke-width="4" stroke-linecap="butt" stroke-linejoin="round" filter="url(#s6-glow-s)" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
   </g>
+  <circle id="s6-dot" r="10" fill="#fff" filter="url(#s6-glow-m)" opacity="0"/>
+  <circle id="s6-r0" class="ring" cx="330" cy="580" r="90" fill="none" stroke="#fff" stroke-width="3" opacity="0" filter="url(#s6-glow-s)"/><circle id="s6-r1" class="ring" cx="1600" cy="170" r="120" fill="none" stroke="#fff" stroke-width="3" opacity="0" filter="url(#s6-glow-s)"/>
   <text id="s6-avg" x="1190" y="830" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="4.2" fill="#9a9a9a">LONG-RUN AVERAGE</text>
   <g transform="translate(1040 205)"><g id="s6-after" class="pill"><rect height="56" fill="#0b0b0b" stroke="#bdbdbd" stroke-width="2"/><text id="s6-after-a" y="11" text-anchor="middle" font-size="30" font-weight="700" letter-spacing="4.5" fill="#e6e6e6">EVEN AFTER INFLATION</text></g></g>
   <text id="s6-buysl" x="1600" y="110" text-anchor="middle" font-size="24" font-weight="700" letter-spacing="3.8" fill="#8f8f8f">WHAT IT BUYS</text>
@@ -255,7 +257,7 @@ var K = (function () {
   function ring(tl, sel, t, o) {
     o = o || {};
     tl.fromTo(sel, { scale: 0.3, opacity: 0.85, transformOrigin: "50% 50%" },
-      { scale: o.to || 2.0, opacity: 0, transformOrigin: "50% 50%", duration: o.dur || 0.6, ease: "power2.out" }, t);
+      { scale: o.to || 2.0, opacity: 0, transformOrigin: "50% 50%", duration: o.dur || 0.6, ease: "power2.out", immediateRender: false }, t);
   }
   // Camera punch on a key word: a quick 3% zoom that settles (on the punch wrapper, so it stacks with camera moves).
   function punch(tl, sel, t, amt) {
@@ -302,26 +304,33 @@ var K = (function () {
 K.motes(tl,'#s6-motes',DUR,832);K.idle(tl,'#s6-hero-idle',DUR,{amp:0.03,period:1.55,phase:0.00});K.spotLife(tl,'#s6-spot0',DUR);
 
   K.enter(tl, CAM, BLUR, 960, 540, 1.0);
-  K.camMove(tl, CAM, 0.24, DUR - 0.24, 990, 530, 1.05, "none");
+  K.camMove(tl, CAM, 0.24, T(141) - 0.24, 975, 535, 1.03, "none");
+  K.camMove(tl, CAM, T(141), DUR - T(141), 1120, 480, 1.08, "power1.inOut");
   K.drift(tl, "#s6-bk", DUR, 40, 14, 3);
   tl.set(["#s6-hund", "#s6-chart", "#s6-avg", "#s6-buysl", "#s6-buys"], { opacity: 0 }, 0);
   for (var i = 0; i < 18; i++) tl.set("#s6-g" + i, { opacity: 0 }, 0);
   // "used the SAME TEN THOUSAND to OWN a small piece of HUNDREDS of companies"
-  K.pop(tl, "#s6-cash", T(128), { impact: true });
+  K.pop(tl, "#s6-cash", T(124), { impact: true }); K.draw(tl, "#s6-cash > rect", T(124), 0.45);
+  K.ring(tl, "#s6-r0", T(128)); K.punch(tl, PUNCH, T(128), 0.025);
   tl.fromTo("#s6-cash", { x: 0, y: 0, scale: 1, opacity: 1 }, { x: 830, y: -120, scale: 0.3, opacity: 0, duration: 0.55, ease: "power3.in", immediateRender: false }, T(132));
-  for (var j = 0; j < 18; j++) K.pop(tl, "#s6-g" + j, T(135, j * 0.045), { from: 0.4, impact: true });
+  for (var j = 0; j < 18; j++) { tl.set("#s6-g" + j, { opacity: 1 }, T(135, j * 0.045)); K.draw(tl, "#s6-g" + j + " use", T(135, j * 0.045), 0.45); }
   K.rise(tl, "#s6-hund", T(137));
   // "at the market's LONG-RUN AVERAGE": the grid dims, a rising line draws over it
   tl.to("#s6-grid", { opacity: 0.18, duration: 0.4 }, T(141));
   tl.to("#s6-hund", { opacity: 0, duration: 0.2 }, T(141));
   K.rise(tl, "#s6-chart", T(141)); K.rise(tl, "#s6-avg", T(143));
-  tl.fromTo("#s6-line", { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: T(155) - T(141), ease: "power1.in" }, T(141, 0.1));
+  tl.fromTo("#s6-line", { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: T(155) - T(141), ease: "none" }, T(141, 0.1));
+  tl.set("#s6-dot", { opacity: 1 }, T(141, 0.1));
+  K.ride(tl, "#s6-dot", T(141, 0.1), T(155) - T(141), [[760,760],[820,742],[860,752],[910,720],[950,730],[1000,690],[1040,704],[1090,660],[1130,676],[1180,620],[1220,640],[1270,580],[1310,596],[1360,520],[1400,540],[1450,452],[1490,470],[1540,380],[1580,392],[1620,300]]);
   K.pop(tl, "#s6-after", T(145), { impact: true });                // "EVEN AFTER INFLATION"
   // "it could BUY what MORE THAN THIRTY-FIVE THOUSAND buys today"
   K.rise(tl, "#s6-buysl", T(150)); K.pop(tl, "#s6-buys", T(150, 0.05));
   K.counter("s6b", "#s6-buys", 10000, function (v) { return "$" + K.format(v) + (v >= 35000 ? "+" : ""); });
   K.roll(tl, "s6b", T(151), 35000, T(155) - T(151) + 0.2, "power2.in");
   tl.fromTo("#s6-buys", { scale: 1 }, { scale: 1.12, transformOrigin: "50% 50%", duration: 0.18, yoyo: true, repeat: 1, immediateRender: false }, T(155, 0.25));
+  tl.fromTo("#s6-hero", { x: -260 }, { x: 0, duration: 0.8, ease: "power2.out" }, T(122, -0.15));
+  [0, 0.27, 0.54].forEach(function (d) { K.hop(tl, "#s6-hero", T(122, -0.15 + d), { h: 14 }); });
+  K.ring(tl, "#s6-r1", T(155, 0.25), { to: 1.5 }); K.punch(tl, PUNCH, T(155, 0.2), 0.035);
   tl.fromTo("#s6-hero-arm", { rotation: 0, svgOrigin: "0 -64" }, { rotation: -45, svgOrigin: "0 -64", duration: 0.3, ease: "back.out(2)", immediateRender: false }, T(155));
   K.hop(tl, "#s6-hero", T(155, 0.1), { h: 50 });
   K.exit(tl, CAM, BLUR, DUR, 990, 530, 1.05);

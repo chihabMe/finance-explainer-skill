@@ -65,7 +65,7 @@
   <path pathLength="1" d="M2 8v1a2 2 0 0 0 2 2h1" /></symbol></defs><rect width="1920" height="1080" fill="#000"/><!-- s2 (4.49 - 8.89): "Most people grow up believing that saving is the same thing as getting rich." -->
 <g id="s2-bk" filter="url(#s2-bokeh)"><circle cx="260" cy="250" r="150" fill="#fff" opacity="0.06"/><circle cx="1650" cy="210" r="190" fill="#fff" opacity="0.055"/><circle cx="1500" cy="880" r="130" fill="#fff" opacity="0.05"/><circle cx="420" cy="900" r="210" fill="#fff" opacity="0.045"/><circle cx="980" cy="120" r="110" fill="#fff" opacity="0.04"/></g><g filter="url(#s2-whip)"><g id="s2-punch"><g id="s2-cam"><rect x="-3000" y="-2000" width="9000" height="5000" fill="url(#s2-dots)"/>
   <line x1="200" y1="800" x2="1720" y2="800" stroke="#4d4d4d" stroke-width="2"/>
-  <path id="s2-br" d="M500 600 L500 580 L1420 580 L1420 600" fill="none" stroke="#7a7a7a" stroke-width="2"/>
+  <path id="s2-br" pathLength="1" d="M500 600 L500 580 L1420 580 L1420 600" fill="none" stroke="#7a7a7a" stroke-width="2"/>
   <text id="s2-mpb" x="960" y="555" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="4.5" fill="#9a9a9a">MOST PEOPLE BELIEVE</text>
   <g transform="translate(560 800) scale(0.75)"><g id="s2-p0-idle"><g id="s2-p0" fill="#8c8c8c"><path d="M-42 0 L-42 -56 A42 42 0 0 1 42 -56 L42 0 Z"/><circle cx="0" cy="-131" r="29"/></g></g></g>
   <g transform="translate(693 800) scale(0.75)"><g id="s2-p1-idle"><g id="s2-p1" fill="#8c8c8c"><path d="M-42 0 L-42 -56 A42 42 0 0 1 42 -56 L42 0 Z"/><circle cx="0" cy="-131" r="29"/></g></g></g>
@@ -245,7 +245,7 @@ var K = (function () {
   function ring(tl, sel, t, o) {
     o = o || {};
     tl.fromTo(sel, { scale: 0.3, opacity: 0.85, transformOrigin: "50% 50%" },
-      { scale: o.to || 2.0, opacity: 0, transformOrigin: "50% 50%", duration: o.dur || 0.6, ease: "power2.out" }, t);
+      { scale: o.to || 2.0, opacity: 0, transformOrigin: "50% 50%", duration: o.dur || 0.6, ease: "power2.out", immediateRender: false }, t);
   }
   // Camera punch on a key word: a quick 3% zoom that settles (on the punch wrapper, so it stacks with camera moves).
   function punch(tl, sel, t, amt) {
@@ -294,7 +294,7 @@ K.motes(tl,'#s2-motes',DUR,140);K.idle(tl,'#s2-p0-idle',DUR,{amp:0.022,period:1.
   K.enter(tl, CAM, BLUR, 960, 600, 1.22);
   K.camMove(tl, CAM, 0.24, DUR - 0.24, 960, 605, 1.28, "none");
   K.drift(tl, "#s2-bk", DUR, 40, 14, 3);
-  K.rise(tl, "#s2-br", T(13));
+  K.draw(tl, "#s2-br", T(13), 0.5);
   K.rise(tl, "#s2-mpb", T(13, 0.05));
   for (var i = 0; i < 7; i++) {                         // "grow up": the crowd grows from kids to adults
     tl.fromTo("#s2-p" + i, { scale: 0.55, transformOrigin: "50% 100%" }, { scale: 1, transformOrigin: "50% 100%", duration: 0.45, ease: "back.out(1.6)" }, T(15, i * 0.05));
@@ -302,6 +302,8 @@ K.motes(tl,'#s2-motes',DUR,140);K.idle(tl,'#s2-p0-idle',DUR,{amp:0.022,period:1.
   K.pop(tl, "#s2-eq1", T(19), { dy: 20 });
   K.pop(tl, "#s2-eq2", T(22), { from: 0.4 });
   K.pop(tl, "#s2-eq3", T(26, -0.05), { impact: true, from: 0.6 });
+  for (var k = 0; k < 7; k++) { K.pop(tl, "#s2-k" + k, T(16, 0.2 + k * 0.05), { from: 0.3, impact: true }); K.hop(tl, "#s2-p" + k, T(25, -0.1 + k * 0.05), { h: 26 }); }
+  K.punch(tl, PUNCH, T(26), 0.03);
   K.exit(tl, CAM, BLUR, DUR, 960, 605, 1.28);
 
 window.__timelines['s2']=tl;})();</script></template>

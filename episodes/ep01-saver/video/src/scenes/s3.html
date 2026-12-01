@@ -8,6 +8,10 @@
   <!--@pawn id=s3-kid x=1200 y=820 kind=hero s=0.72 arms=point-->
   <!--@label id=s3-young x=1200 y=640 text="WHEN YOU'RE YOUNG" color=#d8d8d8-->
   <!--@pill id=s3-true x=1010 y=330 text="MOSTLY TRUE"-->
+  <!--@ring id=s3-r0 x=790 y=800 r=50--><!--@ring id=s3-r1 x=854 y=800 r=50-->
+  <!--@icon id=s3-trash name=trash-2 x=1460 y=480 size=96 color=#8c8c8c-->
+  <g transform="translate(1460 480)"><g id="s3-x" stroke="#fff" stroke-width="7" stroke-linecap="round" filter="url(#KP_glow-s)"><line x1="-52" y1="-52" x2="52" y2="52"/><line x1="52" y1="-52" x2="-52" y2="52"/></g></g>
+  <!--@label id=s3-waste x=1460 y=580 text="WASTE" color=#8c8c8c-->
   <!--@label id=s3-nw x=820 y=880 text="NOT WASTED: $0" color=#d8d8d8-->
 <!--@/world-->
 <script>
@@ -24,5 +28,12 @@
     tl.fromTo("#s3-coin" + i, { scaleY: 0.8 }, { scaleY: 1, duration: 0.2, ease: "back.out(3)" }, T(w, 0.32));
     K.step(tl, "s3nw", T(w, 0.32), i + 1, "#s3-nw");
   });
+  tl.set(["#s3-jar", "#s3-trash", "#s3-x", "#s3-waste"], { opacity: 0 }, 0);
+  tl.set("#s3-jar", { opacity: 1 }, 0.1);
+  K.draw(tl, "#s3-jar path, #s3-jar rect", 0.1, 0.9);
+  [36, 42].forEach(function (w, i) { K.ring(tl, "#s3-r" + i, T(w, 0.32)); K.gesture(tl, "#s3-kid-arm", T(w, -0.15), -25, 0.4); });
+  K.pop(tl, "#s3-trash", T(43)); K.rise(tl, "#s3-waste", T(43, 0.05));
+  K.stamp(tl, "#s3-x", T(45, -0.05));
+  K.punch(tl, PUNCH, T(32), 0.025); K.punch(tl, PUNCH, T(45), 0.025);
   K.exit(tl, CAM, BLUR, DUR, 980, 590, 1.27);
 </script>

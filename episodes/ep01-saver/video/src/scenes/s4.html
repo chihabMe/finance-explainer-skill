@@ -2,6 +2,7 @@
 <!--@world-->
   <!--@floor x1=200 x2=1720 y=820-->
   <!--@pill id=s4-moves x=960 y=170 text="MONEY DOESN'T SIT STILL"-->
+  <g id="s4-stream" fill="none" stroke="#fff" stroke-width="2.5" filter="url(#KP_glow-s)"><g transform="translate(-160 260)"><g id="s4-f0"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 330)"><g id="s4-f1"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 400)"><g id="s4-f2"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 260)"><g id="s4-f3"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 330)"><g id="s4-f4"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 400)"><g id="s4-f5"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 260)"><g id="s4-f6"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 330)"><g id="s4-f7"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 400)"><g id="s4-f8"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g><g transform="translate(-160 260)"><g id="s4-f9"><circle r="28"/><text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" stroke="none">$</text></g></g></g>
   <!--@jar id=s4-jar x=430 y=820 s=0.8-->
   <!--@label id=s4-still x=430 y=880 text="SITS STILL"-->
   <!--@label id=s4-year x=1300 y=250 text="YEAR 0" size=30 color=#d8d8d8-->
@@ -47,5 +48,13 @@
   K.pop(tl, "#s4-bill", T(63));
   tl.fromTo("#s4-bar", { attr: { width: 360 } }, { attr: { width: 250 }, duration: T(69) - T(66), ease: "power1.inOut" }, T(66));   // "BUYS a little less"
   K.pop(tl, "#s4-less", T(69, -0.05), { impact: true });
+  for (var f = 0; f < 10; f++) {
+    tl.fromTo("#s4-f" + f, { x: 0, opacity: 0, rotation: 0, transformOrigin: "50% 50%" }, { x: 2300, opacity: 1, rotation: 360, duration: 1.9, ease: "none" }, T(47, -0.2 + f * 0.17));
+    tl.to("#s4-f" + f, { opacity: 0, duration: 0.2 }, T(47, 1.5 + f * 0.17));
+  }
+  tl.set("#s4-jar", { opacity: 0 }, 0); tl.set("#s4-jar", { opacity: 1 }, 0.1);
+  K.draw(tl, "#s4-jar path, #s4-jar rect", 0.1, 0.8);
+  K.draw(tl, "#s4-bill > rect", T(63), 0.5);
+  K.punch(tl, PUNCH, T(47), 0.025); K.punch(tl, PUNCH, T(66), 0.02);
   K.exit(tl, CAM, BLUR, DUR, 960, 540, 1.04);
 </script>
