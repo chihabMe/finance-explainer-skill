@@ -1,0 +1,343 @@
+<template>
+  <!-- data-kit-prefix="t-" -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    #root svg { position: absolute; left: 0; top: 0; }
+    #root text { font-family: Inter, sans-serif; }
+  </style>
+  <div id="root" data-composition-id="test" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <svg id="t-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+      
+<defs>
+  
+  <filter id="t-glow-s" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b1" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="b2" />
+    <feComponentTransfer in="b1" result="b1a"><feFuncA type="linear" slope="0.55" /></feComponentTransfer>
+    <feComponentTransfer in="b2" result="b2a"><feFuncA type="linear" slope="0.45" /></feComponentTransfer>
+    <feMerge><feMergeNode in="b2a" /><feMergeNode in="b1a" /><feMergeNode in="SourceGraphic" /></feMerge>
+  </filter>
+  <filter id="t-glow-m" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b1" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="28" result="b2" />
+    <feComponentTransfer in="b1" result="b1a"><feFuncA type="linear" slope="0.4" /></feComponentTransfer>
+    <feComponentTransfer in="b2" result="b2a"><feFuncA type="linear" slope="0.35" /></feComponentTransfer>
+    <feMerge><feMergeNode in="b2a" /><feMergeNode in="b1a" /><feMergeNode in="SourceGraphic" /></feMerge>
+  </filter>
+  <filter id="t-glow-l" x="-100%" y="-100%" width="300%" height="300%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="b1" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="60" result="b2" />
+    <feMerge><feMergeNode in="b2" /><feMergeNode in="b2" /><feMergeNode in="b1" /><feMergeNode in="SourceGraphic" /></feMerge>
+  </filter>
+  
+  <filter id="t-whip" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feGaussianBlur id="t-whip-b" stdDeviation="0 0" />
+  </filter>
+  <filter id="t-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" /></filter>
+  <filter id="t-bokeh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34" /></filter>
+  <filter id="t-grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" stitchTiles="stitch" />
+    <feColorMatrix type="saturate" values="0" />
+  </filter>
+
+  
+  <linearGradient id="t-beam" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.30" />
+    <stop offset="0.55" stop-color="#fff" stop-opacity="0.10" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0.03" />
+  </linearGradient>
+  <radialGradient id="t-pool" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.22" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+  </radialGradient>
+  <radialGradient id="t-vignette" cx="0.5" cy="0.48" r="0.75">
+    <stop offset="0.45" stop-color="#000" stop-opacity="0" />
+    <stop offset="1" stop-color="#000" stop-opacity="0.92" />
+  </radialGradient>
+  <radialGradient id="t-halo" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.16" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+  </radialGradient>
+
+  
+  <pattern id="t-dots" width="44" height="44" patternUnits="userSpaceOnUse">
+    <circle cx="22" cy="22" r="1.6" fill="#3a3a3a" />
+  </pattern>
+
+  
+  <symbol id="t-pawn-body" viewBox="-50 -100 100 100" overflow="visible">
+    <path d="M-46 0 L-46 -52 A46 46 0 0 1 46 -52 L46 0 Q46 0 40 0 L-40 0 Q-46 0 -46 0 Z" />
+  </symbol>
+</defs>
+
+      <defs><symbol id="t-ic-piggy-bank" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" />
+  <path d="M16 10h.01" />
+  <path d="M2 8v1a2 2 0 0 0 2 2h1" /></symbol></defs>
+      <rect width="1920" height="1080" fill="#000" />
+
+      <!-- screen-space bokeh (slower than the world = depth) -->
+      <g id="t-bokeh" filter="url(#t-bokeh)" opacity="1">
+        <circle cx="260" cy="250" r="150" fill="#fff" opacity="0.06" />
+        <circle cx="1650" cy="210" r="190" fill="#fff" opacity="0.055" />
+        <circle cx="1500" cy="880" r="130" fill="#fff" opacity="0.05" />
+        <circle cx="420" cy="900" r="210" fill="#fff" opacity="0.045" />
+        <circle cx="980" cy="120" r="110" fill="#fff" opacity="0.03" />
+      </g>
+
+      <!-- the world: everything the camera travels over -->
+      <g filter="url(#t-whip)"><g id="t-cam">
+        <rect x="-1200" y="-800" width="6400" height="2700" fill="url(#t-dots)" />
+
+        <!-- ===== Scene A: saver vs owner (world 0..1920) ===== -->
+        <g id="t-a">
+          <line x1="180" y1="800" x2="1740" y2="800" stroke="#4d4d4d" stroke-width="2" />
+          <!-- spotlight on hero -->
+          <polygon points="1148,-40 1212,-40 1320,800 1040,800" fill="url(#t-beam)" filter="url(#t-soft)" />
+          <ellipse cx="1180" cy="800" rx="190" ry="36" fill="url(#t-pool)" />
+          <ellipse cx="1180" cy="802" rx="96" ry="19" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="9 8" />
+
+          <!-- grey saver -->
+          <g id="t-saver" transform="translate(700 800)">
+            <g fill="#8c8c8c">
+              <path d="M-42 0 L-42 -56 A42 42 0 0 1 42 -56 L42 0 Z" />
+              <circle cx="0" cy="-131" r="29" />
+            </g>
+            <use href="#t-ic-piggy-bank" x="62" y="-74" width="74" height="74" stroke="#8c8c8c" stroke-width="1.6" />
+          </g>
+          <text id="t-saver-tag" x="700" y="580" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="4" fill="#8c8c8c">SAVES EVERY DOLLAR</text>
+          <text id="t-saved" x="700" y="858" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="4.5" fill="#9a9a9a">SAVED: $0</text>
+
+          <!-- hero -->
+          <g id="t-hero-pos" transform="translate(1180 800)">
+            <g id="t-hero" filter="url(#t-glow-s)" fill="#fff">
+              <path d="M-42 0 L-42 -56 A42 42 0 0 1 42 -56 L42 0 Z" />
+              <circle cx="0" cy="-131" r="29" />
+              <g id="t-arm" transform="translate(36 -64)"><rect id="t-arm-r" x="0" y="-7" width="52" height="14" rx="7" /></g>
+            </g>
+          </g>
+          <g id="t-coins" data-layout-ignore transform="translate(1180 650)" fill="none" stroke="#fff" stroke-width="2.5" filter="url(#t-glow-s)">
+            <g><circle r="15" /><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g>
+            <g><circle r="15" /><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g>
+            <g><circle r="15" /><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g>
+            <g><circle r="15" /><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g>
+            <g><circle r="15" /><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g>
+          </g>
+          <text id="t-assets" x="1180" y="858" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="4.5" fill="#d8d8d8">ASSETS: 0</text>
+
+          <text id="t-big" x="1180" y="352" text-anchor="middle" font-size="128" font-weight="900" letter-spacing="-2" fill="#fff" filter="url(#t-glow-m)" style="font-variant-numeric: tabular-nums">$0</text>
+          <g transform="translate(1180 432)"><g id="t-pill">
+            <rect height="56" width="300" fill="#fff" filter="url(#t-glow-s)" />
+            <text id="t-pill-a" y="11" text-anchor="middle" font-size="30" font-weight="700" letter-spacing="4.5" fill="#000">SAVES LESS</text>
+            <text id="t-pill-b" y="11" text-anchor="middle" font-size="30" font-weight="700" letter-spacing="4.5" fill="#000" opacity="0">OWNS MORE</text>
+          </g></g>
+        </g>
+
+        <!-- ===== Scene B: the old rule (world 1920..3840) ===== -->
+        <g id="t-b">
+          <g id="t-card" transform="translate(2880 500)">
+            <rect x="-440" y="-160" width="880" height="320" rx="24" fill="#0e0e0e" stroke="#d0d0d0" stroke-width="2" />
+            <text id="t-card-h" y="-96" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="5" fill="#8f8f8f">RULE · WHAT YOU WERE TAUGHT</text>
+            <text id="t-save" x="-210" y="22" text-anchor="middle" font-size="60" font-weight="900" fill="#fff">SAVE $1</text>
+            <g id="t-arrow" stroke="#bdbdbd" stroke-width="3" stroke-linecap="round" fill="none">
+              <line x1="-48" y1="2" x2="40" y2="2" stroke-dasharray="8 9" /><polyline points="26,-12 42,2 26,16" />
+            </g>
+            <g id="t-keep-g"><text id="t-keep" x="210" y="22" text-anchor="middle" font-size="60" font-weight="900" fill="#fff">KEEP $1</text></g>
+            <rect id="t-keep-flash" x="80" y="-40" width="260" height="84" rx="12" fill="#fff" opacity="0" />
+            <g id="t-x" transform="translate(210 0)" stroke="#fff" stroke-width="7" stroke-linecap="round" filter="url(#t-glow-s)">
+              <line x1="-58" y1="-46" x2="58" y2="46" /><line x1="58" y1="-46" x2="-58" y2="46" />
+            </g>
+            <text id="t-worth" x="210" y="104" text-anchor="middle" font-size="34" font-weight="700" letter-spacing="3" fill="#e6e6e6">WORTH 100¢</text>
+          </g>
+          <text id="t-years" x="2880" y="740" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="4.5" fill="#9a9a9a">YEARS: 0</text>
+          <g transform="translate(2880 826)"><g id="t-pill2">
+            <rect height="58" width="420" fill="#fff" filter="url(#t-glow-s)" />
+            <text y="11" text-anchor="middle" font-size="30" font-weight="700" letter-spacing="4.5" fill="#000">THE RULES REVERSE</text>
+          </g></g>
+        </g>
+      </g></g>
+
+      <!-- screen-space finish: vignette + grain -->
+      <rect width="1920" height="1080" fill="url(#t-vignette)" />
+      <rect width="1920" height="1080" filter="url(#t-grain)" opacity="0.05" />
+    </svg>
+  </div>
+  <script>
+    /* cryothum-style motion kit. Pure functions of timeline time: every helper adds tweens to the scene's
+   paused timeline `tl`, so any frame renders on its own. Rules from STYLE_BIBLE §5. */
+var K = (function () {
+  var S = {}; // per-scene proxies for counters
+
+  function el(sel) { return typeof sel === "string" ? document.querySelector(sel) : sel; }
+
+  // Fit a pill's rounded rect to its text (measured once at build, before any tween).
+  function pillFit(sel, padX) {
+    var g = el(sel), t = g.querySelector("text"), r = g.querySelector("rect");
+    var b = t.getBBox(), h = +r.getAttribute("height"), px = padX == null ? h * 0.55 : padX;
+    r.setAttribute("width", b.width + px * 2);
+    r.setAttribute("x", -(b.width + px * 2) / 2);
+    r.setAttribute("rx", h / 2);
+    r.setAttribute("y", -h / 2);
+  }
+
+  // Arrival: scale 0.85 -> 1 + fade, small overshoot only when `impact` (pills, stamps, hero reveals).
+  function pop(tl, sel, t, o) {
+    o = o || {};
+    // Never animate an element that carries its own transform="translate(..)": wrap it and animate the inner <g>.
+    var a = { opacity: 0, scale: o.from || 0.85, transformOrigin: o.origin || "50% 50%" };
+    var b = { opacity: 1, scale: 1, duration: o.dur || 0.3, ease: o.impact ? "back.out(1.7)" : "expo.out" };
+    if (o.dy) { a.y = o.dy; b.y = 0; }
+    tl.fromTo(sel, a, b, t);
+  }
+  function out(tl, sel, t, o) {
+    o = o || {};
+    tl.to(sel, { opacity: 0, scale: o.to || 0.92, duration: o.dur || 0.16, ease: "power3.in", transformOrigin: "50% 50%" }, t);
+  }
+  // Label/value fade with a 6 px lift (micro labels).
+  function rise(tl, sel, t, o) {
+    o = o || {};
+    tl.fromTo(sel, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: o.dur || 0.25, ease: "power3.out" }, t);
+  }
+  // Drop in from above with a slight tilt (cards, blocks), landing on expo.out.
+  function drop(tl, sel, t, o) {
+    o = o || {};
+    tl.fromTo(sel, { opacity: 0, y: -(o.h || 260), rotation: o.rot == null ? -8 : o.rot, transformOrigin: "50% 50%" },
+      { opacity: 1, y: 0, rotation: 0, duration: o.dur || 0.34, ease: "power3.out" }, t);
+  }
+  // Stamp: big X / check slams down 1.6 -> 1 with a short white flash on the target.
+  function stamp(tl, sel, t, o) {
+    o = o || {};
+    tl.fromTo(sel, { opacity: 0, scale: 1.7, transformOrigin: "50% 50%" },
+      { opacity: 1, scale: 1, duration: 0.18, ease: "power4.out" }, t);
+    if (o.flash) tl.fromTo(o.flash, { opacity: 0.0 }, { opacity: 0.9, duration: 0.05, yoyo: true, repeat: 1, ease: "none" }, t + 0.04);
+  }
+  // Hero hop: up, squash on landing.
+  function hop(tl, sel, t, o) {
+    o = o || {};
+    var h = o.h || 34;
+    tl.fromTo(sel, { y: 0 }, { y: -h, duration: 0.16, ease: "power2.out", immediateRender: false }, t)
+      .fromTo(sel, { y: -h }, { y: 0, duration: 0.18, ease: "power2.in", immediateRender: false }, t + 0.16)
+      .fromTo(sel, { scaleY: 0.9, scaleX: 1.06, transformOrigin: "50% 100%" },
+        { scaleY: 1, scaleX: 1, duration: 0.22, ease: "back.out(2)" }, t + 0.34);
+  }
+  // Numbers. fmt: "$" money with commas, "n" plain, or a function.
+  function format(v, fmt) {
+    if (typeof fmt === "function") return fmt(v);
+    var n = Math.round(v), s = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    if (fmt === "$") return (n < 0 ? "-$" : "$") + s;
+    return (n < 0 ? "-" : "") + s;
+  }
+  function counter(id, sel, start, fmt, prefix) {
+    var node = el(sel), p = { v: start };
+    S[id] = { p: p, node: node, fmt: fmt, prefix: prefix || "" };
+    node.textContent = (prefix || "") + format(start, fmt);
+    return S[id];
+  }
+  function render(c) { c.node.textContent = c.prefix + format(c.p.v, c.fmt); }
+  // Smooth roll (money). ease "power1.in" reads as compounding.
+  function roll(tl, id, t, to, dur, ease) {
+    var c = S[id];
+    tl.to(c.p, { v: to, duration: dur, ease: ease || "none", onUpdate: function () { render(c); } }, t);
+  }
+  // Discrete step with a bump + brightness flash on the number.
+  function step(tl, id, t, to, bumpSel) {
+    var c = S[id];
+    tl.to(c.p, { v: to, duration: 0.001, ease: "none", onUpdate: function () { render(c); } }, t);
+    if (bumpSel) tl.fromTo(bumpSel, { scale: 1.18, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.22, ease: "power3.out" }, t);
+  }
+  // Swap the text inside a pill: old text blurs out, rect re-fits, new text lands.
+  function swapPill(tl, pillSel, oldSel, newSel, t) {
+    tl.to(oldSel, { opacity: 0, duration: 0.12, ease: "power2.in" }, t)
+      .fromTo(newSel, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.2, ease: "expo.out" }, t + 0.1);
+    var g = el(pillSel), r = g.querySelector("rect"), n = el(newSel), b = n.getBBox(), h = +r.getAttribute("height");
+    var w = b.width + h * 1.1;
+    tl.to(r, { attr: { width: w, x: -w / 2 }, duration: 0.3, ease: "expo.out" }, t + 0.06)
+      .fromTo(pillSel, { scale: 1.08, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, t + 0.1);
+  }
+  // Camera. `cam` is a <g> holding the whole world; x/y in world px, s = zoom, around the frame centre.
+  function camSet(tl, cam, t, x, y, s) {
+    tl.set(cam, { x: 960 - x * s, y: 540 - y * s, scale: s, svgOrigin: "0 0" }, t);
+  }
+  function camMove(tl, cam, t, dur, x, y, s, ease) {
+    tl.to(cam, { x: 960 - x * s, y: 540 - y * s, scale: s, svgOrigin: "0 0", duration: dur, ease: ease || "power2.inOut" }, t);
+  }
+  // Whip pan: fast both-ways ease; motion blur comes from data-motion-blur on the root.
+  // Pass blurSel = the feGaussianBlur inside the t-whip filter wrapped around the world: it smears
+  // horizontally, peaking at the fastest frame (mid-move), then sharpens as the camera lands.
+  function whip(tl, cam, t, x, y, s, blurSel, dur) {
+    dur = dur || 0.36;
+    camMove(tl, cam, t, dur, x, y, s, "power3.inOut");
+    if (blurSel) {
+      tl.fromTo(blurSel, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "42 0" }, duration: dur / 2, ease: "power2.in", immediateRender: false }, t)
+        .fromTo(blurSel, { attr: { stdDeviation: "42 0" } }, { attr: { stdDeviation: "0 0" }, duration: dur / 2, ease: "power2.out", immediateRender: false }, t + dur / 2);
+    }
+  }
+  // Background life: bokeh drift as finite sine yoyos covering `len` seconds (no repeat:-1).
+  function drift(tl, sel, len, dx, dy, period) {
+    var n = Math.ceil(len / period);
+    tl.fromTo(sel, { x: -dx / 2, y: -dy / 2 }, { x: dx / 2, y: dy / 2, duration: period, ease: "sine.inOut", yoyo: true, repeat: n }, 0);
+  }
+  // A burst of coins rising from (x,y): each child of `sel` flies up on its own arc and fades.
+  function burst(tl, sel, t) {
+    var kids = el(sel).children;
+    for (var i = 0; i < kids.length; i++) {
+      var a = (-90 + (i - (kids.length - 1) / 2) * 28) * Math.PI / 180, d = 120 + (i % 2) * 50;
+      tl.fromTo(kids[i], { x: 0, y: 0, opacity: 0, scale: 0.6, transformOrigin: "50% 50%" },
+        { x: Math.cos(a) * d, y: Math.sin(a) * d, opacity: 1, scale: 1, duration: 0.42, ease: "power2.out" }, t + i * 0.03)
+        .to(kids[i], { opacity: 0, duration: 0.2, ease: "power1.in" }, t + 0.32 + i * 0.03);
+    }
+  }
+  return { pillFit: pillFit, pop: pop, out: out, rise: rise, drop: drop, stamp: stamp, hop: hop, counter: counter,
+    roll: roll, step: step, swapPill: swapPill, camSet: camSet, camMove: camMove, whip: whip, drift: drift, burst: burst,
+    format: format };
+})();
+
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var cam = "#t-cam";
+      K.pillFit("#t-pill"); K.pillFit("#t-pill2");
+
+      // ---- Scene A (0 - 3.1 s): frame 0 is already moving ----
+      K.camSet(tl, cam, 0, 960, 540, 1.0);
+      K.camMove(tl, cam, 0, 3.1, 1010, 548, 1.05, "none");            // slow push
+      K.drift(tl, "#t-bokeh", 6, 40, 14, 3);
+
+      K.counter("big", "#t-big", 0, "$");
+      K.roll(tl, "big", 0, 486210, 3.0, "power1.out");                   // fast from frame 0 (hook)
+      K.counter("saved", "#t-saved", 0, "$", "SAVED: ");
+      K.roll(tl, "saved", 0, 3100, 3.0, "none");                         // the saver crawls
+      K.counter("assets", "#t-assets", 0, "n", "ASSETS: ");
+      [0.35, 1.05, 1.75, 2.45].forEach(function (t, i) {
+        K.hop(tl, "#t-hero", t, { h: 70 });
+        K.burst(tl, "#t-coins", t + 0.1);
+        K.step(tl, "assets", t + 0.34, i + 1, "#t-assets");
+      });
+      tl.fromTo("#t-arm", { rotation: 20, svgOrigin: "0 0" }, { rotation: -40, svgOrigin: "0 0", duration: 0.3, ease: "back.out(2)" }, 0.3);
+      K.swapPill(tl, "#t-pill", "#t-pill-a", "#t-pill-b", 1.5);
+
+      // ---- whip to Scene B ----
+      K.whip(tl, cam, 3.1, 2880, 520, 1.0, "#t-whip-b");
+      tl.to("#t-bokeh", { x: "-=260", duration: 0.36, ease: "power3.inOut" }, 3.1);
+
+      // ---- Scene B (3.46 - 6 s) ----
+      tl.set(["#t-card-h", "#t-save", "#t-arrow", "#t-keep-g", "#t-x", "#t-worth", "#t-years", "#t-pill2"], { opacity: 0 }, 0);
+      K.camMove(tl, cam, 3.46, 2.54, 2880, 520, 1.04, "none");
+      K.rise(tl, "#t-card-h", 3.4);
+      K.pop(tl, "#t-save", 3.5);
+      K.rise(tl, "#t-arrow", 3.62);
+      K.pop(tl, "#t-keep-g", 3.72);
+      K.stamp(tl, "#t-x", 4.25, { flash: "#t-keep-flash" });
+      tl.to("#t-keep", { opacity: 0.3, duration: 0.2 }, 4.32);
+      K.counter("worth", "#t-worth", 100, function (v) { return "WORTH " + Math.round(v) + "¢"; });
+      K.rise(tl, "#t-worth", 4.42);
+      K.counter("years", "#t-years", 0, "n", "YEARS: ");
+      K.rise(tl, "#t-years", 4.42);
+      [4.6, 4.85, 5.1].forEach(function (t, i) {
+        K.step(tl, "years", t, i + 1, "#t-years");
+        K.step(tl, "worth", t, [97, 94, 91][i], "#t-worth");
+      });
+      K.pop(tl, "#t-pill2", 5.3, { impact: true, dur: 0.34 });
+
+      window.__timelines["test"] = tl;
+    })();
+  </script>
+</template>

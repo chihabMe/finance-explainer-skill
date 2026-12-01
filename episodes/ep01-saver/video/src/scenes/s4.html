@@ -1,0 +1,51 @@
+<!-- s4 (15.09 - 22.69): "But money doesn't sit still the way a jar does. Every year, prices climb a little, so the same dollar buys a little less." -->
+<!--@world-->
+  <!--@floor x1=200 x2=1720 y=820-->
+  <!--@pill id=s4-moves x=960 y=170 text="MONEY DOESN'T SIT STILL"-->
+  <!--@jar id=s4-jar x=430 y=820 s=0.8-->
+  <!--@label id=s4-still x=430 y=880 text="SITS STILL"-->
+  <!--@label id=s4-year x=1300 y=250 text="YEAR 0" size=30 color=#d8d8d8-->
+  <!--@icon id=s4-i0 name=milk x=1030 y=380 size=96-->
+  <!--@icon id=s4-i1 name=fuel x=1300 y=380 size=96-->
+  <!--@icon id=s4-i2 name=shopping-basket x=1570 y=380 size=96-->
+  <text id="s4-p0" x="1030" y="490" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">$3.00</text>
+  <text id="s4-p1" x="1300" y="490" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">$3.50</text>
+  <text id="s4-p2" x="1570" y="490" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">$100</text>
+  <g id="s4-ups" fill="#fff" filter="url(#KP_glow-s)">
+    <polygon id="s4-u0" points="1100,470 1112,450 1124,470"/><polygon id="s4-u1" points="1380,470 1392,450 1404,470"/><polygon id="s4-u2" points="1632,470 1644,450 1656,470"/>
+  </g>
+  <!--@card id=s4-bill x=1300 y=680 w=560 h=150-->
+    <text x="-230" y="16" font-size="48" font-weight="900" fill="#fff">$1</text>
+    <text x="-150" y="-22" font-size="22" font-weight="700" letter-spacing="3.5" fill="#8f8f8f">BUYS</text>
+    <rect x="-150" y="0" width="360" height="22" rx="11" fill="#2a2a2a"/>
+    <rect id="s4-bar" x="-150" y="0" width="360" height="22" rx="11" fill="#fff" filter="url(#KP_glow-s)"/>
+  <!--@/card-->
+  <!--@pill id=s4-less x=1300 y=800 text="BUYS A LITTLE LESS" kind=dark-->
+<!--@/world-->
+<script>
+  K.enter(tl, CAM, BLUR, 960, 540, 1.0);
+  K.camMove(tl, CAM, 0.24, DUR - 0.24, 960, 540, 1.04, "none");
+  K.drift(tl, "#s4-bk", DUR, 40, 14, 3);
+  K.pop(tl, "#s4-moves", T(47), { impact: true });
+  K.rise(tl, "#s4-still", T(49));
+  tl.set(["#s4-year", "#s4-i0", "#s4-i1", "#s4-i2", "#s4-p0", "#s4-p1", "#s4-p2", "#s4-u0", "#s4-u1", "#s4-u2", "#s4-bill"], { opacity: 0 }, 0);
+  K.rise(tl, "#s4-year", T(56));
+  [0, 1, 2].forEach(function (i) { K.pop(tl, "#s4-i" + i, T(56, i * 0.08)); K.rise(tl, "#s4-p" + i, T(56, 0.1 + i * 0.08)); });
+  var P = [[3.00, 3.09, 3.18, 3.28], [3.50, 3.61, 3.71, 3.82], [100, 103, 106, 109]];
+  K.counter("s4y", "#s4-year", 0, "n", "YEAR ");
+  P.forEach(function (row, i) {
+    K.counter("s4p" + i, "#s4-p" + i, row[0], function (v) { return i < 2 ? "$" + v.toFixed(2) : "$" + Math.round(v); });
+  });
+  [57, 59, 61].forEach(function (w, k) {                 // "every YEAR, prices CLIMB a LITTLE"
+    K.step(tl, "s4y", T(w), k + 1, "#s4-year");
+    P.forEach(function (row, i) {
+      K.step(tl, "s4p" + i, T(w, 0.05), row[k + 1], "#s4-p" + i);
+      tl.fromTo("#s4-u" + i, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, T(w, 0.05))
+        .to("#s4-u" + i, { opacity: 0, duration: 0.2 }, T(w, 0.4));
+    });
+  });
+  K.pop(tl, "#s4-bill", T(63));
+  tl.fromTo("#s4-bar", { attr: { width: 360 } }, { attr: { width: 250 }, duration: T(69) - T(66), ease: "power1.inOut" }, T(66));   // "BUYS a little less"
+  K.pop(tl, "#s4-less", T(69, -0.05), { impact: true });
+  K.exit(tl, CAM, BLUR, DUR, 960, 540, 1.04);
+</script>

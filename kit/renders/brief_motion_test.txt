@@ -1,0 +1,5 @@
+THIS IS A 6-SECOND MOTION TEST (16:9, 1920x1080, 60 fps, no sound yet), not a finished video. It checks whether our reusable parts match the reference's look and motion.
+0.0-3.1 s: grey "saver" figure with a piggy bank (SAVED counter crawling to $3,100) vs a glowing white hero under a spotlight who hops 4 times with coin bursts (ASSETS 0->4); big money counter $0 -> $486,210; white pill swaps "SAVES LESS" -> "OWNS MORE" at 1.5 s. Slow camera push.
+3.1-3.46 s: whip pan right.
+3.46-6.0 s: a dark card "RULE · WHAT YOU WERE TAUGHT": SAVE $1 --> KEEP $1; an X stamps KEEP $1 at 4.25 s; "WORTH 100¢" steps to 91¢ as YEARS steps 1-3; pill "THE RULES REVERSE" pops at 5.3 s.
+Compare the LOOK and MOTION of the figure, spotlight, glow, dot grid, bokeh, pill, counters, card, stamp and whip pan against the reference's first 20 seconds. Ignore that the topic differs.

@@ -1,0 +1,60 @@
+<!-- s1 HOOK (0 - 4.49): "The person who saves every dollar is usually the one who stays broke."
+     Frame 0 already moving: saver drips coins into a piggy bank, the hero's money races up as he collects buildings. -->
+<!--@world-->
+  <!--@floor x1=120 x2=1800 y=800-->
+  <!--@spot x=1260 y=800-->
+
+  <!-- saver -->
+  <!--@pawn id=s1-saver x=600 y=800 kind=grey arms=hold-->
+  <!--@icon id=s1-piggy name=piggy-bank x=735 y=742 size=110 color=#8c8c8c-->
+  <g id="s1-drips" fill="none" stroke="#bdbdbd" stroke-width="2.5">
+    <g transform="translate(737 690)"><g id="s1-c0"><circle r="13"/><text y="6" text-anchor="middle" font-size="16" font-weight="900" fill="#bdbdbd" stroke="none">$</text></g></g>
+    <g transform="translate(737 690)"><g id="s1-c1"><circle r="13"/><text y="6" text-anchor="middle" font-size="16" font-weight="900" fill="#bdbdbd" stroke="none">$</text></g></g>
+    <g transform="translate(737 690)"><g id="s1-c2"><circle r="13"/><text y="6" text-anchor="middle" font-size="16" font-weight="900" fill="#bdbdbd" stroke="none">$</text></g></g>
+    <g transform="translate(737 690)"><g id="s1-c3"><circle r="13"/><text y="6" text-anchor="middle" font-size="16" font-weight="900" fill="#bdbdbd" stroke="none">$</text></g></g>
+  </g>
+  <!--@pill id=s1-pill x=600 y=560 text="SAVES EVERY DOLLAR" text2="STAYS BROKE" kind=dark-->
+  <!--@label id=s1-saved x=600 y=858 text="SAVED: $0"-->
+
+  <!-- hero (the owner) -->
+  <!--@pawn id=s1-hero x=1260 y=800 kind=hero arms=cheer-->
+  <g transform="translate(1260 640)"><g id="s1-coins" data-layout-ignore fill="none" stroke="#fff" stroke-width="2.5" filter="url(#KP_glow-s)">
+    <g><circle r="15"/><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g>
+    <g><circle r="15"/><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g>
+    <g><circle r="15"/><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g>
+    <g><circle r="15"/><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g>
+    <g><circle r="15"/><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g>
+  </g></g>
+  <!--@icon id=s1-b0 name=building-2 x=1420 y=762 size=70-->
+  <!--@icon id=s1-b1 name=building-2 x=1500 y=762 size=70-->
+  <!--@icon id=s1-b2 name=building-2 x=1580 y=762 size=70-->
+  <!--@icon id=s1-b3 name=building-2 x=1660 y=762 size=70-->
+  <!--@money id=s1-big x=1260 y=372 text="$0"-->
+  <!--@label id=s1-owns x=1260 y=858 text="OWNS: 0" color=#d8d8d8-->
+<!--@/world-->
+<script>
+  K.camSet(tl, CAM, 0, 960, 610, 1.1);
+  K.camMove(tl, CAM, 0, DUR, 985, 615, 1.15, "none");          // slow push, frame 0 already moving
+  K.drift(tl, "#s1-bk", DUR, 40, 14, 3);
+
+  K.counter("s1big", "#s1-big", 1840, "$");
+  K.roll(tl, "s1big", 0, 248310, DUR - 0.25, "power1.out");       // races from the first frame
+  K.counter("s1saved", "#s1-saved", 0, "$", "SAVED: ");
+  K.roll(tl, "s1saved", 0, 1240, DUR - 0.25, "none");              // the saver crawls
+  K.counter("s1owns", "#s1-owns", 0, "n", "OWNS: ");
+
+  tl.fromTo("#s1-hero-arm", { rotation: 30, svgOrigin: "0 -64" }, { rotation: 0, svgOrigin: "0 -64", duration: 0.35, ease: "back.out(2)" }, 0.1);
+  [0.45, 1.35, 2.25, 3.15].forEach(function (t, i) {
+    K.hop(tl, "#s1-hero", t, { h: 70 });
+    K.burst(tl, "#s1-coins", t + 0.1);
+    K.step(tl, "s1owns", t + 0.34, i + 1, "#s1-owns");
+    K.pop(tl, "#s1-b" + i, t + 0.3, { impact: true, from: 0.6 });
+  });
+  [0.15, 1.15, 2.15, 3.15].forEach(function (t, i) {
+    tl.fromTo("#s1-c" + i, { y: -150, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power2.in" }, t)
+      .to("#s1-c" + i, { opacity: 0, duration: 0.06 }, t + 0.32);
+  });
+  K.swapPill(tl, "#s1-pill", "#s1-pill-a", "#s1-pill-b", T(11, -0.05));    // "stays BROKE"
+  tl.to("#s1-saver", { y: 8, duration: 0.4, ease: "power2.out" }, T(12));  // slumps on "broke"
+  K.exit(tl, CAM, BLUR, DUR, 985, 615, 1.15);
+</script>

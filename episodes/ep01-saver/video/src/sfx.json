@@ -1,0 +1,36 @@
+{
+  "note": "[sound, when, volume]. when = w:<word index>[+/-s] or t:<seconds>. Every visual event gets a quiet sound (STYLE_BIBLE section 7).",
+  "cues": [
+    ["whoosh-short", "w:13-0.27", 0.32], ["whoosh-short", "w:27-0.27", 0.32], ["whoosh-short", "w:46-0.27", 0.32],
+    ["whoosh-short", "w:70-0.27", 0.32], ["whoosh-short", "w:122-0.27", 0.32], ["whoosh-short", "w:158-0.27", 0.32],
+    ["whoosh-short", "w:173-0.27", 0.32], ["whoosh-short", "w:190-0.27", 0.32],
+
+    ["coin_tick", "t:0.45", 0.35], ["coin_tick", "t:1.45", 0.35], ["coin_tick", "t:2.45", 0.35], ["coin_tick", "t:3.45", 0.35],
+    ["pop", "t:0.75", 0.3], ["pop", "t:1.65", 0.3], ["pop", "t:2.55", 0.3], ["pop", "t:3.45", 0.3],
+    ["click-soft", "w:11-0.05", 0.55],
+
+    ["click-soft", "w:13", 0.3], ["pop", "w:15", 0.22], ["pop", "w:19", 0.4], ["click-soft", "w:22", 0.35], ["pop", "w:26-0.05", 0.5],
+
+    ["pop", "w:30", 0.3], ["ping", "w:32", 0.3], ["coin_jar", "w:36+0.28", 0.55], ["coin_jar", "w:42+0.28", 0.55],
+
+    ["pop", "w:47", 0.4], ["pop", "w:56", 0.25], ["key-press", "w:57", 0.45], ["key-press", "w:59", 0.45], ["key-press", "w:61", 0.45],
+    ["pop", "w:63", 0.3], ["drain", "w:66", 0.35], ["click-soft", "w:69-0.05", 0.45],
+
+    ["pop", "w:74", 0.4], ["whoosh-short", "w:78", 0.25], ["vault", "w:79+0.05", 0.5], ["stamp", "w:81", 0.5],
+    ["key-press", "w:84+0.1", 0.35], ["key-press", "w:84+0.4", 0.35], ["key-press", "w:85+0.2", 0.35], ["key-press", "w:86+0.1", 0.35],
+    ["pop", "w:88", 0.35], ["pop", "w:95", 0.3], ["drain", "w:104", 0.45], ["ping", "w:110", 0.35], ["click-soft", "w:115-0.1", 0.4],
+    ["whoosh", "w:117", 0.18],
+
+    ["pop", "w:128", 0.4], ["whoosh-short", "w:132", 0.3],
+    ["click-soft", "w:135", 0.22], ["click-soft", "w:135+0.2", 0.22], ["click-soft", "w:135+0.4", 0.22], ["click-soft", "w:135+0.6", 0.22],
+    ["sparkle", "w:141", 0.25], ["pop", "w:145", 0.35], ["pop", "w:150", 0.3], ["chime", "w:155+0.2", 0.4],
+
+    ["pop", "w:158", 0.4], ["click-soft", "w:160", 0.4], ["pop", "w:161", 0.3], ["stamp", "w:166+0.3", 0.45],
+    ["pop", "w:166+0.1", 0.25], ["pop", "w:172-0.1", 0.45],
+
+    ["pop", "w:174", 0.4], ["click-soft", "w:176", 0.4], ["ping", "w:178", 0.35], ["coin_jar", "w:183+0.4", 0.5], ["sparkle", "w:185", 0.3],
+
+    ["pop", "w:192", 0.35], ["coin_tick", "w:197+0.27", 0.4], ["coin_tick", "w:198+0.27", 0.4], ["coin_tick", "w:199+0.27", 0.4],
+    ["coin_tick", "w:200+0.27", 0.4], ["pop", "w:200-0.1", 0.45], ["chime", "w:201", 0.45]
+  ]
+}

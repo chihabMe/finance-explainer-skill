@@ -1,0 +1,7 @@
+{
+ "coin_jar": ["single small coin dropping into an empty glass jar, clean clink, short, dry studio recording", 1.0],
+ "stamp": ["soft rubber stamp hitting paper on a wooden desk, short muted thud, clean", 0.6],
+ "vault": ["heavy metal vault door closing, deep clunk and latch, short, clean, no reverb tail", 1.6],
+ "coin_tick": ["tiny soft coin tick, subtle, very short UI sound", 0.5],
+ "drain": ["soft descending digital tone, gentle, short, minimal UI sound for value decreasing", 1.2]
+}

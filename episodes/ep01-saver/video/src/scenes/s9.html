@@ -1,0 +1,44 @@
+<!-- s9 (66.54 - 71.80): "The saver protects every dollar. The owner puts every dollar to work."  Mirrors the hook. -->
+<!--@world-->
+  <!--@floor x1=120 x2=1800 y=800-->
+  <!--@spot x=1260 y=800-->
+  <!--@pawn id=s9-saver x=600 y=800 kind=grey arms=hold-->
+  <!--@icon id=s9-piggy name=piggy-bank x=700 y=742 size=110 color=#8c8c8c-->
+  <!--@pill id=s9-pp x=600 y=560 text="PROTECTS EVERY DOLLAR" kind=dark-->
+  <!--@pawn id=s9-hero x=1260 y=800 kind=hero arms=point-->
+  <g id="s9-fly" fill="none" stroke="#fff" stroke-width="2.5" filter="url(#KP_glow-s)">
+    <g transform="translate(1300 690)"><g id="s9-c0"><circle r="15"/><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g></g>
+    <g transform="translate(1300 690)"><g id="s9-c1"><circle r="15"/><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g></g>
+    <g transform="translate(1300 690)"><g id="s9-c2"><circle r="15"/><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g></g>
+    <g transform="translate(1300 690)"><g id="s9-c3"><circle r="15"/><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g></g>
+  </g>
+  <!--@icon id=s9-b0 name=building-2 x=1420 y=762 size=70 color=#8c8c8c-->
+  <!--@icon id=s9-b1 name=store x=1500 y=762 size=70 color=#8c8c8c-->
+  <!--@icon id=s9-b2 name=factory x=1580 y=762 size=70 color=#8c8c8c-->
+  <!--@icon id=s9-b3 name=building-2 x=1660 y=762 size=70 color=#8c8c8c-->
+  <g id="s9-lit">
+    <!--@icon id=s9-l0 name=building-2 x=1420 y=762 size=70--><!--@icon id=s9-l1 name=store x=1500 y=762 size=70--><!--@icon id=s9-l2 name=factory x=1580 y=762 size=70--><!--@icon id=s9-l3 name=building-2 x=1660 y=762 size=70-->
+  </g>
+  <!--@money id=s9-big x=1260 y=372 text="$248,310"-->
+  <!--@pill id=s9-work x=1260 y=470 text="PUTS EVERY DOLLAR TO WORK"-->
+<!--@/world-->
+<script>
+  K.enter(tl, CAM, BLUR, 985, 615, 1.15);
+  K.camMove(tl, CAM, 0.24, DUR - 0.24, 960, 600, 1.08, "power1.inOut");   // gentle pull-back to the final frame
+  K.drift(tl, "#s9-bk", DUR, 40, 14, 3);
+  tl.set(["#s9-pp", "#s9-work"], { opacity: 0 }, 0);
+  for (var i = 0; i < 4; i++) tl.set(["#s9-l" + i, "#s9-c" + i], { opacity: 0 }, 0);
+  K.pop(tl, "#s9-pp", T(192));                                    // "PROTECTS every dollar"
+  tl.fromTo("#s9-saver", { scaleX: 1 }, { scaleX: 0.94, transformOrigin: "50% 100%", duration: 0.3, ease: "power2.out", immediateRender: false }, T(192));
+  K.counter("s9big", "#s9-big", 248310, "$");
+  K.roll(tl, "s9big", T(196), 391480, DUR - T(196) - 0.3, "power1.out");
+  // "the owner PUTS every DOLLAR to WORK": coins fly from the hero into each building, which lights up
+  [197, 198, 199, 200].forEach(function (w, i) {
+    var t = T(w, -0.05), dx = 120 + i * 80;
+    tl.fromTo("#s9-c" + i, { x: 0, y: 0, opacity: 1, scale: 1 }, { x: dx, y: 72, scale: 0.7, opacity: 1, duration: 0.32, ease: "power2.in" }, t)
+      .to("#s9-c" + i, { opacity: 0, duration: 0.05 }, t + 0.32);
+    K.pop(tl, "#s9-l" + i, t + 0.3, { impact: true, from: 0.7 });
+  });
+  K.pop(tl, "#s9-work", T(200, -0.1), { impact: true });
+  tl.fromTo("#s9-hero-arm", { rotation: 0, svgOrigin: "0 -64" }, { rotation: -45, svgOrigin: "0 -64", duration: 0.3, ease: "back.out(2)", immediateRender: false }, T(201));
+</script>

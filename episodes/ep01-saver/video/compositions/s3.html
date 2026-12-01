@@ -1,0 +1,296 @@
+<template><style>#root{position:absolute;inset:0;overflow:hidden;background:#000}#root svg{position:absolute;left:0;top:0}#root text{font-family:Inter,sans-serif}</style><div id="root" data-composition-id="s3" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-ignore>
+<defs>
+  
+  <filter id="s3-glow-s" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b1" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="b2" />
+    <feComponentTransfer in="b1" result="b1a"><feFuncA type="linear" slope="0.55" /></feComponentTransfer>
+    <feComponentTransfer in="b2" result="b2a"><feFuncA type="linear" slope="0.45" /></feComponentTransfer>
+    <feMerge><feMergeNode in="b2a" /><feMergeNode in="b1a" /><feMergeNode in="SourceGraphic" /></feMerge>
+  </filter>
+  <filter id="s3-glow-m" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b1" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="28" result="b2" />
+    <feComponentTransfer in="b1" result="b1a"><feFuncA type="linear" slope="0.4" /></feComponentTransfer>
+    <feComponentTransfer in="b2" result="b2a"><feFuncA type="linear" slope="0.35" /></feComponentTransfer>
+    <feMerge><feMergeNode in="b2a" /><feMergeNode in="b1a" /><feMergeNode in="SourceGraphic" /></feMerge>
+  </filter>
+  <filter id="s3-glow-l" x="-100%" y="-100%" width="300%" height="300%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="b1" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="60" result="b2" />
+    <feMerge><feMergeNode in="b2" /><feMergeNode in="b2" /><feMergeNode in="b1" /><feMergeNode in="SourceGraphic" /></feMerge>
+  </filter>
+  
+  <filter id="s3-whip" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feGaussianBlur id="s3-whip-b" stdDeviation="0 0" />
+  </filter>
+  <filter id="s3-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" /></filter>
+  <filter id="s3-bokeh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34" /></filter>
+  <filter id="s3-grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" stitchTiles="stitch" />
+    <feColorMatrix type="saturate" values="0" />
+  </filter>
+
+  
+  <linearGradient id="s3-beam" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.30" />
+    <stop offset="0.55" stop-color="#fff" stop-opacity="0.10" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0.03" />
+  </linearGradient>
+  <radialGradient id="s3-pool" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.22" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+  </radialGradient>
+  <radialGradient id="s3-vignette" cx="0.5" cy="0.48" r="0.75">
+    <stop offset="0.45" stop-color="#000" stop-opacity="0" />
+    <stop offset="1" stop-color="#000" stop-opacity="0.92" />
+  </radialGradient>
+  <radialGradient id="s3-halo" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.16" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+  </radialGradient>
+
+  
+  <pattern id="s3-dots" width="44" height="44" patternUnits="userSpaceOnUse">
+    <circle cx="22" cy="22" r="1.6" fill="#3a3a3a" />
+  </pattern>
+
+  
+  <symbol id="s3-pawn-body" viewBox="-50 -100 100 100" overflow="visible">
+    <path d="M-46 0 L-46 -52 A46 46 0 0 1 46 -52 L46 0 Q46 0 40 0 L-40 0 Q-46 0 -46 0 Z" />
+  </symbol>
+</defs>
+<defs></defs><rect width="1920" height="1080" fill="#000"/><!-- s3 (8.89 - 15.09): "And when you're young, that's mostly true, because a dollar in the jar is a dollar you didn't waste." -->
+<g id="s3-bk" filter="url(#s3-bokeh)"><circle cx="260" cy="250" r="150" fill="#fff" opacity="0.06"/><circle cx="1650" cy="210" r="190" fill="#fff" opacity="0.055"/><circle cx="1500" cy="880" r="130" fill="#fff" opacity="0.05"/><circle cx="420" cy="900" r="210" fill="#fff" opacity="0.045"/><circle cx="980" cy="120" r="110" fill="#fff" opacity="0.04"/></g><g filter="url(#s3-whip)"><g id="s3-punch"><g id="s3-cam"><rect x="-3000" y="-2000" width="9000" height="5000" fill="url(#s3-dots)"/>
+  <line x1="300" y1="820" x2="1620" y2="820" stroke="#4d4d4d" stroke-width="2"/>
+  <g id="s3-spot0" class="spot"><polygon id="s3-spot0-beam" points="1174.4,-60 1225.6,-60 1312,820 1088,820" fill="url(#s3-beam)" filter="url(#s3-soft)"/><ellipse cx="1200" cy="820" rx="152" ry="36" fill="url(#s3-pool)"/><ellipse id="s3-spot0-ring" cx="1200" cy="822" rx="76.8" ry="19" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="9 8"/></g>
+  <g transform="translate(820 820) scale(1.1)"><g id="s3-jar"><g id="s3-jar-coins"></g><path d="M-95 -250 L-95 -18 Q-95 0 -77 0 L77 0 Q95 0 95 -18 L95 -250 Q95 -268 77 -272 L-77 -272 Q-95 -268 -95 -250 Z" fill="#ffffff" fill-opacity="0.03" stroke="#e8e8e8" stroke-width="3" filter="url(#s3-glow-s)" pathLength="1"/><rect x="-78" y="-300" width="156" height="30" rx="8" fill="#0e0e0e" stroke="#e8e8e8" stroke-width="3"/><path d="M-72 -230 L-72 -40" stroke="#fff" stroke-opacity="0.18" stroke-width="10" stroke-linecap="round"/></g></g>
+  <g transform="translate(820 820)"><g id="s3-coin0" fill="none" stroke="#fff" stroke-width="3" filter="url(#s3-glow-s)"><ellipse cx="-30" cy="-16" rx="34" ry="12"/><ellipse cx="-30" cy="-26" rx="34" ry="12" fill="#0e0e0e"/></g></g>
+  <g transform="translate(820 820)"><g id="s3-coin1" fill="none" stroke="#fff" stroke-width="3" filter="url(#s3-glow-s)"><ellipse cx="34" cy="-16" rx="34" ry="12"/><ellipse cx="34" cy="-26" rx="34" ry="12" fill="#0e0e0e"/></g></g>
+  <g transform="translate(1200 820) scale(0.72)"><g id="s3-kid-idle"><g id="s3-kid" fill="#fff" filter="url(#s3-glow-s)"><path d="M-42 0 L-42 -56 A42 42 0 0 1 42 -56 L42 0 Z"/><circle cx="0" cy="-131" r="29"/><g id="s3-kid-arm"><g transform="translate(36 -64) rotate(-10)"><rect x="0" y="-7" width="60" height="14" rx="7"/></g></g></g></g></g>
+  <text id="s3-young" x="1200" y="640" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="4.5" fill="#d8d8d8">WHEN YOU'RE YOUNG</text>
+  <g transform="translate(1010 330)"><g id="s3-true" class="pill"><rect height="56" fill="#fff" filter="url(#s3-glow-s)"/><text id="s3-true-a" y="11" text-anchor="middle" font-size="30" font-weight="700" letter-spacing="4.5" fill="#000">MOSTLY TRUE</text></g></g>
+  <text id="s3-nw" x="820" y="880" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="4.5" fill="#d8d8d8">NOT WASTED: $0</text>
+</g></g></g><g id="s3-motes" opacity="0.85" filter="url(#s3-glow-s)"><circle cx="1440" cy="740" r="1.4" fill="#fff"/><circle cx="43" cy="708" r="2.7" fill="#fff"/><circle cx="1874" cy="479" r="1.4" fill="#fff"/><circle cx="199" cy="1103" r="1.9" fill="#fff"/><circle cx="254" cy="826" r="2.3" fill="#fff"/><circle cx="1715" cy="360" r="2.1" fill="#fff"/><circle cx="907" cy="862" r="2.2" fill="#fff"/><circle cx="665" cy="527" r="1.2" fill="#fff"/><circle cx="1322" cy="678" r="1.6" fill="#fff"/><circle cx="1145" cy="977" r="1.4" fill="#fff"/><circle cx="1289" cy="326" r="1.7" fill="#fff"/><circle cx="1571" cy="340" r="1.7" fill="#fff"/><circle cx="888" cy="999" r="3.0" fill="#fff"/><circle cx="865" cy="236" r="1.8" fill="#fff"/><circle cx="1056" cy="420" r="2.0" fill="#fff"/><circle cx="1061" cy="282" r="2.1" fill="#fff"/><circle cx="848" cy="1021" r="1.9" fill="#fff"/><circle cx="794" cy="732" r="1.4" fill="#fff"/><circle cx="1048" cy="1172" r="3.0" fill="#fff"/><circle cx="496" cy="242" r="1.7" fill="#fff"/><circle cx="590" cy="368" r="3.0" fill="#fff"/><circle cx="1796" cy="185" r="2.0" fill="#fff"/><circle cx="420" cy="1035" r="2.3" fill="#fff"/><circle cx="603" cy="492" r="2.1" fill="#fff"/><circle cx="903" cy="1035" r="2.7" fill="#fff"/><circle cx="902" cy="805" r="1.4" fill="#fff"/><circle cx="837" cy="229" r="1.4" fill="#fff"/><circle cx="1698" cy="312" r="1.7" fill="#fff"/><circle cx="1469" cy="577" r="1.3" fill="#fff"/><circle cx="98" cy="747" r="3.2" fill="#fff"/><circle cx="540" cy="720" r="2.3" fill="#fff"/><circle cx="561" cy="801" r="1.2" fill="#fff"/><circle cx="1659" cy="142" r="3.2" fill="#fff"/><circle cx="945" cy="288" r="2.3" fill="#fff"/><circle cx="1168" cy="141" r="1.9" fill="#fff"/><circle cx="1138" cy="783" r="2.8" fill="#fff"/><circle cx="629" cy="1138" r="2.7" fill="#fff"/><circle cx="1604" cy="595" r="2.8" fill="#fff"/><circle cx="1309" cy="575" r="1.6" fill="#fff"/><circle cx="256" cy="543" r="1.5" fill="#fff"/><circle cx="1051" cy="692" r="2.0" fill="#fff"/><circle cx="1038" cy="541" r="1.9" fill="#fff"/><circle cx="1076" cy="924" r="2.4" fill="#fff"/><circle cx="1845" cy="1010" r="1.6" fill="#fff"/><circle cx="1459" cy="275" r="1.6" fill="#fff"/><circle cx="596" cy="358" r="1.6" fill="#fff"/></g><rect width="1920" height="1080" fill="url(#s3-vignette)" pointer-events="none"/><rect width="1920" height="1080" filter="url(#s3-grain)" opacity="0.05" pointer-events="none"/>
+</svg></div><script>/* cryothum-style motion kit. Pure functions of timeline time: every helper adds tweens to the scene's
+   paused timeline `tl`, so any frame renders on its own. Rules from STYLE_BIBLE §5. */
+var K = (function () {
+  var S = {}; // per-scene proxies for counters
+
+  function el(sel) { return typeof sel === "string" ? document.querySelector(sel) : sel; }
+
+  // Fit a pill's rounded rect to its text (measured once at build, before any tween).
+  function pillFit(sel, padX) {
+    var g = el(sel), t = g.querySelector("text"), r = g.querySelector("rect");
+    var b = t.getBBox(), h = +r.getAttribute("height"), px = padX == null ? h * 0.55 : padX;
+    r.setAttribute("width", b.width + px * 2);
+    r.setAttribute("x", -(b.width + px * 2) / 2);
+    r.setAttribute("rx", h / 2);
+    r.setAttribute("y", -h / 2);
+  }
+
+  // Arrival: scale 0.85 -> 1 + fade, small overshoot only when `impact` (pills, stamps, hero reveals).
+  function pop(tl, sel, t, o) {
+    o = o || {};
+    // Never animate an element that carries its own transform="translate(..)": wrap it and animate the inner <g>.
+    var a = { opacity: 0, scale: o.from || 0.85, transformOrigin: o.origin || "50% 50%" };
+    var b = { opacity: 1, scale: 1, duration: o.dur || 0.3, ease: o.impact ? "back.out(1.7)" : "expo.out" };
+    if (o.dy) { a.y = o.dy; b.y = 0; }
+    tl.fromTo(sel, a, b, t);
+  }
+  function out(tl, sel, t, o) {
+    o = o || {};
+    tl.to(sel, { opacity: 0, scale: o.to || 0.92, duration: o.dur || 0.16, ease: "power3.in", transformOrigin: "50% 50%" }, t);
+  }
+  // Label/value fade with a 6 px lift (micro labels).
+  function rise(tl, sel, t, o) {
+    o = o || {};
+    tl.fromTo(sel, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: o.dur || 0.25, ease: "power3.out" }, t);
+  }
+  // Drop in from above with a slight tilt (cards, blocks), landing on expo.out.
+  function drop(tl, sel, t, o) {
+    o = o || {};
+    tl.fromTo(sel, { opacity: 0, y: -(o.h || 260), rotation: o.rot == null ? -8 : o.rot, transformOrigin: "50% 50%" },
+      { opacity: 1, y: 0, rotation: 0, duration: o.dur || 0.34, ease: "power3.out" }, t);
+  }
+  // Stamp: big X / check slams down 1.6 -> 1 with a short white flash on the target.
+  function stamp(tl, sel, t, o) {
+    o = o || {};
+    tl.fromTo(sel, { opacity: 0, scale: 1.7, transformOrigin: "50% 50%" },
+      { opacity: 1, scale: 1, duration: 0.18, ease: "power4.out" }, t);
+    if (o.flash) tl.fromTo(o.flash, { opacity: 0.0 }, { opacity: 0.9, duration: 0.05, yoyo: true, repeat: 1, ease: "none" }, t + 0.04);
+  }
+  // Hero hop: up, squash on landing.
+  function hop(tl, sel, t, o) {
+    o = o || {};
+    var h = o.h || 34;
+    tl.fromTo(sel, { y: 0 }, { y: -h, duration: 0.16, ease: "power2.out", immediateRender: false }, t)
+      .fromTo(sel, { y: -h }, { y: 0, duration: 0.18, ease: "power2.in", immediateRender: false }, t + 0.16)
+      .fromTo(sel, { scaleY: 0.9, scaleX: 1.06, transformOrigin: "50% 100%" },
+        { scaleY: 1, scaleX: 1, duration: 0.22, ease: "back.out(2)" }, t + 0.34);
+  }
+  // Numbers. fmt: "$" money with commas, "n" plain, or a function.
+  function format(v, fmt) {
+    if (typeof fmt === "function") return fmt(v);
+    var n = Math.round(v), s = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    if (fmt === "$") return (n < 0 ? "-$" : "$") + s;
+    return (n < 0 ? "-" : "") + s;
+  }
+  function counter(id, sel, start, fmt, prefix) {
+    var node = el(sel), p = { v: start };
+    S[id] = { p: p, node: node, fmt: fmt, prefix: prefix || "" };
+    node.textContent = (prefix || "") + format(start, fmt);
+    return S[id];
+  }
+  function render(c) { c.node.textContent = c.prefix + format(c.p.v, c.fmt); }
+  // Smooth roll (money). ease "power1.in" reads as compounding.
+  function roll(tl, id, t, to, dur, ease) {
+    var c = S[id];
+    tl.to(c.p, { v: to, duration: dur, ease: ease || "none", onUpdate: function () { render(c); } }, t);
+  }
+  // Discrete step with a bump + brightness flash on the number.
+  function step(tl, id, t, to, bumpSel) {
+    var c = S[id];
+    tl.to(c.p, { v: to, duration: 0.001, ease: "none", onUpdate: function () { render(c); } }, t);
+    if (bumpSel) tl.fromTo(bumpSel, { scale: 1.18, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.22, ease: "power3.out" }, t);
+  }
+  // Swap the text inside a pill: old text blurs out, rect re-fits, new text lands.
+  function swapPill(tl, pillSel, oldSel, newSel, t) {
+    tl.to(oldSel, { opacity: 0, duration: 0.12, ease: "power2.in" }, t)
+      .fromTo(newSel, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.2, ease: "expo.out" }, t + 0.1);
+    var g = el(pillSel), r = g.querySelector("rect"), n = el(newSel), b = n.getBBox(), h = +r.getAttribute("height");
+    var w = b.width + h * 1.1;
+    tl.to(r, { attr: { width: w, x: -w / 2 }, duration: 0.3, ease: "expo.out" }, t + 0.06)
+      .fromTo(pillSel, { scale: 1.08, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, t + 0.1);
+  }
+  // Camera. `cam` is a <g> holding the whole world; x/y in world px, s = zoom, around the frame centre.
+  function camSet(tl, cam, t, x, y, s) {
+    tl.set(cam, { x: 960 - x * s, y: 540 - y * s, scale: s, svgOrigin: "0 0" }, t);
+  }
+  function camMove(tl, cam, t, dur, x, y, s, ease) {
+    tl.to(cam, { x: 960 - x * s, y: 540 - y * s, scale: s, svgOrigin: "0 0", duration: dur, ease: ease || "power2.inOut" }, t);
+  }
+  // Whip pan: fast both-ways ease; motion blur comes from data-motion-blur on the root.
+  // Pass blurSel = the feGaussianBlur inside the s3-whip filter wrapped around the world: it smears
+  // horizontally, peaking at the fastest frame (mid-move), then sharpens as the camera lands.
+  function whip(tl, cam, t, x, y, s, blurSel, dur) {
+    dur = dur || 0.36;
+    camMove(tl, cam, t, dur, x, y, s, "power3.inOut");
+    if (blurSel) {
+      tl.fromTo(blurSel, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "42 0" }, duration: dur / 2, ease: "power2.in", immediateRender: false }, t)
+        .fromTo(blurSel, { attr: { stdDeviation: "42 0" } }, { attr: { stdDeviation: "0 0" }, duration: dur / 2, ease: "power2.out", immediateRender: false }, t + dur / 2);
+    }
+  }
+  // Scene seams: every scene enters from the right with a decaying smear and leaves to the left with a rising
+  // smear, so consecutive scenes read as one continuous whip pan (STYLE_BIBLE §1: no hard cuts).
+  function enter(tl, cam, blurSel, x, y, s) {
+    camSet(tl, cam, 0, x + 520 / s, y, s);
+    camMove(tl, cam, 0, 0.24, x, y, s, "power3.out");
+    tl.fromTo(blurSel, { attr: { stdDeviation: "40 0" } }, { attr: { stdDeviation: "0 0" }, duration: 0.22, ease: "power2.out" }, 0);
+  }
+  function exit(tl, cam, blurSel, tEnd, x, y, s) {
+    var d = 0.17;
+    tl.to(cam, { x: 960 - (x - 520 / s) * s, y: 540 - y * s, scale: s, svgOrigin: "0 0", duration: d, ease: "power3.in" }, tEnd - d);
+    tl.fromTo(blurSel, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "40 0" }, duration: d, ease: "power2.in", immediateRender: false }, tEnd - d);
+  }
+  // ---------- life layer (STYLE_BIBLE §5: never a still frame) ----------
+  // Breathing + sway on a figure's idle wrapper (<id>-idle): two sine loops with different periods read as alive.
+  function idle(tl, sel, len, o) {
+    o = o || {};
+    var amp = o.amp == null ? 0.028 : o.amp, p = o.period || 1.7, ph = o.phase || 0;
+    var n = Math.max(1, Math.ceil(len / p));
+    tl.fromTo(sel, { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" },
+      { scaleY: 1 + amp, scaleX: 1 - amp * 0.5, transformOrigin: "50% 100%", duration: p / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, ph);
+    var q = p * 1.37, m = Math.max(1, Math.ceil(len / q));
+    tl.fromTo(sel, { rotation: -(o.sway || 1.6) }, { rotation: o.sway || 1.6, transformOrigin: "50% 100%", duration: q / 2, ease: "sine.inOut", yoyo: true, repeat: m * 2 - 1 }, ph * 0.5);
+  }
+  // Dust motes: every child of `sel` rises slowly and twinkles; positions are fixed in the markup, speeds from a seeded LCG.
+  function motes(tl, sel, len, seed) {
+    var kids = el(sel).children, s = seed || 7;
+    function rnd() { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }
+    for (var i = 0; i < kids.length; i++) {
+      var sp = 8 + rnd() * 22, dx = (rnd() - 0.5) * 40, tw = 1.1 + rnd() * 1.8, n = Math.max(1, Math.ceil(len / tw));
+      tl.fromTo(kids[i], { x: 0, y: 0 }, { x: dx, y: -sp * len, duration: len, ease: "none" }, 0);
+      tl.fromTo(kids[i], { opacity: 0.15 + rnd() * 0.2 }, { opacity: 0.55 + rnd() * 0.35, duration: tw / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, rnd() * 0.8);
+    }
+  }
+  // Spotlight life: the dashed floor ring keeps turning, the beam breathes.
+  function spotLife(tl, id, len) {
+    var ring = el(id + "-ring"), beam = el(id + "-beam");
+    if (ring) tl.fromTo(ring, { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -17 * Math.ceil(len * 1.6) }, duration: len, ease: "none" }, 0);
+    if (beam) { var n = Math.max(1, Math.ceil(len / 2.6));
+      tl.fromTo(beam, { opacity: 0.8 }, { opacity: 1, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, 0); }
+  }
+  // Draw-on: strokes trace themselves (icons, cards, jars carry pathLength="1"); `sel` may match several elements.
+  function draw(tl, sel, t, dur, o) {
+    o = o || {};
+    tl.set(sel, { opacity: 1 }, t);
+    tl.fromTo(sel, { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": o.reverse ? -1 : 1 } },
+      { attr: { "stroke-dashoffset": 0 }, duration: dur || 0.6, ease: o.ease || "power2.inOut" }, t);
+  }
+  // Ripple ring at an impact (a pre-placed <circle class="ring">).
+  function ring(tl, sel, t, o) {
+    o = o || {};
+    tl.fromTo(sel, { scale: 0.3, opacity: 0.85, transformOrigin: "50% 50%" },
+      { scale: o.to || 2.0, opacity: 0, transformOrigin: "50% 50%", duration: o.dur || 0.6, ease: "power2.out" }, t);
+  }
+  // Camera punch on a key word: a quick 3% zoom that settles (on the punch wrapper, so it stacks with camera moves).
+  function punch(tl, sel, t, amt) {
+    var a = 1 + (amt || 0.03);
+    tl.fromTo(sel, { scale: 1, svgOrigin: "960 540" }, { scale: a, svgOrigin: "960 540", duration: 0.1, ease: "power2.out", immediateRender: false }, t)
+      .fromTo(sel, { scale: a, svgOrigin: "960 540" }, { scale: 1, svgOrigin: "960 540", duration: 0.45, ease: "power2.out", immediateRender: false }, t + 0.1);
+  }
+  // Arm gesture: rotate an arm group to `deg` and back after `hold` seconds.
+  function gesture(tl, sel, t, deg, hold, from) {
+    tl.fromTo(sel, { rotation: from || 0, svgOrigin: "0 -64" }, { rotation: deg, svgOrigin: "0 -64", duration: 0.22, ease: "back.out(2)", immediateRender: false }, t);
+    if (hold) tl.fromTo(sel, { rotation: deg, svgOrigin: "0 -64" }, { rotation: from || 0, svgOrigin: "0 -64", duration: 0.3, ease: "power2.inOut", immediateRender: false }, t + 0.22 + hold);
+  }
+  // Move an element through points [[x,y],...] at constant speed (e.g. a marker riding a line as it draws).
+  function ride(tl, sel, t, dur, pts) {
+    var L = [0], tot = 0;
+    for (var i = 1; i < pts.length; i++) { tot += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(tot); }
+    tl.set(sel, { x: pts[0][0], y: pts[0][1] }, t);
+    for (var j = 1; j < pts.length; j++)
+      tl.to(sel, { x: pts[j][0], y: pts[j][1], duration: dur * (L[j] - L[j - 1]) / tot, ease: "none" }, t + dur * L[j - 1] / tot);
+  }
+  // Background life: bokeh drift as finite sine yoyos covering `len` seconds (no repeat:-1).
+  function drift(tl, sel, len, dx, dy, period) {
+    var n = Math.ceil(len / period);
+    tl.fromTo(sel, { x: -dx / 2, y: -dy / 2 }, { x: dx / 2, y: dy / 2, duration: period, ease: "sine.inOut", yoyo: true, repeat: n }, 0);
+  }
+  // A burst of coins rising from (x,y): each child of `sel` flies up on its own arc and fades.
+  function burst(tl, sel, t) {
+    var kids = el(sel).children;
+    for (var i = 0; i < kids.length; i++) {
+      var a = (-90 + (i - (kids.length - 1) / 2) * 28) * Math.PI / 180, d = 120 + (i % 2) * 50;
+      tl.fromTo(kids[i], { x: 0, y: 0, opacity: 0, scale: 0.6, transformOrigin: "50% 50%" },
+        { x: Math.cos(a) * d, y: Math.sin(a) * d, opacity: 1, scale: 1, duration: 0.42, ease: "power2.out" }, t + i * 0.03)
+        .to(kids[i], { opacity: 0, duration: 0.2, ease: "power1.in" }, t + 0.32 + i * 0.03);
+    }
+  }
+  return { pillFit: pillFit, pop: pop, out: out, rise: rise, drop: drop, stamp: stamp, hop: hop, counter: counter,
+    roll: roll, step: step, swapPill: swapPill, camSet: camSet, camMove: camMove, whip: whip, drift: drift, burst: burst,
+    enter: enter, exit: exit, idle: idle, motes: motes, spotLife: spotLife, draw: draw, ring: ring, punch: punch,
+    gesture: gesture, ride: ride,
+    format: format };
+})();
+
+(function(){var W=[0.0, 0.232, 0.604, 0.789, 1.173, 1.509, 2.241, 2.496, 2.926, 3.065, 3.204, 3.355, 3.657, 4.644, 5.016, 5.375, 5.654, 5.84, 6.327, 6.536, 6.943, 7.082, 7.21, 7.465, 7.651, 7.767, 8.057, 9.044, 9.218, 9.369, 9.59, 10.217, 10.577, 11.029, 11.378, 11.668, 11.761, 12.109, 12.202, 12.318, 13.015, 13.224, 13.305, 13.7, 13.874, 14.246, 15.244, 15.5, 15.883, 16.266, 16.521, 16.846, 16.962, 17.113, 17.195, 17.462, 18.135, 18.483, 18.808, 19.354, 19.737, 19.818, 20.387, 20.608, 20.736, 21.003, 21.386, 21.723, 21.804, 22.082, 22.837, 23.22, 23.499, 23.638, 23.882, 24.103, 24.451, 24.764, 24.857, 24.973, 25.414, 25.751, 26.088, 26.541, 27.063, 27.4, 27.643, 28.236, 28.41, 28.793, 29.083, 29.559, 29.907, 30.836, 31.022, 31.219, 31.695, 32.078, 32.345, 32.612, 32.984, 33.1, 33.715, 33.924, 34.203, 34.551, 34.76, 35.329, 35.666, 35.945, 36.571, 36.931, 37.059, 37.791, 37.976, 38.15, 38.452, 38.998, 39.3, 39.695, 39.985, 40.136, 41.227, 41.448, 41.808, 42.086, 42.249, 42.458, 42.574, 42.888, 43.131, 43.828, 44.025, 44.269, 44.35, 44.687, 44.989, 45.14, 45.5, 45.628, 46.649, 46.823, 46.951, 47.415, 47.984, 48.646, 48.948, 49.238, 50.306, 50.469, 50.678, 50.968, 51.189, 51.456, 51.723, 52.454, 52.93, 53.337, 54.149, 54.497, 55.519, 55.983, 56.262, 56.68, 57.365, 57.62, 58.003, 58.433, 58.77, 58.967, 59.083, 59.327, 59.478, 60.291, 60.616, 60.999, 61.185, 61.428, 61.545, 62.497, 63.042, 63.205, 63.391, 63.541, 63.959, 64.714, 65.306, 65.48, 65.654, 65.771, 66.688, 66.908, 67.373, 67.942, 68.302, 68.987, 69.207, 69.602, 69.892, 70.159, 70.496, 70.658];var S0=8.894;var DUR=6.2;function T(i,d){return Math.max(0,W[i]-S0+(d||0));}var CAM='#s3-cam',BLUR='#s3-whip-b',PUNCH='#s3-punch';document.querySelectorAll('#root .pill').forEach(function(p){K.pillFit(p);});var tl=gsap.timeline({paused:true});
+K.motes(tl,'#s3-motes',DUR,645);K.idle(tl,'#s3-kid-idle',DUR,{amp:0.03,period:1.55,phase:0.00});K.spotLife(tl,'#s3-spot0',DUR);
+
+  K.enter(tl, CAM, BLUR, 990, 580, 1.2);
+  K.camMove(tl, CAM, 0.24, DUR - 0.24, 980, 590, 1.27, "none");
+  K.drift(tl, "#s3-bk", DUR, 40, 14, 3);
+  K.rise(tl, "#s3-young", T(30));
+  K.hop(tl, "#s3-kid", T(30), { h: 40 });
+  K.pop(tl, "#s3-true", T(32), { impact: true });
+  K.counter("s3nw", "#s3-nw", 0, "$", "NOT WASTED: ");
+  [36, 42].forEach(function (w, i) {                     // "a DOLLAR in the jar", "a DOLLAR you didn't waste"
+    tl.fromTo("#s3-coin" + i, { y: -520, opacity: 0, rotation: i ? 12 : -12, transformOrigin: "50% 50%" },
+      { y: -i * 0, opacity: 1, rotation: 0, duration: 0.42, ease: "power2.in" }, T(w, -0.1));
+    tl.fromTo("#s3-coin" + i, { scaleY: 0.8 }, { scaleY: 1, duration: 0.2, ease: "back.out(3)" }, T(w, 0.32));
+    K.step(tl, "s3nw", T(w, 0.32), i + 1, "#s3-nw");
+  });
+  K.exit(tl, CAM, BLUR, DUR, 980, 590, 1.27);
+
+window.__timelines['s3']=tl;})();</script></template>

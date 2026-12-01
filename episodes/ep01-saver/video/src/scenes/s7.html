@@ -1,0 +1,36 @@
+<!-- s7 (54.00 - 60.14): "Same discipline. Same ten thousand dollars. The only difference is where the money was sitting." -->
+<!--@world-->
+  <!--@floor x1=200 x2=1720 y=860-->
+  <!--@pill id=s7-pill x=960 y=190 text="SAME DISCIPLINE" text2="SAME $10,000"-->
+  <!--@card id=s7-l x=620 y=430 w=360 h=150-->
+    <text y="22" text-anchor="middle" font-size="64" font-weight="900" fill="#d8d8d8">$10,000</text>
+  <!--@/card-->
+  <!--@card id=s7-r x=1300 y=430 w=360 h=150-->
+    <text y="22" text-anchor="middle" font-size="64" font-weight="900" fill="#fff" filter="url(#KP_glow-s)">$10,000</text>
+  <!--@/card-->
+  <!--@jar id=s7-jar x=620 y=860 s=0.85-->
+  <g id="s7-row">
+    <!--@icon id=s7-b0 name=building-2 x=1180 y=800 size=84--><!--@icon id=s7-b1 name=store x=1300 y=800 size=84--><!--@icon id=s7-b2 name=factory x=1420 y=800 size=84-->
+    <!--@icon id=s7-b3 name=building-2 x=1240 y=700 size=84--><!--@icon id=s7-b4 name=store x=1360 y=700 size=84-->
+  </g>
+  <!--@label id=s7-ll x=620 y=920 text="SITTING IN A JAR"-->
+  <!--@label id=s7-rl x=1300 y=920 text="SITTING IN COMPANIES" color=#d8d8d8-->
+  <!--@pill id=s7-where x=960 y=1000 text="WHERE IT SITS"-->
+<!--@/world-->
+<script>
+  K.enter(tl, CAM, BLUR, 960, 560, 1.0);
+  K.camMove(tl, CAM, 0.24, DUR - 0.24, 960, 590, 1.0, "none");
+  K.drift(tl, "#s7-bk", DUR, 40, 14, 3);
+  tl.set(["#s7-r", "#s7-jar", "#s7-row", "#s7-ll", "#s7-rl", "#s7-where"], { opacity: 0 }, 0);
+  K.pop(tl, "#s7-pill", T(158), { impact: true });               // "SAME DISCIPLINE"
+  K.pop(tl, "#s7-l", T(158, 0.1));
+  K.swapPill(tl, "#s7-pill", "#s7-pill-a", "#s7-pill-b", T(160)); // "SAME ten thousand dollars"
+  K.pop(tl, "#s7-r", T(161));
+  K.camMove(tl, CAM, T(165), 0.7, 960, 640, 0.96, "power2.inOut");
+  K.drop(tl, "#s7-jar", T(166), { h: 300, rot: 0 });             // "the only DIFFERENCE is WHERE"
+  tl.to("#s7-row", { opacity: 1, duration: 0.01 }, T(166));
+  for (var i = 0; i < 5; i++) K.pop(tl, "#s7-b" + i, T(166, 0.05 + i * 0.06), { from: 0.4, impact: true });
+  K.rise(tl, "#s7-ll", T(168)); K.rise(tl, "#s7-rl", T(169));
+  K.pop(tl, "#s7-where", T(172, -0.1), { impact: true });          // "...was SITTING"
+  K.exit(tl, CAM, BLUR, DUR, 960, 640, 0.96);
+</script>

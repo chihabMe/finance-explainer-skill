@@ -1,0 +1,14 @@
+{
+  "name": "kit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.4 preview",
+    "check": "npx --yes hyperframes@0.10.4 check",
+    "render": "npx --yes hyperframes@0.10.4 render",
+    "publish": "npx --yes hyperframes@0.10.4 publish"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.85.0"
+  }
+}

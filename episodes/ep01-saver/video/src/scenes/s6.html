@@ -1,0 +1,52 @@
+<!-- s6 (41.08 - 54.00): "Now picture someone who used the same ten thousand to own a small piece of hundreds of companies.
+     At the market's long-run average, even after inflation, it could buy what more than thirty-five thousand buys today." -->
+<!--@world-->
+  <!--@floor x1=80 x2=1840 y=840-->
+  <!--@spot x=330 y=840-->
+  <!--@pawn id=s6-hero x=330 y=840 kind=hero arms=point-->
+  <!--@card id=s6-cash x=330 y=580 w=230 h=96-->
+    <text y="16" text-anchor="middle" font-size="44" font-weight="900" fill="#fff">$10,000</text>
+  <!--@/card-->
+  <g id="s6-grid">
+    <!--@icon id=s6-g0 name=building-2 x=820 y=330 size=78--><!--@icon id=s6-g1 name=store x=960 y=330 size=78--><!--@icon id=s6-g2 name=factory x=1100 y=330 size=78--><!--@icon id=s6-g3 name=building-2 x=1240 y=330 size=78--><!--@icon id=s6-g4 name=store x=1380 y=330 size=78--><!--@icon id=s6-g5 name=factory x=1520 y=330 size=78-->
+    <!--@icon id=s6-g6 name=factory x=820 y=460 size=78--><!--@icon id=s6-g7 name=building-2 x=960 y=460 size=78--><!--@icon id=s6-g8 name=store x=1100 y=460 size=78--><!--@icon id=s6-g9 name=factory x=1240 y=460 size=78--><!--@icon id=s6-g10 name=building-2 x=1380 y=460 size=78--><!--@icon id=s6-g11 name=store x=1520 y=460 size=78-->
+    <!--@icon id=s6-g12 name=store x=820 y=590 size=78--><!--@icon id=s6-g13 name=factory x=960 y=590 size=78--><!--@icon id=s6-g14 name=building-2 x=1100 y=590 size=78--><!--@icon id=s6-g15 name=store x=1240 y=590 size=78--><!--@icon id=s6-g16 name=factory x=1380 y=590 size=78--><!--@icon id=s6-g17 name=building-2 x=1520 y=590 size=78-->
+  </g>
+  <!--@label id=s6-hund x=1170 y=700 text="HUNDREDS OF COMPANIES" color=#d8d8d8-->
+  <g id="s6-chart" fill="none">
+    <line x1="760" y1="780" x2="1620" y2="780" stroke="#5a5a5a" stroke-width="2"/>
+    <line x1="760" y1="780" x2="760" y2="260" stroke="#5a5a5a" stroke-width="2"/>
+    <path id="s6-line" d="M760 760 L820 742 L860 752 L910 720 L950 730 L1000 690 L1040 704 L1090 660 L1130 676 L1180 620 L1220 640 L1270 580 L1310 596 L1360 520 L1400 540 L1450 452 L1490 470 L1540 380 L1580 392 L1620 300"
+      stroke="#fff" stroke-width="4" stroke-linecap="butt" stroke-linejoin="round" filter="url(#KP_glow-s)" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+  </g>
+  <!--@label id=s6-avg x=1190 y=830 text="LONG-RUN AVERAGE" size=26 color=#9a9a9a-->
+  <!--@pill id=s6-after x=1040 y=205 text="EVEN AFTER INFLATION" kind=dark-->
+  <!--@label id=s6-buysl x=1600 y=110 text="WHAT IT BUYS" size=24 color=#8f8f8f-->
+  <!--@money id=s6-buys x=1600 y=196 text="$10,000" size=84-->
+<!--@/world-->
+<script>
+  K.enter(tl, CAM, BLUR, 960, 540, 1.0);
+  K.camMove(tl, CAM, 0.24, DUR - 0.24, 990, 530, 1.05, "none");
+  K.drift(tl, "#s6-bk", DUR, 40, 14, 3);
+  tl.set(["#s6-hund", "#s6-chart", "#s6-avg", "#s6-buysl", "#s6-buys"], { opacity: 0 }, 0);
+  for (var i = 0; i < 18; i++) tl.set("#s6-g" + i, { opacity: 0 }, 0);
+  // "used the SAME TEN THOUSAND to OWN a small piece of HUNDREDS of companies"
+  K.pop(tl, "#s6-cash", T(128), { impact: true });
+  tl.fromTo("#s6-cash", { x: 0, y: 0, scale: 1, opacity: 1 }, { x: 830, y: -120, scale: 0.3, opacity: 0, duration: 0.55, ease: "power3.in", immediateRender: false }, T(132));
+  for (var j = 0; j < 18; j++) K.pop(tl, "#s6-g" + j, T(135, j * 0.045), { from: 0.4, impact: true });
+  K.rise(tl, "#s6-hund", T(137));
+  // "at the market's LONG-RUN AVERAGE": the grid dims, a rising line draws over it
+  tl.to("#s6-grid", { opacity: 0.18, duration: 0.4 }, T(141));
+  tl.to("#s6-hund", { opacity: 0, duration: 0.2 }, T(141));
+  K.rise(tl, "#s6-chart", T(141)); K.rise(tl, "#s6-avg", T(143));
+  tl.fromTo("#s6-line", { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: T(155) - T(141), ease: "power1.in" }, T(141, 0.1));
+  K.pop(tl, "#s6-after", T(145), { impact: true });                // "EVEN AFTER INFLATION"
+  // "it could BUY what MORE THAN THIRTY-FIVE THOUSAND buys today"
+  K.rise(tl, "#s6-buysl", T(150)); K.pop(tl, "#s6-buys", T(150, 0.05));
+  K.counter("s6b", "#s6-buys", 10000, function (v) { return "$" + K.format(v) + (v >= 35000 ? "+" : ""); });
+  K.roll(tl, "s6b", T(151), 35000, T(155) - T(151) + 0.2, "power2.in");
+  tl.fromTo("#s6-buys", { scale: 1 }, { scale: 1.12, transformOrigin: "50% 50%", duration: 0.18, yoyo: true, repeat: 1, immediateRender: false }, T(155, 0.25));
+  tl.fromTo("#s6-hero-arm", { rotation: 0, svgOrigin: "0 -64" }, { rotation: -45, svgOrigin: "0 -64", duration: 0.3, ease: "back.out(2)", immediateRender: false }, T(155));
+  K.hop(tl, "#s6-hero", T(155, 0.1), { h: 50 });
+  K.exit(tl, CAM, BLUR, DUR, 990, 530, 1.05);
+</script>

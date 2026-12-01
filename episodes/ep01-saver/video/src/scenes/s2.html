@@ -1,0 +1,37 @@
+<!-- s2 (4.49 - 8.89): "Most people grow up believing that saving is the same thing as getting rich." -->
+<!--@world-->
+  <!--@floor x1=200 x2=1720 y=800-->
+  <path id="s2-br" d="M500 600 L500 580 L1420 580 L1420 600" fill="none" stroke="#7a7a7a" stroke-width="2"/>
+  <!--@label id=s2-mpb x=960 y=555 text="MOST PEOPLE BELIEVE" size=28 color=#9a9a9a-->
+  <!--@pawn id=s2-p0 x=560 y=800 kind=grey s=0.75-->
+  <!--@pawn id=s2-p1 x=693 y=800 kind=grey s=0.75-->
+  <!--@pawn id=s2-p2 x=826 y=800 kind=grey s=0.75-->
+  <!--@pawn id=s2-p3 x=960 y=800 kind=grey s=0.75-->
+  <!--@pawn id=s2-p4 x=1093 y=800 kind=grey s=0.75-->
+  <!--@pawn id=s2-p5 x=1226 y=800 kind=grey s=0.75-->
+  <!--@pawn id=s2-p6 x=1360 y=800 kind=grey s=0.75-->
+  <!--@icon id=s2-k0 name=piggy-bank x=600 y=782 size=40 color=#8c8c8c-->
+  <!--@icon id=s2-k1 name=piggy-bank x=733 y=782 size=40 color=#8c8c8c-->
+  <!--@icon id=s2-k2 name=piggy-bank x=866 y=782 size=40 color=#8c8c8c-->
+  <!--@icon id=s2-k3 name=piggy-bank x=1000 y=782 size=40 color=#8c8c8c-->
+  <!--@icon id=s2-k4 name=piggy-bank x=1133 y=782 size=40 color=#8c8c8c-->
+  <!--@icon id=s2-k5 name=piggy-bank x=1266 y=782 size=40 color=#8c8c8c-->
+  <!--@icon id=s2-k6 name=piggy-bank x=1400 y=782 size=40 color=#8c8c8c-->
+  <text id="s2-eq1" x="700" y="380" text-anchor="middle" font-size="96" font-weight="900" fill="#d8d8d8">SAVING</text>
+  <text id="s2-eq2" x="960" y="380" text-anchor="middle" font-size="96" font-weight="900" fill="#d8d8d8">=</text>
+  <text id="s2-eq3" x="1205" y="380" text-anchor="middle" font-size="96" font-weight="900" fill="#fff" filter="url(#KP_glow-m)">RICH</text>
+<!--@/world-->
+<script>
+  K.enter(tl, CAM, BLUR, 960, 600, 1.22);
+  K.camMove(tl, CAM, 0.24, DUR - 0.24, 960, 605, 1.28, "none");
+  K.drift(tl, "#s2-bk", DUR, 40, 14, 3);
+  K.rise(tl, "#s2-br", T(13));
+  K.rise(tl, "#s2-mpb", T(13, 0.05));
+  for (var i = 0; i < 7; i++) {                         // "grow up": the crowd grows from kids to adults
+    tl.fromTo("#s2-p" + i, { scale: 0.55, transformOrigin: "50% 100%" }, { scale: 1, transformOrigin: "50% 100%", duration: 0.45, ease: "back.out(1.6)" }, T(15, i * 0.05));
+  }
+  K.pop(tl, "#s2-eq1", T(19), { dy: 20 });
+  K.pop(tl, "#s2-eq2", T(22), { from: 0.4 });
+  K.pop(tl, "#s2-eq3", T(26, -0.05), { impact: true, from: 0.6 });
+  K.exit(tl, CAM, BLUR, DUR, 960, 605, 1.28);
+</script>

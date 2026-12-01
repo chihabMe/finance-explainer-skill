@@ -1,0 +1,69 @@
+<!-- s5 (22.69 - 41.08): "Picture someone who puts ten thousand dollars in the bank and never touches it. Twenty years later, the balance
+     still says ten thousand. But with prices rising about three percent a year, it now buys what fifty-five hundred used to.
+     Nothing was stolen. It just stood still while everything around it moved." -->
+<!--@world-->
+  <!--@floor x1=120 x2=1800 y=820-->
+  <!--@pawn id=s5-saver x=360 y=820 kind=grey arms=hold-->
+  <!--@card id=s5-cash x=360 y=560 w=230 h=96-->
+    <text y="16" text-anchor="middle" font-size="44" font-weight="900" fill="#fff">$10,000</text>
+  <!--@/card-->
+  <!--@icon id=s5-vault name=vault x=860 y=590 size=400 color=#e8e8e8-->
+  <!--@icon id=s5-lock name=lock x=860 y=300 size=70-->
+  <!--@label id=s5-untouched x=860 y=880 text="NEVER TOUCHED" color=#9a9a9a-->
+  <!--@icon id=s5-cal name=calendar x=1290 y=210 size=60 color=#bdbdbd-->
+  <!--@label id=s5-years x=1440 y=222 text="YEARS: 0" size=32 color=#d8d8d8-->
+  <!--@label id=s5-bl x=1440 y=350 text="BALANCE" size=26 color=#8f8f8f-->
+  <!--@money id=s5-bal x=1440 y=450 text="$10,000" size=104-->
+  <!--@label id=s5-buysl x=1440 y=560 text="WHAT IT BUYS" size=26 color=#8f8f8f-->
+  <text id="s5-buys" x="1440" y="640" text-anchor="middle" font-size="64" font-weight="900" fill="#d8d8d8" style="font-variant-numeric: tabular-nums">$10,000</text>
+  <!--@icon id=s5-up name=trending-up x=1225 y=745 size=56 color=#bdbdbd-->
+  <!--@label id=s5-infl x=1470 y=756 text="PRICES +3% / YEAR" size=28 color=#bdbdbd-->
+  <!--@pill id=s5-pill x=860 y=140 text="NOTHING WAS STOLEN" text2="IT JUST STOOD STILL"-->
+  <g id="s5-world" fill="none" stroke="#c4c4c4">
+    <g transform="translate(150 980)"><g id="s5-m0"><use href="#KP_ic-tag" width="72" height="72" stroke-width="0.8"/></g></g>
+    <g transform="translate(560 1040)"><g id="s5-m1"><use href="#KP_ic-shopping-cart" width="72" height="72" stroke-width="0.8"/></g></g>
+    <g transform="translate(1120 1010)"><g id="s5-m2"><use href="#KP_ic-house" width="72" height="72" stroke-width="0.8"/></g></g>
+    <g transform="translate(1500 1060)"><g id="s5-m3"><use href="#KP_ic-car" width="72" height="72" stroke-width="0.8"/></g></g>
+    <g transform="translate(1720 990)"><g id="s5-m4"><use href="#KP_ic-tag" width="72" height="72" stroke-width="0.8"/></g></g>
+    <g transform="translate(380 1060)"><g id="s5-m5"><use href="#KP_ic-fuel" width="72" height="72" stroke-width="0.8"/></g></g>
+  </g>
+<!--@/world-->
+<script>
+  // icons used only through <use> above
+  /* @icon tag shopping-cart house car fuel */
+  K.enter(tl, CAM, BLUR, 700, 560, 1.15);
+  K.drift(tl, "#s5-bk", DUR, 40, 14, 3);
+  tl.set(["#s5-lock", "#s5-untouched", "#s5-cal", "#s5-years", "#s5-bl", "#s5-bal", "#s5-buysl", "#s5-buys", "#s5-up", "#s5-infl"], { opacity: 0 }, 0);
+  // "puts TEN THOUSAND dollars in the BANK and NEVER touches it"
+  K.pop(tl, "#s5-cash", T(74), { impact: true });
+  tl.fromTo("#s5-cash", { x: 0, y: 0, scale: 1 }, { x: 500, y: 40, scale: 0.35, duration: 0.5, ease: "power3.in", immediateRender: false }, T(78))
+    .to("#s5-cash", { opacity: 0, duration: 0.1 }, T(78, 0.45));
+  tl.fromTo("#s5-vault", { scale: 1 }, { scale: 1.04, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", transformOrigin: "50% 50%", immediateRender: false }, T(79, 0.05));
+  K.stamp(tl, "#s5-lock", T(81));
+  K.rise(tl, "#s5-untouched", T(82));
+  // "TWENTY YEARS later"
+  K.camMove(tl, CAM, T(84, -0.4), 0.8, 960, 520, 1.0, "power2.inOut");
+  K.pop(tl, "#s5-cal", T(84));
+  K.rise(tl, "#s5-years", T(84));
+  K.counter("s5y", "#s5-years", 0, "n", "YEARS: ");
+  K.roll(tl, "s5y", T(84, 0.05), 20, T(86) - T(84) + 0.3, "power1.inOut");
+  // "the BALANCE still says ten thousand"
+  K.rise(tl, "#s5-bl", T(88)); K.pop(tl, "#s5-bal", T(88, 0.05));
+  tl.fromTo("#s5-bal", { scale: 1 }, { scale: 1.08, transformOrigin: "50% 50%", duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, T(91));
+  // "prices rising about THREE PERCENT a year"
+  K.pop(tl, "#s5-up", T(95)); K.rise(tl, "#s5-infl", T(97));
+  // "it now BUYS what FIFTY-FIVE HUNDRED used to"
+  K.rise(tl, "#s5-buysl", T(102)); K.rise(tl, "#s5-buys", T(102, 0.05));
+  K.counter("s5b", "#s5-buys", 10000, "$");
+  K.roll(tl, "s5b", T(104), 5537, T(107) - T(104) + 0.25, "power2.inOut");
+  tl.to("#s5-buys", { fill: "#8c8c8c", duration: 0.6 }, T(105));
+  // "NOTHING was STOLEN" / "it just STOOD STILL while everything around it MOVED"
+  K.pop(tl, "#s5-pill", T(110), { impact: true });
+  tl.fromTo("#s5-vault", { opacity: 1 }, { opacity: 0.55, duration: 0.6, immediateRender: false }, T(115));
+  K.swapPill(tl, "#s5-pill", "#s5-pill-a", "#s5-pill-b", T(115, -0.1));
+  K.camMove(tl, CAM, T(115), DUR - T(115), 960, 540, 0.93, "power1.inOut");
+  for (var i = 0; i < 6; i++) {                          // the world keeps moving around the vault
+    tl.fromTo("#s5-m" + i, { y: 0, opacity: 0 }, { y: -900 - i * 40, opacity: 1, duration: 3.2, ease: "none" }, T(117, -0.6 + i * 0.12));
+  }
+  K.exit(tl, CAM, BLUR, DUR, 960, 540, 0.93);
+</script>

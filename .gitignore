@@ -1,0 +1,32 @@
+# secrets
+.env
+*.env
+# competitor media + heavy study artifacts (regenerate with tools/)
+research/*/videos/
+research/*/frames/
+research/*/sheets/
+research/*/asr/stems/
+research/*/audio/
+research/*/voices/
+research/*/agy/
+voice/
+# third-party SFX (Pixabay) are not redistributed
+**/sfx/pop.mp3
+**/sfx/click*.mp3
+**/sfx/key-press.mp3
+**/sfx/whoosh*.mp3
+**/sfx/chime.mp3
+**/sfx/sparkle.mp3
+**/sfx/ping.mp3
+**/sfx/impact-bass-*.mp3
+# build output
+node_modules/
+**/renders/*.mp4
+.hyperframes/
+**/.hyperframes/
+*.wav
+__pycache__/
+cartoon/
+research/*/asr/
+research/*/raw/
+*.log

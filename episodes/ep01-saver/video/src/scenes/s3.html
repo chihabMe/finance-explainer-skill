@@ -1,0 +1,28 @@
+<!-- s3 (8.89 - 15.09): "And when you're young, that's mostly true, because a dollar in the jar is a dollar you didn't waste." -->
+<!--@world-->
+  <!--@floor x1=300 x2=1620 y=820-->
+  <!--@spot x=1200 y=820 w=0.8-->
+  <!--@jar id=s3-jar x=820 y=820 s=1.1-->
+  <g transform="translate(820 820)"><g id="s3-coin0" fill="none" stroke="#fff" stroke-width="3" filter="url(#KP_glow-s)"><ellipse cx="-30" cy="-16" rx="34" ry="12"/><ellipse cx="-30" cy="-26" rx="34" ry="12" fill="#0e0e0e"/></g></g>
+  <g transform="translate(820 820)"><g id="s3-coin1" fill="none" stroke="#fff" stroke-width="3" filter="url(#KP_glow-s)"><ellipse cx="34" cy="-16" rx="34" ry="12"/><ellipse cx="34" cy="-26" rx="34" ry="12" fill="#0e0e0e"/></g></g>
+  <!--@pawn id=s3-kid x=1200 y=820 kind=hero s=0.72 arms=point-->
+  <!--@label id=s3-young x=1200 y=640 text="WHEN YOU'RE YOUNG" color=#d8d8d8-->
+  <!--@pill id=s3-true x=1010 y=330 text="MOSTLY TRUE"-->
+  <!--@label id=s3-nw x=820 y=880 text="NOT WASTED: $0" color=#d8d8d8-->
+<!--@/world-->
+<script>
+  K.enter(tl, CAM, BLUR, 990, 580, 1.2);
+  K.camMove(tl, CAM, 0.24, DUR - 0.24, 980, 590, 1.27, "none");
+  K.drift(tl, "#s3-bk", DUR, 40, 14, 3);
+  K.rise(tl, "#s3-young", T(30));
+  K.hop(tl, "#s3-kid", T(30), { h: 40 });
+  K.pop(tl, "#s3-true", T(32), { impact: true });
+  K.counter("s3nw", "#s3-nw", 0, "$", "NOT WASTED: ");
+  [36, 42].forEach(function (w, i) {                     // "a DOLLAR in the jar", "a DOLLAR you didn't waste"
+    tl.fromTo("#s3-coin" + i, { y: -520, opacity: 0, rotation: i ? 12 : -12, transformOrigin: "50% 50%" },
+      { y: -i * 0, opacity: 1, rotation: 0, duration: 0.42, ease: "power2.in" }, T(w, -0.1));
+    tl.fromTo("#s3-coin" + i, { scaleY: 0.8 }, { scaleY: 1, duration: 0.2, ease: "back.out(3)" }, T(w, 0.32));
+    K.step(tl, "s3nw", T(w, 0.32), i + 1, "#s3-nw");
+  });
+  K.exit(tl, CAM, BLUR, DUR, 980, 590, 1.27);
+</script>

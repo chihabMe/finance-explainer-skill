@@ -1,0 +1,62 @@
+<!-- Shared SVG defs for the cryothum-style kit. "KP_" is replaced by each scene's id prefix at build time. -->
+<defs>
+  <!-- Glows: soft Gaussian bloom under the sharp shape (STYLE_BIBLE §2) -->
+  <filter id="KP_glow-s" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b1" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="b2" />
+    <feComponentTransfer in="b1" result="b1a"><feFuncA type="linear" slope="0.55" /></feComponentTransfer>
+    <feComponentTransfer in="b2" result="b2a"><feFuncA type="linear" slope="0.45" /></feComponentTransfer>
+    <feMerge><feMergeNode in="b2a" /><feMergeNode in="b1a" /><feMergeNode in="SourceGraphic" /></feMerge>
+  </filter>
+  <filter id="KP_glow-m" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b1" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="28" result="b2" />
+    <feComponentTransfer in="b1" result="b1a"><feFuncA type="linear" slope="0.4" /></feComponentTransfer>
+    <feComponentTransfer in="b2" result="b2a"><feFuncA type="linear" slope="0.35" /></feComponentTransfer>
+    <feMerge><feMergeNode in="b2a" /><feMergeNode in="b1a" /><feMergeNode in="SourceGraphic" /></feMerge>
+  </filter>
+  <filter id="KP_glow-l" x="-100%" y="-100%" width="300%" height="300%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="b1" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="60" result="b2" />
+    <feMerge><feMergeNode in="b2" /><feMergeNode in="b2" /><feMergeNode in="b1" /><feMergeNode in="SourceGraphic" /></feMerge>
+  </filter>
+  <!-- Whip-pan smear: horizontal-only blur on the world, driven by K.whip -->
+  <filter id="KP_whip" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feGaussianBlur id="KP_whip-b" stdDeviation="0 0" />
+  </filter>
+  <filter id="KP_soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" /></filter>
+  <filter id="KP_bokeh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34" /></filter>
+  <filter id="KP_grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" stitchTiles="stitch" />
+    <feColorMatrix type="saturate" values="0" />
+  </filter>
+
+  <!-- Spotlight cone: bright at the top, fading to the floor -->
+  <linearGradient id="KP_beam" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.30" />
+    <stop offset="0.55" stop-color="#fff" stop-opacity="0.10" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0.03" />
+  </linearGradient>
+  <radialGradient id="KP_pool" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.22" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+  </radialGradient>
+  <radialGradient id="KP_vignette" cx="0.5" cy="0.48" r="0.75">
+    <stop offset="0.45" stop-color="#000" stop-opacity="0" />
+    <stop offset="1" stop-color="#000" stop-opacity="0.92" />
+  </radialGradient>
+  <radialGradient id="KP_halo" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.16" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+  </radialGradient>
+
+  <!-- Dot grid -->
+  <pattern id="KP_dots" width="44" height="44" patternUnits="userSpaceOnUse">
+    <circle cx="22" cy="22" r="1.6" fill="#3a3a3a" />
+  </pattern>
+
+  <!-- Pawn: origin = middle of the flat base. Body is a dome-topped capsule, head floats with a small gap. -->
+  <symbol id="KP_pawn-body" viewBox="-50 -100 100 100" overflow="visible">
+    <path d="M-46 0 L-46 -52 A46 46 0 0 1 46 -52 L46 0 Q46 0 40 0 L-40 0 Q-46 0 -46 0 Z" />
+  </symbol>
+</defs>
