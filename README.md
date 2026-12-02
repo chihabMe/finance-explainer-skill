@@ -2,6 +2,8 @@
 
 Faceless finance/mindset videos in the visual style of @cryothum (study phase, 1 Dec 2026).
 
+- `PLAYBOOK.md`: the recipe for the current quality bar (ep02 draft 4) and the 9:16 vertical workflow. Start here.
+- `episodes/ep02-hardest-worker/`: the template episode (16:9 `video/`, 9:16 `video_v/`).
 - `STYLE_BIBLE.md`: the measured look, motion, hook, voice, sound and script shape.
 - `BUILD_PLAN.md`: staged pipeline with review gates and topic candidates.
 - `TOOLS.md`: the tool stack and why (HyperFrames, not Blender).

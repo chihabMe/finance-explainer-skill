@@ -1,0 +1,67 @@
+<!-- s3 HAUL (w19 - w29): "Work longer, push harder, and the pay will catch up."
+     Drops in from above: a crowd hauls a rope toward a $ card. WORK LONGER and PUSH HARDER are two hauls; the card creeps
+     closer and a PAY bar lags behind, then hops on "catch up". -->
+<!--@world-->
+  <!--@floor x1=120 x2=1800 y=800-->
+  <!--@pill id=s3-pill x=560 y=380 text="WORK LONGER" text2="PUSH HARDER"-->
+
+  <g id="s3-pullg">
+    <line id="s3-rope" x1="690" y1="728" x2="1300" y2="728" stroke="#bdbdbd" stroke-width="3" stroke-linecap="round" pathLength="1"/>
+    <!--@card id=s3-money x=1390 y="700" w=190 h=170-->
+      <text y="34" text-anchor="middle" font-size="110" font-weight="900" fill="#fff" filter="url(#KP_glow-m)">$</text>
+    <!--@/card-->
+    <!--@label id=s3-money-l x=1390 y=858 text="PAY" color=#d8d8d8-->
+    <!--@label id=s3-catch x=1390 y=560 text="CATCHING UP..." size=26 color=#d8d8d8-->
+    <!--@ring id=s3-r0 x=1390 y=700 r=90-->
+  </g>
+  <g id="s3-crowd">
+    <!--@pawn id=s3-c0 x=380 y=800 kind=crowd s=0.62 arms=point-->
+    <!--@pawn id=s3-c1 x=440 y=800 kind=crowd s=0.62 arms=point-->
+    <!--@pawn id=s3-c2 x=500 y=800 kind=crowd s=0.62 arms=point-->
+    <!--@pawn id=s3-c3 x=560 y=800 kind=crowd s=0.62 arms=point-->
+    <!--@pawn id=s3-c4 x=620 y=800 kind=crowd s=0.62 arms=point-->
+    <!--@pawn id=s3-c5 x=680 y=800 kind=grey s=0.7 arms=point prop=sweat-->
+  </g>
+  <!--@label id=s3-effort x=530 y=858 text="EFFORT"-->
+
+  <!-- two progress bars: WORK races, PAY lags -->
+  <g transform="translate(1010 405)"><g id="s3-bars">
+    <rect x="-20" y="-70" width="500" height="150" rx="18" fill="#0d0d0d" stroke="#3a3a3a" stroke-width="2"/>
+    <text x="0" y="-22" font-size="28" font-weight="800" letter-spacing="2" fill="#bdbdbd">WORK</text>
+    <rect x="110" y="-40" width="340" height="20" rx="10" fill="#1a1a1a"/>
+    <rect id="s3-wbar" x="110" y="-40" width="40" height="20" rx="10" fill="#bdbdbd"/>
+    <text x="0" y="38" font-size="28" font-weight="800" letter-spacing="2" fill="#fff">PAY</text>
+    <rect x="110" y="20" width="340" height="20" rx="10" fill="#1a1a1a"/>
+    <rect id="s3-pbar" x="110" y="20" width="30" height="20" rx="10" fill="#fff" filter="url(#KP_glow-s)"/>
+  </g></g>
+<!--@/world-->
+<script>
+  K.enter(tl, CAM, BLUR, 880, 560, 1.32, "down");
+  K.camMove(tl, CAM, 0.3, DUR - 0.3, 860, 565, 1.4, "none");
+  K.drift(tl, "#s3-bk", DUR, 40, 14, 3);
+  tl.set(["#s3-catch", "#s3-money-l"], { opacity: 0 }, 0);
+  tl.set("#s3-pill", { opacity: 0 }, 0);
+
+  K.draw(tl, "#s3-rope", 0.02, 0.3);
+  K.pop(tl, "#s3-money", 0.08, { impact: true }); K.draw(tl, "#s3-money > rect", 0.08, 0.35);
+  K.rise(tl, "#s3-money-l", 0.2); K.pop(tl, "#s3-bars", 0.22, { impact: true });
+
+  // "WORK LONGER" / "PUSH HARDER": two hauls, the crowd leans back, the $ card creeps left, WORK jumps, PAY barely moves
+  K.pop(tl, "#s3-pill", T(19, -0.05), { impact: true });
+  K.swapPill(tl, "#s3-pill", "#s3-pill-a", "#s3-pill-b", T(21, -0.05));
+  [T(19, 0.1), T(21, 0.1)].forEach(function (t, k) {
+    tl.fromTo("#s3-crowd", { rotation: 0, svgOrigin: "530 800" }, { rotation: -6, svgOrigin: "530 800", duration: 0.18, ease: "power2.out", immediateRender: false }, t)
+      .to("#s3-crowd", { rotation: 0, svgOrigin: "530 800", duration: 0.4, ease: "power2.inOut" }, t + 0.22);
+    tl.to("#s3-pullg", { x: -70 * (k + 1), duration: 0.35, ease: "power3.out" }, t + 0.05);
+    for (var j = 0; j < 6; j++) K.hop(tl, "#s3-c" + j, t + j * 0.03, { h: 12 });
+    tl.to("#s3-wbar", { attr: { width: [170, 330][k] }, duration: 0.35, ease: "power3.out" }, t + 0.05);
+    tl.to("#s3-pbar", { attr: { width: [52, 74][k] }, duration: 0.5, ease: "power1.out" }, t + 0.2);
+    K.punch(tl, PUNCH, t + 0.05, 0.02);
+  });
+  // "and the pay will CATCH UP": the card hops, PAY lurches forward, the label promises the rest
+  K.rise(tl, "#s3-catch", T(26));
+  K.hop(tl, "#s3-money", T(27), { h: 26 }); K.ring(tl, "#s3-r0", T(27, 0.2), { to: 1.4 });
+  tl.to("#s3-pullg", { x: -170, duration: 0.6, ease: "power2.out" }, T(27));
+  tl.to("#s3-pbar", { attr: { width: 150 }, duration: 0.6, ease: "power2.out" }, T(27));
+  K.exit(tl, CAM, BLUR, DUR, 860, 565, 1.4);
+</script>

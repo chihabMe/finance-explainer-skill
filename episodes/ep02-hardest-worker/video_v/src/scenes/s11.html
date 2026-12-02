@@ -1,0 +1,55 @@
+<!-- s11 SPLIT SCREEN (w113 - w119): "Same skill. Same hour of work."
+     Zoom out of the phone into a split screen: a dashed divider, cook A (kitchen) left and cook B (recipe) right, each
+     with SKILL checked, then one identical 1 HOUR card over each. Ends in exactly s12's opening layout (carry-over cut). -->
+<!--@world-->
+  <!--@floor x1=330 x2=1000 y=820-->
+  <line id="s11-div" x1="677" y1="270" x2="677" y2="900" stroke="#5a5a5a" stroke-width="2" stroke-dasharray="10 10"/>
+  <!--@spot x=760 y=820 w=0.9-->
+  <!--@pawn id=s11-cook x=470 y=820 kind=grey arms=hold prop=chef-->
+  <g transform="translate(610 806)"><g id="s11-plate">
+    <ellipse rx="44" ry="11" fill="#0e0e0e" stroke="#e6e6e6" stroke-width="2.5"/><path d="M-26 -7 q26 -32 52 0" fill="none" stroke="#bdbdbd" stroke-width="2.5"/>
+  </g></g>
+  <!--@pawn id=s11-chef x=760 y=820 kind=hero arms=point prop=chef-->
+
+  <!--@card id=s11-left x=520 y=430 w=170 h=170-->
+    <!--@icon id=s11-hg0 name=hourglass x=0 y=0 size=96 color=#d8d8d8-->
+  <!--@/card-->
+  <!--@label id=s11-l1 x=520 y=566 text="1 HOUR" size=24-->
+  <!--@card id=s11-right x=810 y=430 w=170 h=170-->
+    <!--@icon id=s11-hg1 name=hourglass x=0 y=0 size=96-->
+  <!--@/card-->
+  <!--@label id=s11-r1 x=810 y=566 text="1 HOUR" size=24 color=#d8d8d8-->
+
+  <g id="s11-skA"><!--@label id=s11-ska x=505 y=880 text="SKILL" size=22 color=#bdbdbd-->
+    <path d="M580 864 l10 11 l20 -24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#KP_glow-s)"/></g>
+  <g id="s11-skB"><!--@label id=s11-skb x=795 y=880 text="SKILL" size=22 color=#d8d8d8-->
+    <path d="M870 864 l10 11 l20 -24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#KP_glow-s)"/></g>
+  <!--@ring id=s11-q0 x=520 y=430 r=100-->
+  <!--@ring id=s11-q1 x=810 y=430 r=100-->
+  <!--@pill id=s11-pill x=660 y=200 text="SAME SKILL" text2="SAME HOUR"-->
+<!--@/world-->
+<script>
+  K.enter(tl, CAM, BLUR, 650, 569, 1.5, "zoom");
+  K.camMove(tl, CAM, 0.34, DUR - 0.34, 650, 569, 1.55, "power1.out");   // lands exactly where s12 opens
+  K.drift(tl, "#s11-bk", DUR, 40, 14, 3);
+  tl.set(["#s11-l1", "#s11-r1", "#s11-skA", "#s11-skB"], { opacity: 0 }, 0);
+  tl.set(["#s11-pill", "#s11-left", "#s11-right"], { opacity: 0 }, 0);
+
+  tl.fromTo("#s11-div", { attr: { "stroke-dashoffset": 0 }, opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.05);
+  tl.fromTo("#s11-div", { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -60 }, duration: DUR, ease: "none", immediateRender: false }, 0);
+  K.pop(tl, "#s11-cook", 0.04, { dy: 30, impact: true }); K.pop(tl, "#s11-plate", 0.1);
+  K.pop(tl, "#s11-chef", 0.1, { dy: 30, impact: true });
+  // "SAME SKILL": a check under each
+  K.pop(tl, "#s11-pill", T(113), { impact: true });
+  K.pop(tl, "#s11-skA", T(114, -0.05)); K.pop(tl, "#s11-skB", T(114, 0.05));
+  // "SAME HOUR of work": one identical hour card over each, the hourglasses flip together
+  K.swapPill(tl, "#s11-pill", "#s11-pill-a", "#s11-pill-b", T(115));
+  K.pop(tl, "#s11-left", T(116, -0.1), { impact: true }); K.draw(tl, "#s11-left > rect", T(116, -0.1), 0.35);
+  K.pop(tl, "#s11-right", T(116, -0.02), { impact: true }); K.draw(tl, "#s11-right > rect", T(116, -0.02), 0.35);
+  K.ring(tl, "#s11-q0", T(116)); K.ring(tl, "#s11-q1", T(116, 0.08));
+  K.rise(tl, "#s11-l1", T(117)); K.rise(tl, "#s11-r1", T(117, 0.05));
+  tl.fromTo(["#s11-hg0", "#s11-hg1"], { rotation: 0, transformOrigin: "50% 50%" }, { rotation: 180, duration: 0.4, ease: "back.inOut(1.6)", immediateRender: false }, T(117, 0.15));
+  K.punch(tl, PUNCH, T(116), 0.025);
+  // clear the words before the carry-over cut
+  tl.to(["#s11-pill", "#s11-skA", "#s11-skB"], { opacity: 0, duration: 0.18 }, DUR - 0.22);
+</script>

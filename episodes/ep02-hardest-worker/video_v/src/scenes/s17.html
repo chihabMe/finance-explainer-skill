@@ -1,0 +1,110 @@
+<!-- s17 SAME HOURS (w169 - w181): "They aren't working less. They're making each hour count more than once."
+     Two big 7-segment scoreboards. Both run the same 8 hours and both get paid once ("="). Then the hero's hour fans out
+     to six machines, his TIMES PAID climbs 02 -> 06, and "=" turns into "<". -->
+<!--@world-->
+  <!--@floor x1=250 x2=710 y=470-->
+  <!--@floor x1=200 x2=760 y=1340-->
+  <line display="none" x1="860" y1="260" x2="860" y2="960" stroke="#3a3a3a" stroke-width="2" stroke-dasharray="10 9"/>
+  <g transform="translate(-820 540)"><!--@spot x=1300 y=800 w=0.9--></g>
+
+  <!-- left: one hour, one payment -->
+  <g transform="translate(0 -330)"><!--@pawn id=s17-w x=480 y=800 kind=grey s=0.9 arms=hold--></g>
+  <g display="none">
+  <line id="s17-ll" x1="480" y1="470" x2="480" y2="392" stroke="#bdbdbd" stroke-width="2.5" stroke-dasharray="8 8" pathLength="1"/>
+  <g transform="translate(480 360)"><g id="s17-coin">
+    <circle r="30" fill="#0e0e0e" stroke="#d8d8d8" stroke-width="3"/>
+    <text y="12" text-anchor="middle" font-size="34" font-weight="900" fill="#d8d8d8">$</text>
+  </g></g>
+  <g transform="translate(480 520)"><g id="s17-blkL">
+    <rect x="-48" y="-48" width="96" height="96" rx="12" fill="#0e0e0e" stroke="#bdbdbd" stroke-width="3"/>
+    <text y="11" text-anchor="middle" font-size="32" font-weight="800" fill="#bdbdbd">1H</text>
+  </g></g>
+  </g>
+
+  <!-- right: one hour, six payments -->
+  <g transform="translate(-820 540)">
+  <!--@pawn id=s17-hero x=1300 y=800 kind=hero arms=hold-->
+  <g id="s17-lines" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 8" fill="none" opacity="0.75"></g>
+  <!--@icon id=s17-m0 name=smartphone x=1045 y=554 size=70--><!--@icon id=s17-m1 name=laptop x=1096 y=384 size=70-->
+  <!--@icon id=s17-m2 name=store x=1223 y=299 size=70--><!--@icon id=s17-m3 name=video x=1377 y=299 size=70-->
+  <!--@icon id=s17-m4 name=book-open x=1504 y=384 size=70--><!--@icon id=s17-m5 name=package x=1555 y=554 size=70-->
+  <g id="s17-plus" fill="#fff" font-size="32" font-weight="900" text-anchor="middle" filter="url(#KP_glow-s)">
+    <text x="1045" y="500">+$</text><text x="1096" y="330">+$</text><text x="1223" y="245">+$</text>
+    <text x="1377" y="245">+$</text><text x="1504" y="330">+$</text><text x="1555" y="500">+$</text>
+  </g>
+  <g transform="translate(1300 520)"><g id="s17-blkR">
+    <rect x="-48" y="-48" width="96" height="96" rx="12" fill="#0e0e0e" stroke="#fff" stroke-width="3" filter="url(#KP_glow-s)"/>
+    <text y="11" text-anchor="middle" font-size="32" font-weight="800" fill="#fff">1H</text>
+  </g></g>
+  </g>
+
+  <!-- scoreboards -->
+  <g transform="translate(480 560)"><g id="s17-bL">
+    <rect x="-210" y="-60" width="420" height="120" rx="14" fill="#050505" stroke="#6a6a6a" stroke-width="2"/>
+    <line x1="0" y1="-44" x2="0" y2="44" stroke="#3a3a3a" stroke-width="2"/>
+    <text x="-105" y="-26" text-anchor="middle" font-size="30" font-weight="800" letter-spacing="2" fill="#9a9a9a">HOURS</text>
+    <text x="105" y="-26" text-anchor="middle" font-size="28" font-weight="800" letter-spacing="1" fill="#9a9a9a">TIMES PAID</text>
+    <g id="s17-segLp"></g>
+  </g></g>
+  <g transform="translate(480 1430)"><g id="s17-bR">
+    <rect x="-210" y="-60" width="420" height="120" rx="14" fill="#050505" stroke="#e6e6e6" stroke-width="2"/>
+    <line x1="0" y1="-44" x2="0" y2="44" stroke="#3a3a3a" stroke-width="2"/>
+    <text x="-105" y="-26" text-anchor="middle" font-size="30" font-weight="800" letter-spacing="2" fill="#9a9a9a">HOURS</text>
+    <text x="105" y="-26" text-anchor="middle" font-size="28" font-weight="800" letter-spacing="1" fill="#9a9a9a">TIMES PAID</text>
+    <g id="s17-segRp"></g>
+  </g></g>
+  <g transform="translate(480 690)">
+    <g id="s17-eq"><circle r="40" fill="#0e0e0e" stroke="#8c8c8c" stroke-width="2.5"/><text y="20" text-anchor="middle" font-size="58" font-weight="900" fill="#fff">=</text></g>
+    <g id="s17-lt"><circle r="40" fill="#fff" filter="url(#KP_glow-s)"/><text y="20" text-anchor="middle" font-size="58" font-weight="900" fill="#000" transform="rotate(90)">&lt;</text></g>
+  </g>
+  <!--@pill id=s17-pill x=480 y=230 text="SAME 8 HOURS" text2="PAID MORE THAN ONCE"-->
+  <!--@ring id=s17-r0 x=480 y=1060 r=70-->
+  <!--@ring id=s17-r1 x=585 y=1440 r=80-->
+<!--@/world-->
+<script>
+  (function () {   // dashed lines from the hero's hour block to each machine
+    var g = document.getElementById("s17-lines"), ns = "http://www.w3.org/2000/svg";
+    [[1045, 554], [1096, 384], [1223, 299], [1377, 299], [1504, 384], [1555, 554]].forEach(function (p, i) {
+      var l = document.createElementNS(ns, "line");
+      l.setAttribute("x1", 1300); l.setAttribute("y1", 520); l.setAttribute("x2", p[0]); l.setAttribute("y2", p[1]);
+      l.setAttribute("id", "s17-l" + i); l.setAttribute("pathLength", "1"); g.appendChild(l);
+    });
+  })();
+  K.enter(tl, CAM, BLUR, 480, 920, 1.04);
+  K.camMove(tl, CAM, 0.24, DUR - 0.24, 480, 916, 1.08, "none");
+  K.drift(tl, "#s17-bk", DUR, 40, 14, 3);
+  ["L", "R"].forEach(function (sd) {
+    K.seg("#s17-seg" + sd + "p", "s17-h" + sd, -143, -12, 2, 56); K.seg("#s17-seg" + sd + "p", "s17-p" + sd, 67, -12, 2, 56);
+    K.segShow(tl, "s17-h" + sd, 0, "00", "#fff", "#1c1c1c"); K.segShow(tl, "s17-p" + sd, 0, "00", "#fff", "#1c1c1c");
+  });
+  tl.set(["#s17-pill", "#s17-blkL", "#s17-blkR", "#s17-coin", "#s17-eq", "#s17-lt", "#s17-lines", "#s17-plus text"], { opacity: 0 }, 0);
+  for (var i = 0; i < 6; i++) tl.set("#s17-m" + i, { opacity: 0 }, 0);
+  tl.set("#s17-ll", { opacity: 0 }, 0);
+
+  // "They AREN'T WORKING LESS": the same 8 hours on both boards
+  K.pop(tl, "#s17-bL", 0.06, { impact: true }); K.pop(tl, "#s17-bR", 0.12, { impact: true });
+  K.pop(tl, "#s17-pill", T(170, -0.05), { impact: true });
+  K.pop(tl, "#s17-blkL", T(171, -0.05)); K.pop(tl, "#s17-blkR", T(171));
+  var hs = (T(172) - T(170, 0.05)) / 8;
+  ["L", "R"].forEach(function (sd, i) {
+    for (var h = 1; h <= 8; h++) K.segShow(tl, "s17-h" + sd, T(170, 0.05) + h * hs + i * 0.02, "0" + h, "#fff", "#1c1c1c");
+    K.segShow(tl, "s17-p" + sd, T(172, 0.12), "01", "#fff", "#1c1c1c");
+  });
+  // both paid once: the worker's hour pays one coin
+  tl.set("#s17-ll", { opacity: 1 }, T(172)); K.draw(tl, "#s17-ll", T(172), 0.2);
+  K.pop(tl, "#s17-coin", T(172, 0.12), { impact: true });
+  K.pop(tl, "#s17-eq", T(172, 0.2), { impact: true });
+  // "They're MAKING each hour": six machines switch on around the hero
+  for (var m = 0; m < 6; m++) { tl.set("#s17-m" + m, { opacity: 1 }, T(173, m * 0.08)); K.draw(tl, "#s17-m" + m + " use", T(173, m * 0.08), 0.35); }
+  // "EACH HOUR COUNT": the hour block fans out to all six
+  K.ring(tl, "#s17-r0", T(175)); tl.set("#s17-lines", { opacity: 0.75 }, T(175));
+  for (var l = 0; l < 6; l++) K.draw(tl, "#s17-l" + l, T(175, l * 0.07), 0.3);
+  // "MORE THAN ONCE": every machine pays, TIMES PAID climbs, = becomes <
+  K.swapPill(tl, "#s17-pill", "#s17-pill-a", "#s17-pill-b", T(178, -0.05));
+  tl.to("#s17-plus text", { opacity: 1, y: -10, duration: 0.25, stagger: 0.07, ease: "power2.out" }, T(178));
+  for (var pp = 2; pp <= 6; pp++) K.segShow(tl, "s17-pR", T(178) + (pp - 2) * 0.09, "0" + pp, "#fff", "#1c1c1c");
+  tl.to("#s17-eq", { opacity: 0, duration: 0.12 }, T(179, 0.05)); K.pop(tl, "#s17-lt", T(179, 0.05), { impact: true });
+  K.ring(tl, "#s17-r1", T(180)); K.punch(tl, PUNCH, T(180), 0.03);
+  tl.fromTo("#s17-bR", { scale: 1.08, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, T(180));
+  K.exit(tl, CAM, BLUR, DUR, 480, 916, 1.08, "down");
+</script>

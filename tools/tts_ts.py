@@ -7,14 +7,14 @@ name, tf, out = sys.argv[1:4]
 speed = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
 stab = float(sys.argv[5]) if len(sys.argv) > 5 else 0.4
 style = float(sys.argv[6]) if len(sys.argv) > 6 else 0.35
-k = next(l.split("=", 1)[1].strip().strip("\"'") for l in open("/home/user/.env") if l.startswith("SOUND_KEY="))
+k = next(l.split("=", 1)[1].strip().strip("\"'") for l in open(__import__("os").path.expanduser("~/.env"), encoding="utf-8") if l.startswith("SOUND_KEY="))
 model = sys.argv[7] if len(sys.argv) > 7 else "eleven_multilingual_v2"
 if re.fullmatch(r"[A-Za-z0-9]{20}", name):
     vid = name
 else:
     vs = json.load(urllib.request.urlopen(urllib.request.Request("https://api.elevenlabs.io/v1/voices", headers={"xi-api-key": k}), timeout=30))["voices"]
     vid = next(v["voice_id"] for v in vs if re.split(r" [-–] ", v["name"])[0].strip().lower() == name.lower())
-text = open(tf).read().strip()
+text = open(tf, encoding="utf-8").read().strip()
 body = {"text": text, "model_id": model,
         "voice_settings": {"stability": stab, "similarity_boost": 0.8, "style": style, "use_speaker_boost": True, "speed": speed}}
 req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_128",

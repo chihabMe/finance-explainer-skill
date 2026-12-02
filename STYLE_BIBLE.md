@@ -23,7 +23,7 @@ median save rate 4.2%. All videos are 49–82 s (median 67 s), landscape, posted
 ---
 
 ## 1. Format
-- **16:9, 1920×1080, 60 fps.** TikTok shows it letterboxed in a vertical feed. The black background blends into
+- **16:9, 1920×1080, 60 fps** (plus a 9:16 1080×1920 cut, see `PLAYBOOK.md` §8). TikTok shows it letterboxed in a vertical feed. The black background blends into
   TikTok's black bars, so the frame looks bigger than it is.
 - **One continuous shot.** Cut detection found **zero hard cuts** in v1 and v3, and one flash cut in v2 at 3.1 s.
   Every scene change is a camera move (whip pan, push in, pull out or slide), an object that carries over into the next
@@ -76,7 +76,7 @@ median save rate 4.2%. All videos are 49–82 s (median 67 s), landscape, posted
 - Text never sits in a caption band. It always belongs to an object.
 
 ## 5. Motion rules
-- **Pace:** a new full scene every ~4–5 s (14–16 per video) and a **new visual event every ~1.2–1.7 s**
+- **Pace:** a new full scene every ~4–5 s (14–16 per video; our best build, ep02 draft 4, uses ~20 scenes of 2.4–4.5 s, see `PLAYBOOK.md`) and a **new visual event every ~1.2–1.7 s**
   (40–55 per video). Measured: **no frame is ever still** in v1 or v3 (0% of half-second steps without change).
 - **Entrances:** fade + slide 4–8 px + scale 85→100% in **0.15–0.35 s**, cubic or expo ease-out. Grids and rows
   stagger in 50–100 ms per item. Cards drop in from the top or right with a slight tilt and motion blur.

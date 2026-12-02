@@ -1,0 +1,455 @@
+<template><style>#root{position:absolute;inset:0;overflow:hidden;background:#080808}#root svg{position:absolute;left:0;top:0}#root text{font-family:Inter,sans-serif}</style><div id="root" data-composition-id="s17" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" data-layout-ignore>
+<defs>
+  
+  <filter id="s17-glow-s" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b1" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="b2" />
+    <feComponentTransfer in="b1" result="b1a"><feFuncA type="linear" slope="0.55" /></feComponentTransfer>
+    <feComponentTransfer in="b2" result="b2a"><feFuncA type="linear" slope="0.45" /></feComponentTransfer>
+    <feMerge><feMergeNode in="b2a" /><feMergeNode in="b1a" /><feMergeNode in="SourceGraphic" /></feMerge>
+  </filter>
+  <filter id="s17-glow-m" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b1" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="28" result="b2" />
+    <feComponentTransfer in="b1" result="b1a"><feFuncA type="linear" slope="0.4" /></feComponentTransfer>
+    <feComponentTransfer in="b2" result="b2a"><feFuncA type="linear" slope="0.35" /></feComponentTransfer>
+    <feMerge><feMergeNode in="b2a" /><feMergeNode in="b1a" /><feMergeNode in="SourceGraphic" /></feMerge>
+  </filter>
+  <filter id="s17-glow-l" x="-100%" y="-100%" width="300%" height="300%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="b1" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="60" result="b2" />
+    <feMerge><feMergeNode in="b2" /><feMergeNode in="b2" /><feMergeNode in="b1" /><feMergeNode in="SourceGraphic" /></feMerge>
+  </filter>
+  
+  <filter id="s17-whip" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feGaussianBlur id="s17-whip-b" stdDeviation="0 0" />
+  </filter>
+  <filter id="s17-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" /></filter>
+  <filter id="s17-bokeh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34" /></filter>
+  <filter id="s17-grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" stitchTiles="stitch" />
+    <feColorMatrix type="saturate" values="0" />
+  </filter>
+
+  
+  <linearGradient id="s17-beam" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.30" />
+    <stop offset="0.55" stop-color="#fff" stop-opacity="0.10" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0.03" />
+  </linearGradient>
+  <radialGradient id="s17-pool" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.22" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+  </radialGradient>
+  <radialGradient id="s17-vignette" cx="0.5" cy="0.48" r="0.75">
+    <stop offset="0.45" stop-color="#000" stop-opacity="0" />
+    <stop offset="1" stop-color="#000" stop-opacity="0.92" />
+  </radialGradient>
+  <radialGradient id="s17-halo" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.16" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+  </radialGradient>
+
+  
+  <pattern id="s17-dots" width="44" height="44" patternUnits="userSpaceOnUse">
+    <circle cx="22" cy="22" r="1.6" fill="#3a3a3a" />
+  </pattern>
+
+  
+  <symbol id="s17-pawn-body" viewBox="-50 -100 100 100" overflow="visible">
+    <path d="M-46 0 L-46 -52 A46 46 0 0 1 46 -52 L46 0 Q46 0 40 0 L-40 0 Q-46 0 -46 0 Z" />
+  </symbol>
+</defs>
+<defs><symbol id="s17-ic-book-open" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path pathLength="1" d="M12 5v16" />
+  <path pathLength="1" d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol><symbol id="s17-ic-laptop" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path pathLength="1" d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" />
+  <path pathLength="1" d="M20.054 15.987H3.946" /></symbol><symbol id="s17-ic-package" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path pathLength="1" d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path pathLength="1" d="M12 22V12" />
+  <polyline pathLength="1" points="3.29 7 12 12 20.71 7" />
+  <path pathLength="1" d="m7.5 4.27 9 5.15" /></symbol><symbol id="s17-ic-smartphone" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><rect pathLength="1" x="6" y="2" width="12" height="20" rx="2" ry="2" />
+  <path pathLength="1" d="M12 18h.01" /></symbol><symbol id="s17-ic-store" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path pathLength="1" d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" />
+  <path pathLength="1" d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" />
+  <path pathLength="1" d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></symbol><symbol id="s17-ic-video" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" overflow="visible"><path pathLength="1" d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
+  <rect pathLength="1" x="2" y="6" width="14" height="12" rx="2" /></symbol></defs><rect width="1080" height="1920" fill="#080808"/><!-- s17 SAME HOURS (w169 - w181): "They aren't working less. They're making each hour count more than once."
+     Two big 7-segment scoreboards. Both run the same 8 hours and both get paid once ("="). Then the hero's hour fans out
+     to six machines, his TIMES PAID climbs 02 -> 06, and "=" turns into "<". -->
+<g id="s17-bk" filter="url(#s17-bokeh)"><circle cx="146" cy="444" r="150" fill="#fff" opacity="0.06"/><circle cx="928" cy="373" r="190" fill="#fff" opacity="0.055"/><circle cx="843" cy="1564" r="130" fill="#fff" opacity="0.05"/><circle cx="236" cy="1600" r="210" fill="#fff" opacity="0.045"/><circle cx="551" cy="213" r="110" fill="#fff" opacity="0.04"/></g><g filter="url(#s17-whip)"><g id="s17-punch"><g id="s17-cam"><rect x="-3000" y="-2000" width="9000" height="5000" fill="url(#s17-dots)"/>
+  <line x1="250" y1="470" x2="710" y2="470" stroke="#4d4d4d" stroke-width="2"/>
+  <line x1="200" y1="1340" x2="760" y2="1340" stroke="#4d4d4d" stroke-width="2"/>
+  <line display="none" x1="860" y1="260" x2="860" y2="960" stroke="#3a3a3a" stroke-width="2" stroke-dasharray="10 9"/>
+  <g transform="translate(-820 540)"><g id="s17-spot0" class="spot"><polygon id="s17-spot0-beam" points="1271.2,-60 1328.8,-60 1426,800 1174,800" fill="url(#s17-beam)" filter="url(#s17-soft)"/><ellipse cx="1300" cy="800" rx="171" ry="36" fill="url(#s17-pool)"/><ellipse id="s17-spot0-ring" cx="1300" cy="802" rx="86.4" ry="19" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="9 8"/></g></g>
+
+  <!-- left: one hour, one payment -->
+  <g transform="translate(0 -330)"><g transform="translate(480 800) scale(0.9)"><g id="s17-w-idle"><g id="s17-w" fill="#8c8c8c"><path d="M-42 0 L-42 -56 A42 42 0 0 1 42 -56 L42 0 Z"/><circle cx="0" cy="-131" r="29"/><g id="s17-w-arm"><g transform="translate(34 -60) rotate(20)"><rect x="0" y="-7" width="50" height="14" rx="7"/></g></g></g></g></g></g>
+  <g display="none">
+  <line id="s17-ll" x1="480" y1="470" x2="480" y2="392" stroke="#bdbdbd" stroke-width="2.5" stroke-dasharray="8 8" pathLength="1"/>
+  <g transform="translate(480 360)"><g id="s17-coin">
+    <circle r="30" fill="#0e0e0e" stroke="#d8d8d8" stroke-width="3"/>
+    <text y="12" text-anchor="middle" font-size="34" font-weight="900" fill="#d8d8d8">$</text>
+  </g></g>
+  <g transform="translate(480 520)"><g id="s17-blkL">
+    <rect x="-48" y="-48" width="96" height="96" rx="12" fill="#0e0e0e" stroke="#bdbdbd" stroke-width="3"/>
+    <text y="11" text-anchor="middle" font-size="32" font-weight="800" fill="#bdbdbd">1H</text>
+  </g></g>
+  </g>
+
+  <!-- right: one hour, six payments -->
+  <g transform="translate(-820 540)">
+  <g transform="translate(1300 800) scale(1)"><g id="s17-hero-idle"><g id="s17-hero" fill="#fff" filter="url(#s17-glow-s)"><path d="M-42 0 L-42 -56 A42 42 0 0 1 42 -56 L42 0 Z"/><circle cx="0" cy="-131" r="29"/><g id="s17-hero-arm"><g transform="translate(34 -60) rotate(20)"><rect x="0" y="-7" width="50" height="14" rx="7"/></g></g></g></g></g>
+  <g id="s17-lines" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 8" fill="none" opacity="0.75"></g>
+  <g transform="translate(1010 519)"><g id="s17-m0"><use href="#s17-ic-smartphone" width="70" height="70" stroke="#fff" stroke-width="0.823" filter="url(#s17-glow-s)"/></g></g><g transform="translate(1061 349)"><g id="s17-m1"><use href="#s17-ic-laptop" width="70" height="70" stroke="#fff" stroke-width="0.823" filter="url(#s17-glow-s)"/></g></g>
+  <g transform="translate(1188 264)"><g id="s17-m2"><use href="#s17-ic-store" width="70" height="70" stroke="#fff" stroke-width="0.823" filter="url(#s17-glow-s)"/></g></g><g transform="translate(1342 264)"><g id="s17-m3"><use href="#s17-ic-video" width="70" height="70" stroke="#fff" stroke-width="0.823" filter="url(#s17-glow-s)"/></g></g>
+  <g transform="translate(1469 349)"><g id="s17-m4"><use href="#s17-ic-book-open" width="70" height="70" stroke="#fff" stroke-width="0.823" filter="url(#s17-glow-s)"/></g></g><g transform="translate(1520 519)"><g id="s17-m5"><use href="#s17-ic-package" width="70" height="70" stroke="#fff" stroke-width="0.823" filter="url(#s17-glow-s)"/></g></g>
+  <g id="s17-plus" fill="#fff" font-size="32" font-weight="900" text-anchor="middle" filter="url(#s17-glow-s)">
+    <text x="1045" y="500">+$</text><text x="1096" y="330">+$</text><text x="1223" y="245">+$</text>
+    <text x="1377" y="245">+$</text><text x="1504" y="330">+$</text><text x="1555" y="500">+$</text>
+  </g>
+  <g transform="translate(1300 520)"><g id="s17-blkR">
+    <rect x="-48" y="-48" width="96" height="96" rx="12" fill="#0e0e0e" stroke="#fff" stroke-width="3" filter="url(#s17-glow-s)"/>
+    <text y="11" text-anchor="middle" font-size="32" font-weight="800" fill="#fff">1H</text>
+  </g></g>
+  </g>
+
+  <!-- scoreboards -->
+  <g transform="translate(480 560)"><g id="s17-bL">
+    <rect x="-210" y="-60" width="420" height="120" rx="14" fill="#050505" stroke="#6a6a6a" stroke-width="2"/>
+    <line x1="0" y1="-44" x2="0" y2="44" stroke="#3a3a3a" stroke-width="2"/>
+    <text x="-105" y="-26" text-anchor="middle" font-size="30" font-weight="800" letter-spacing="2" fill="#9a9a9a">HOURS</text>
+    <text x="105" y="-26" text-anchor="middle" font-size="28" font-weight="800" letter-spacing="1" fill="#9a9a9a">TIMES PAID</text>
+    <g id="s17-segLp"></g>
+  </g></g>
+  <g transform="translate(480 1430)"><g id="s17-bR">
+    <rect x="-210" y="-60" width="420" height="120" rx="14" fill="#050505" stroke="#e6e6e6" stroke-width="2"/>
+    <line x1="0" y1="-44" x2="0" y2="44" stroke="#3a3a3a" stroke-width="2"/>
+    <text x="-105" y="-26" text-anchor="middle" font-size="30" font-weight="800" letter-spacing="2" fill="#9a9a9a">HOURS</text>
+    <text x="105" y="-26" text-anchor="middle" font-size="28" font-weight="800" letter-spacing="1" fill="#9a9a9a">TIMES PAID</text>
+    <g id="s17-segRp"></g>
+  </g></g>
+  <g transform="translate(480 690)">
+    <g id="s17-eq"><circle r="40" fill="#0e0e0e" stroke="#8c8c8c" stroke-width="2.5"/><text y="20" text-anchor="middle" font-size="58" font-weight="900" fill="#fff">=</text></g>
+    <g id="s17-lt"><circle r="40" fill="#fff" filter="url(#s17-glow-s)"/><text y="20" text-anchor="middle" font-size="58" font-weight="900" fill="#000" transform="rotate(90)">&lt;</text></g>
+  </g>
+  <g transform="translate(480 230)"><g id="s17-pill" class="pill"><rect height="81" fill="#fff" filter="url(#s17-glow-s)"/><text id="s17-pill-a" y="16" text-anchor="middle" font-size="43.5" font-weight="700" letter-spacing="6.5" fill="#000">SAME 8 HOURS</text><text id="s17-pill-b" y="16" text-anchor="middle" font-size="43.5" font-weight="700" letter-spacing="6.5" fill="#000" opacity="0">PAID MORE THAN ONCE</text></g></g>
+  <circle id="s17-r0" class="ring" cx="480" cy="1060" r="70" fill="none" stroke="#fff" stroke-width="3" opacity="0" filter="url(#s17-glow-s)"/>
+  <circle id="s17-r1" class="ring" cx="585" cy="1440" r="80" fill="none" stroke="#fff" stroke-width="3" opacity="0" filter="url(#s17-glow-s)"/>
+</g></g></g><g id="s17-motes" opacity="0.85" filter="url(#s17-glow-s)"><circle cx="140" cy="1949" r="2.8" fill="#fff"/><circle cx="638" cy="831" r="1.4" fill="#fff"/><circle cx="942" cy="1757" r="2.8" fill="#fff"/><circle cx="54" cy="1383" r="1.2" fill="#fff"/><circle cx="444" cy="1428" r="2.9" fill="#fff"/><circle cx="292" cy="1318" r="1.6" fill="#fff"/><circle cx="335" cy="1410" r="3.0" fill="#fff"/><circle cx="353" cy="1384" r="2.0" fill="#fff"/><circle cx="937" cy="580" r="2.5" fill="#fff"/><circle cx="579" cy="1882" r="2.1" fill="#fff"/><circle cx="48" cy="577" r="1.6" fill="#fff"/><circle cx="75" cy="1920" r="2.8" fill="#fff"/><circle cx="466" cy="1970" r="1.9" fill="#fff"/><circle cx="677" cy="139" r="2.0" fill="#fff"/><circle cx="155" cy="1679" r="2.5" fill="#fff"/><circle cx="678" cy="1172" r="1.5" fill="#fff"/><circle cx="543" cy="378" r="2.6" fill="#fff"/><circle cx="277" cy="1386" r="1.3" fill="#fff"/><circle cx="719" cy="1707" r="2.2" fill="#fff"/><circle cx="918" cy="1929" r="2.6" fill="#fff"/><circle cx="732" cy="1489" r="1.7" fill="#fff"/><circle cx="657" cy="792" r="1.6" fill="#fff"/><circle cx="266" cy="174" r="2.0" fill="#fff"/><circle cx="531" cy="655" r="1.5" fill="#fff"/><circle cx="834" cy="714" r="2.7" fill="#fff"/><circle cx="674" cy="584" r="2.3" fill="#fff"/><circle cx="75" cy="1982" r="1.9" fill="#fff"/><circle cx="505" cy="236" r="2.6" fill="#fff"/><circle cx="585" cy="1792" r="2.8" fill="#fff"/><circle cx="903" cy="1657" r="2.5" fill="#fff"/><circle cx="217" cy="982" r="2.3" fill="#fff"/><circle cx="421" cy="1663" r="1.8" fill="#fff"/><circle cx="312" cy="485" r="1.7" fill="#fff"/><circle cx="931" cy="1204" r="1.4" fill="#fff"/><circle cx="1018" cy="172" r="1.8" fill="#fff"/><circle cx="727" cy="1335" r="1.5" fill="#fff"/><circle cx="242" cy="856" r="2.0" fill="#fff"/><circle cx="881" cy="1556" r="2.7" fill="#fff"/><circle cx="418" cy="1877" r="1.4" fill="#fff"/><circle cx="825" cy="223" r="2.4" fill="#fff"/><circle cx="346" cy="773" r="1.5" fill="#fff"/><circle cx="861" cy="681" r="3.0" fill="#fff"/><circle cx="78" cy="145" r="1.5" fill="#fff"/><circle cx="981" cy="892" r="3.1" fill="#fff"/><circle cx="146" cy="1353" r="1.7" fill="#fff"/><circle cx="622" cy="1902" r="2.8" fill="#fff"/></g><rect width="1080" height="1920" fill="url(#s17-vignette)" pointer-events="none"/><rect width="1080" height="1920" filter="url(#s17-grain)" opacity="0.05" pointer-events="none"/>
+</svg></div><script>window.KDIM={w:1080,h:1920};/* cryothum-style motion kit. Pure functions of timeline time: every helper adds tweens to the scene's
+   paused timeline `tl`, so any frame renders on its own. Rules from STYLE_BIBLE §5. */
+var K = (function () {
+  var S = {}; // per-scene proxies for counters
+
+  // Frame size: 1920x1080 unless the build sets window.KDIM (e.g. {w:1080,h:1920} for a vertical cut).
+  function HW() { return (window.KDIM ? window.KDIM.w : 1920) / 2; }
+  function HH() { return (window.KDIM ? window.KDIM.h : 1080) / 2; }
+  function el(sel) { return typeof sel === "string" ? document.querySelector(sel) : sel; }
+
+  // Fit a pill's rounded rect to its text (measured once at build, before any tween).
+  function pillFit(sel, padX) {
+    var g = el(sel), t = g.querySelector("text"), r = g.querySelector("rect");
+    var b = t.getBBox(), h = +r.getAttribute("height"), px = padX == null ? h * 0.55 : padX;
+    r.setAttribute("width", b.width + px * 2);
+    r.setAttribute("x", -(b.width + px * 2) / 2);
+    r.setAttribute("rx", h / 2);
+    r.setAttribute("y", -h / 2);
+  }
+
+  // Arrival: scale 0.85 -> 1 + fade, small overshoot only when `impact` (pills, stamps, hero reveals).
+  function pop(tl, sel, t, o) {
+    o = o || {};
+    // Never animate an element that carries its own transform="translate(..)": wrap it and animate the inner <g>.
+    var a = { opacity: 0, scale: o.from || 0.85, transformOrigin: o.origin || "50% 50%" };
+    var b = { opacity: 1, scale: 1, duration: o.dur || 0.3, ease: o.impact ? "back.out(1.7)" : "expo.out" };
+    if (o.dy) { a.y = o.dy; b.y = 0; }
+    tl.fromTo(sel, a, b, t);
+  }
+  function out(tl, sel, t, o) {
+    o = o || {};
+    tl.to(sel, { opacity: 0, scale: o.to || 0.92, duration: o.dur || 0.16, ease: "power3.in", transformOrigin: "50% 50%" }, t);
+  }
+  // Label/value fade with a 6 px lift (micro labels).
+  function rise(tl, sel, t, o) {
+    o = o || {};
+    tl.fromTo(sel, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: o.dur || 0.25, ease: "power3.out" }, t);
+  }
+  // Drop in from above with a slight tilt (cards, blocks), landing on expo.out.
+  function drop(tl, sel, t, o) {
+    o = o || {};
+    tl.fromTo(sel, { opacity: 0, y: -(o.h || 260), rotation: o.rot == null ? -8 : o.rot, transformOrigin: "50% 50%" },
+      { opacity: 1, y: 0, rotation: 0, duration: o.dur || 0.34, ease: "power3.out" }, t);
+  }
+  // Stamp: big X / check slams down 1.6 -> 1 with a short white flash on the target.
+  function stamp(tl, sel, t, o) {
+    o = o || {};
+    tl.fromTo(sel, { opacity: 0, scale: 1.7, transformOrigin: "50% 50%" },
+      { opacity: 1, scale: 1, duration: 0.18, ease: "power4.out" }, t);
+    if (o.flash) tl.fromTo(o.flash, { opacity: 0.0 }, { opacity: 0.9, duration: 0.05, yoyo: true, repeat: 1, ease: "none" }, t + 0.04);
+  }
+  // Hero hop: up, squash on landing.
+  function hop(tl, sel, t, o) {
+    o = o || {};
+    var h = o.h || 34;
+    tl.fromTo(sel, { y: 0 }, { y: -h, duration: 0.16, ease: "power2.out", immediateRender: false }, t)
+      .fromTo(sel, { y: -h }, { y: 0, duration: 0.18, ease: "power2.in", immediateRender: false }, t + 0.16)
+      .fromTo(sel, { scaleY: 0.9, scaleX: 1.06, transformOrigin: "50% 100%" },
+        { scaleY: 1, scaleX: 1, duration: 0.22, ease: "back.out(2)" }, t + 0.34);
+  }
+  // Numbers. fmt: "$" money with commas, "n" plain, or a function.
+  function format(v, fmt) {
+    if (typeof fmt === "function") return fmt(v);
+    var n = Math.round(v), s = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    if (fmt === "$") return (n < 0 ? "-$" : "$") + s;
+    return (n < 0 ? "-" : "") + s;
+  }
+  function counter(id, sel, start, fmt, prefix) {
+    var node = el(sel), p = { v: start };
+    S[id] = { p: p, node: node, fmt: fmt, prefix: prefix || "" };
+    node.textContent = (prefix || "") + format(start, fmt);
+    return S[id];
+  }
+  function render(c) { c.node.textContent = c.prefix + format(c.p.v, c.fmt); }
+  // Smooth roll (money). ease "power1.in" reads as compounding.
+  function roll(tl, id, t, to, dur, ease) {
+    var c = S[id];
+    tl.to(c.p, { v: to, duration: dur, ease: ease || "none", onUpdate: function () { render(c); } }, t);
+  }
+  // Discrete step with a bump + brightness flash on the number.
+  function step(tl, id, t, to, bumpSel) {
+    var c = S[id];
+    tl.to(c.p, { v: to, duration: 0.001, ease: "none", onUpdate: function () { render(c); } }, t);
+    if (bumpSel) tl.fromTo(bumpSel, { scale: 1.18, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.22, ease: "power3.out" }, t);
+  }
+  // Swap the text inside a pill: old text blurs out, rect re-fits, new text lands.
+  function swapPill(tl, pillSel, oldSel, newSel, t) {
+    tl.to(oldSel, { opacity: 0, duration: 0.12, ease: "power2.in" }, t)
+      .fromTo(newSel, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.2, ease: "expo.out" }, t + 0.1);
+    var g = el(pillSel), r = g.querySelector("rect"), n = el(newSel), b = n.getBBox(), h = +r.getAttribute("height");
+    var w = b.width + h * 1.1;
+    tl.to(r, { attr: { width: w, x: -w / 2 }, duration: 0.3, ease: "expo.out" }, t + 0.06)
+      .fromTo(pillSel, { scale: 1.08, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, t + 0.1);
+  }
+  // Camera. `cam` is a <g> holding the whole world; x/y in world px, s = zoom, around the frame centre.
+  function camSet(tl, cam, t, x, y, s) {
+    tl.set(cam, { x: HW() - x * s, y: HH() - y * s, scale: s, svgOrigin: "0 0" }, t);
+  }
+  // svgOrigin is set ONCE (camSet / enter). Repeating it in every tween makes GSAP's smoothOrigin compensation pile up,
+  // and after a few moves the camera lands 100+ px away from its target.
+  function camMove(tl, cam, t, dur, x, y, s, ease) {
+    tl.to(cam, { x: HW() - x * s, y: HH() - y * s, scale: s, duration: dur, ease: ease || "power2.inOut" }, t);
+  }
+  // Whip pan: fast both-ways ease; motion blur comes from data-motion-blur on the root.
+  // Pass blurSel = the feGaussianBlur inside the s17-whip filter wrapped around the world: it smears
+  // horizontally, peaking at the fastest frame (mid-move), then sharpens as the camera lands.
+  function whip(tl, cam, t, x, y, s, blurSel, dur) {
+    dur = dur || 0.36;
+    camMove(tl, cam, t, dur, x, y, s, "power3.inOut");
+    if (blurSel) {
+      tl.fromTo(blurSel, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "42 0" }, duration: dur / 2, ease: "power2.in", immediateRender: false }, t)
+        .fromTo(blurSel, { attr: { stdDeviation: "42 0" } }, { attr: { stdDeviation: "0 0" }, duration: dur / 2, ease: "power2.out", immediateRender: false }, t + dur / 2);
+    }
+  }
+  // Scene seams (STYLE_BIBLE §1: no hard cuts). The outgoing scene's exit and the next scene's enter use the same mode:
+  //   "right" (default): whip pan with a horizontal smear;  "down": the next scene drops in from above (vertical smear);
+  //   "zoom": zoom-through, the camera dives into a point and the next scene settles from a close-up;
+  //   "none": carry-over, the next scene starts exactly where this one ends (same layout), no camera move.
+  function enter(tl, cam, blurSel, x, y, s, mode) {
+    mode = mode || "right";
+    if (mode === "none") { camSet(tl, cam, 0, x, y, s); return; }
+    if (mode === "down") {
+      camSet(tl, cam, 0, x, y + HH() * 0.8 / s, s);
+      camMove(tl, cam, 0, 0.3, x, y, s, "power3.out");
+      tl.fromTo(blurSel, { attr: { stdDeviation: "0 40" } }, { attr: { stdDeviation: "0 0" }, duration: 0.26, ease: "power2.out" }, 0);
+      return;
+    }
+    if (mode === "zoom") {
+      camSet(tl, cam, 0, x, y, s * 2.6);
+      camMove(tl, cam, 0, 0.34, x, y, s, "expo.out");
+      tl.fromTo(blurSel, { attr: { stdDeviation: "14 14" } }, { attr: { stdDeviation: "0 0" }, duration: 0.26, ease: "power2.out" }, 0);
+      return;
+    }
+    camSet(tl, cam, 0, x + HW() * 0.54 / s, y, s);
+    camMove(tl, cam, 0, 0.24, x, y, s, "power3.out");
+    tl.fromTo(blurSel, { attr: { stdDeviation: "40 0" } }, { attr: { stdDeviation: "0 0" }, duration: 0.22, ease: "power2.out" }, 0);
+  }
+  // zx, zy: for "zoom", the world point the camera dives into (defaults to the frame centre x, y).
+  function exit(tl, cam, blurSel, tEnd, x, y, s, mode, zx, zy) {
+    mode = mode || "right";
+    if (mode === "none") return;
+    var d = mode === "zoom" ? 0.22 : 0.17;
+    if (mode === "down") {
+      tl.to(cam, { x: HW() - x * s, y: HH() - (y - HH() * 0.7 / s) * s, scale: s, duration: d, ease: "power3.in" }, tEnd - d);
+      tl.fromTo(blurSel, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "0 40" }, duration: d, ease: "power2.in", immediateRender: false }, tEnd - d);
+      return;
+    }
+    if (mode === "zoom") {
+      var s2 = s * 2.6, px = zx == null ? x : zx, py = zy == null ? y : zy;
+      tl.to(cam, { x: HW() - px * s2, y: HH() - py * s2, scale: s2, duration: d, ease: "power3.in" }, tEnd - d);
+      tl.fromTo(blurSel, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "14 14" }, duration: d, ease: "power2.in", immediateRender: false }, tEnd - d);
+      return;
+    }
+    tl.to(cam, { x: HW() - (x - HW() * 0.54 / s) * s, y: HH() - y * s, scale: s, duration: d, ease: "power3.in" }, tEnd - d);
+    tl.fromTo(blurSel, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "40 0" }, duration: d, ease: "power2.in", immediateRender: false }, tEnd - d);
+  }
+  // Typewriter: reveal `text` in `sel` one character at a time from t (cps characters per second), with a cursor.
+  function type(tl, sel, t, text, cps) {
+    var node = el(sel), p = { n: 0 };
+    node.textContent = "";
+    tl.to(p, { n: text.length, duration: text.length / (cps || 14), ease: "none",
+      onUpdate: function () { var k = Math.round(p.n); node.textContent = text.slice(0, k) + (k < text.length ? "|" : ""); } }, t);
+  }
+  // Seven-segment display: K.seg(parentSel, id, x, y, digits, h) builds it; K.segShow(tl, id, t, "24") lights it.
+  var SEG = { 0: "abcdef", 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg", 9: "abcdfg", " ": "" };
+  function seg(parentSel, id, x, y, digits, h) {
+    var ns = "http://www.w3.org/2000/svg", g = document.createElementNS(ns, "g"), w = h * 0.55, th = h * 0.11;
+    g.setAttribute("id", id); g.setAttribute("transform", "translate(" + x + " " + y + ")");
+    var P = { a: [0, 0, 1, 0], b: [1, 0, 1, 0.5], c: [1, 0.5, 1, 1], d: [0, 1, 1, 1], e: [0, 0.5, 0, 1], f: [0, 0, 0, 0.5], g: [0, 0.5, 1, 0.5] };
+    for (var i = 0; i < digits; i++) {
+      var ox = i * (w + h * 0.28);
+      for (var k in P) {
+        var q = P[k], l = document.createElementNS(ns, "line");
+        l.setAttribute("x1", ox + q[0] * w + (q[0] === q[2] ? 0 : th)); l.setAttribute("x2", ox + q[2] * w - (q[0] === q[2] ? 0 : th));
+        l.setAttribute("y1", q[1] * h + (q[1] === q[3] ? 0 : th)); l.setAttribute("y2", q[3] * h - (q[1] === q[3] ? 0 : th));
+        l.setAttribute("stroke-width", th); l.setAttribute("stroke-linecap", "round"); l.setAttribute("class", "seg7 d" + i + " s" + k);
+        g.appendChild(l);
+      }
+    }
+    el(parentSel).appendChild(g);
+  }
+  function segShow(tl, id, t, str, on, off) {
+    var g = el("#" + id), digits = g.querySelectorAll(".sa").length;
+    str = String(str); while (str.length < digits) str = " " + str;
+    for (var i = 0; i < digits; i++) for (var k = 0; k < 7; k++) {
+      var c = "abcdefg"[k], lit = SEG[str[i]].indexOf(c) >= 0;
+      tl.set(g.querySelector(".d" + i + ".s" + c), { attr: { stroke: lit ? (on || "#fff") : (off || "#1d1d1d") } }, t);
+    }
+  }
+  // ---------- life layer (STYLE_BIBLE §5: never a still frame) ----------
+  // Breathing + sway on a figure's idle wrapper (<id>-idle): two sine loops with different periods read as alive.
+  function idle(tl, sel, len, o) {
+    o = o || {};
+    var amp = o.amp == null ? 0.028 : o.amp, p = o.period || 1.7, ph = o.phase || 0;
+    var n = Math.max(1, Math.ceil(len / p));
+    tl.fromTo(sel, { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" },
+      { scaleY: 1 + amp, scaleX: 1 - amp * 0.5, transformOrigin: "50% 100%", duration: p / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, ph);
+    var q = p * 1.37, m = Math.max(1, Math.ceil(len / q));
+    tl.fromTo(sel, { rotation: -(o.sway || 1.6) }, { rotation: o.sway || 1.6, transformOrigin: "50% 100%", duration: q / 2, ease: "sine.inOut", yoyo: true, repeat: m * 2 - 1 }, ph * 0.5);
+  }
+  // Dust motes: every child of `sel` rises slowly and twinkles; positions are fixed in the markup, speeds from a seeded LCG.
+  function motes(tl, sel, len, seed) {
+    var kids = el(sel).children, s = seed || 7;
+    function rnd() { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }
+    for (var i = 0; i < kids.length; i++) {
+      var sp = 8 + rnd() * 22, dx = (rnd() - 0.5) * 40, tw = 1.1 + rnd() * 1.8, n = Math.max(1, Math.ceil(len / tw));
+      tl.fromTo(kids[i], { x: 0, y: 0 }, { x: dx, y: -sp * len, duration: len, ease: "none" }, 0);
+      tl.fromTo(kids[i], { opacity: 0.15 + rnd() * 0.2 }, { opacity: 0.55 + rnd() * 0.35, duration: tw / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, rnd() * 0.8);
+    }
+  }
+  // Spotlight life: the dashed floor ring keeps turning, the beam breathes.
+  function spotLife(tl, id, len) {
+    var ring = el(id + "-ring"), beam = el(id + "-beam");
+    if (ring) tl.fromTo(ring, { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -17 * Math.ceil(len * 1.6) }, duration: len, ease: "none" }, 0);
+    if (beam) { var n = Math.max(1, Math.ceil(len / 2.6));
+      tl.fromTo(beam, { opacity: 0.8 }, { opacity: 1, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, 0); }
+  }
+  // Draw-on: strokes trace themselves (icons, cards, jars carry pathLength="1"); `sel` may match several elements.
+  function draw(tl, sel, t, dur, o) {
+    o = o || {};
+    tl.set(sel, { opacity: 1 }, t);
+    tl.fromTo(sel, { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": o.reverse ? -1 : 1 } },
+      { attr: { "stroke-dashoffset": 0 }, duration: dur || 0.6, ease: o.ease || "power2.inOut" }, t);
+  }
+  // Ripple ring at an impact (a pre-placed <circle class="ring">).
+  function ring(tl, sel, t, o) {
+    o = o || {};
+    tl.fromTo(sel, { scale: 0.3, opacity: 0.85, transformOrigin: "50% 50%" },
+      { scale: o.to || 2.0, opacity: 0, transformOrigin: "50% 50%", duration: o.dur || 0.6, ease: "power2.out", immediateRender: false }, t);
+  }
+  // Camera punch on a key word: a quick 3% zoom that settles (on the punch wrapper, so it stacks with camera moves).
+  function punch(tl, sel, t, amt) {
+    var a = 1 + (amt || 0.03);
+    tl.fromTo(sel, { scale: 1, svgOrigin: HW() + " " + HH() }, { scale: a, svgOrigin: HW() + " " + HH(), duration: 0.1, ease: "power2.out", immediateRender: false }, t)
+      .fromTo(sel, { scale: a, svgOrigin: HW() + " " + HH() }, { scale: 1, svgOrigin: HW() + " " + HH(), duration: 0.45, ease: "power2.out", immediateRender: false }, t + 0.1);
+  }
+  // Arm gesture: rotate an arm group to `deg` and back after `hold` seconds.
+  function gesture(tl, sel, t, deg, hold, from) {
+    tl.fromTo(sel, { rotation: from || 0, svgOrigin: "0 -64" }, { rotation: deg, svgOrigin: "0 -64", duration: 0.22, ease: "back.out(2)", immediateRender: false }, t);
+    if (hold) tl.fromTo(sel, { rotation: deg, svgOrigin: "0 -64" }, { rotation: from || 0, svgOrigin: "0 -64", duration: 0.3, ease: "power2.inOut", immediateRender: false }, t + 0.22 + hold);
+  }
+  // Move an element through points [[x,y],...] at constant speed (e.g. a marker riding a line as it draws).
+  function ride(tl, sel, t, dur, pts) {
+    var L = [0], tot = 0;
+    for (var i = 1; i < pts.length; i++) { tot += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(tot); }
+    tl.set(sel, { x: pts[0][0], y: pts[0][1] }, t);
+    for (var j = 1; j < pts.length; j++)
+      tl.to(sel, { x: pts[j][0], y: pts[j][1], duration: dur * (L[j] - L[j - 1]) / tot, ease: "none" }, t + dur * L[j - 1] / tot);
+  }
+  // Background life: bokeh drift as finite sine yoyos covering `len` seconds (no repeat:-1).
+  function drift(tl, sel, len, dx, dy, period) {
+    var n = Math.ceil(len / period);
+    tl.fromTo(sel, { x: -dx / 2, y: -dy / 2 }, { x: dx / 2, y: dy / 2, duration: period, ease: "sine.inOut", yoyo: true, repeat: n }, 0);
+  }
+  // A burst of coins rising from (x,y): each child of `sel` flies up on its own arc and fades.
+  function burst(tl, sel, t) {
+    var kids = el(sel).children;
+    for (var i = 0; i < kids.length; i++) {
+      var a = (-90 + (i - (kids.length - 1) / 2) * 28) * Math.PI / 180, d = 120 + (i % 2) * 50;
+      tl.fromTo(kids[i], { x: 0, y: 0, opacity: 0, scale: 0.6, transformOrigin: "50% 50%" },
+        { x: Math.cos(a) * d, y: Math.sin(a) * d, opacity: 1, scale: 1, duration: 0.42, ease: "power2.out" }, t + i * 0.03)
+        .to(kids[i], { opacity: 0, duration: 0.2, ease: "power1.in" }, t + 0.32 + i * 0.03);
+    }
+  }
+  return { pillFit: pillFit, pop: pop, out: out, rise: rise, drop: drop, stamp: stamp, hop: hop, counter: counter,
+    roll: roll, step: step, swapPill: swapPill, camSet: camSet, camMove: camMove, whip: whip, drift: drift, burst: burst,
+    enter: enter, exit: exit, idle: idle, motes: motes, spotLife: spotLife, draw: draw, ring: ring, punch: punch,
+    gesture: gesture, ride: ride, type: type, seg: seg, segShow: segShow,
+    format: format };
+})();
+
+(function(){var W=[0.0, 0.267, 0.627, 0.975, 1.115, 1.509, 1.741, 2.299, 2.589, 2.868, 3.007, 3.123, 3.448, 4.249, 4.54, 4.841, 5.213, 5.573, 5.991, 6.769, 7.129, 7.697, 8.022, 8.522, 8.707, 8.812, 8.998, 9.172, 9.462, 10.008, 10.217, 10.368, 10.426, 10.728, 10.844, 11.575, 11.889, 12.028, 12.249, 12.539, 12.701, 12.829, 13.293, 13.607, 14.036, 14.35, 14.594, 15.453, 15.708, 16.057, 16.161, 16.626, 16.904, 17.113, 17.322, 18.019, 18.181, 18.437, 18.831, 19.064, 19.551, 19.992, 20.178, 20.283, 20.468, 20.77, 21.13, 21.374, 21.653, 21.78, 22.43, 22.674, 22.953, 23.232, 23.603, 23.754, 23.917, 24.184, 24.451, 24.532, 25.321, 25.588, 25.867, 25.972, 26.065, 26.541, 26.982, 27.144, 27.388, 27.62, 27.818, 28.271, 28.584, 28.77, 29.49, 29.675, 29.896, 30.268, 30.5, 31.115, 31.394, 32.055, 32.276, 32.381, 32.636, 32.903, 33.24, 33.449, 33.959, 34.064, 34.377, 34.598, 34.772, 35.678, 36.026, 36.839, 37.187, 37.559, 37.698, 38.36, 38.65, 38.998, 39.219, 39.509, 40.264, 40.461, 40.81, 41.1, 41.402, 42.238, 42.586, 42.702, 43.097, 43.48, 43.84, 44.037, 44.467, 44.676, 45.024, 45.361, 45.547, 45.849, 46.859, 47.242, 47.764, 47.938, 48.159, 48.287, 48.496, 49.273, 49.877, 50.342, 50.481, 50.69, 50.98, 51.131, 51.305, 51.561, 51.793, 52.315, 52.536, 52.745, 52.873, 53.22, 53.592, 53.917, 54.149, 54.358, 54.474, 55.264, 55.484, 55.728, 56.123, 56.703, 56.97, 57.319, 57.563, 57.899, 58.224, 58.433, 58.642, 59.467, 59.664, 59.803, 60.082, 60.57, 60.964, 61.313, 61.568, 61.881, 62.056, 62.752, 62.984, 63.159, 63.391, 63.739, 63.913, 64.169, 64.412, 65.144, 65.481, 65.782, 66.131, 66.27, 67.001, 67.594, 68.29];var S0=55.114;var DUR=4.203;function T(i,d){return Math.max(0,W[i]-S0+(d||0));}var CAM='#s17-cam',BLUR='#s17-whip-b',PUNCH='#s17-punch';document.querySelectorAll('#root .pill').forEach(function(p){K.pillFit(p);});var tl=gsap.timeline({paused:true});
+K.motes(tl,'#s17-motes',DUR,27);K.idle(tl,'#s17-w-idle',DUR,{amp:0.022,period:1.55,phase:0.00});K.idle(tl,'#s17-hero-idle',DUR,{amp:0.03,period:1.72,phase:0.21});K.spotLife(tl,'#s17-spot0',DUR);
+
+  (function () {   // dashed lines from the hero's hour block to each machine
+    var g = document.getElementById("s17-lines"), ns = "http://www.w3.org/2000/svg";
+    [[1045, 554], [1096, 384], [1223, 299], [1377, 299], [1504, 384], [1555, 554]].forEach(function (p, i) {
+      var l = document.createElementNS(ns, "line");
+      l.setAttribute("x1", 1300); l.setAttribute("y1", 520); l.setAttribute("x2", p[0]); l.setAttribute("y2", p[1]);
+      l.setAttribute("id", "s17-l" + i); l.setAttribute("pathLength", "1"); g.appendChild(l);
+    });
+  })();
+  K.enter(tl, CAM, BLUR, 480, 920, 1.04);
+  K.camMove(tl, CAM, 0.24, DUR - 0.24, 480, 916, 1.08, "none");
+  K.drift(tl, "#s17-bk", DUR, 40, 14, 3);
+  ["L", "R"].forEach(function (sd) {
+    K.seg("#s17-seg" + sd + "p", "s17-h" + sd, -143, -12, 2, 56); K.seg("#s17-seg" + sd + "p", "s17-p" + sd, 67, -12, 2, 56);
+    K.segShow(tl, "s17-h" + sd, 0, "00", "#fff", "#1c1c1c"); K.segShow(tl, "s17-p" + sd, 0, "00", "#fff", "#1c1c1c");
+  });
+  tl.set(["#s17-pill", "#s17-blkL", "#s17-blkR", "#s17-coin", "#s17-eq", "#s17-lt", "#s17-lines", "#s17-plus text"], { opacity: 0 }, 0);
+  for (var i = 0; i < 6; i++) tl.set("#s17-m" + i, { opacity: 0 }, 0);
+  tl.set("#s17-ll", { opacity: 0 }, 0);
+
+  // "They AREN'T WORKING LESS": the same 8 hours on both boards
+  K.pop(tl, "#s17-bL", 0.06, { impact: true }); K.pop(tl, "#s17-bR", 0.12, { impact: true });
+  K.pop(tl, "#s17-pill", T(170, -0.05), { impact: true });
+  K.pop(tl, "#s17-blkL", T(171, -0.05)); K.pop(tl, "#s17-blkR", T(171));
+  var hs = (T(172) - T(170, 0.05)) / 8;
+  ["L", "R"].forEach(function (sd, i) {
+    for (var h = 1; h <= 8; h++) K.segShow(tl, "s17-h" + sd, T(170, 0.05) + h * hs + i * 0.02, "0" + h, "#fff", "#1c1c1c");
+    K.segShow(tl, "s17-p" + sd, T(172, 0.12), "01", "#fff", "#1c1c1c");
+  });
+  // both paid once: the worker's hour pays one coin
+  tl.set("#s17-ll", { opacity: 1 }, T(172)); K.draw(tl, "#s17-ll", T(172), 0.2);
+  K.pop(tl, "#s17-coin", T(172, 0.12), { impact: true });
+  K.pop(tl, "#s17-eq", T(172, 0.2), { impact: true });
+  // "They're MAKING each hour": six machines switch on around the hero
+  for (var m = 0; m < 6; m++) { tl.set("#s17-m" + m, { opacity: 1 }, T(173, m * 0.08)); K.draw(tl, "#s17-m" + m + " use", T(173, m * 0.08), 0.35); }
+  // "EACH HOUR COUNT": the hour block fans out to all six
+  K.ring(tl, "#s17-r0", T(175)); tl.set("#s17-lines", { opacity: 0.75 }, T(175));
+  for (var l = 0; l < 6; l++) K.draw(tl, "#s17-l" + l, T(175, l * 0.07), 0.3);
+  // "MORE THAN ONCE": every machine pays, TIMES PAID climbs, = becomes <
+  K.swapPill(tl, "#s17-pill", "#s17-pill-a", "#s17-pill-b", T(178, -0.05));
+  tl.to("#s17-plus text", { opacity: 1, y: -10, duration: 0.25, stagger: 0.07, ease: "power2.out" }, T(178));
+  for (var pp = 2; pp <= 6; pp++) K.segShow(tl, "s17-pR", T(178) + (pp - 2) * 0.09, "0" + pp, "#fff", "#1c1c1c");
+  tl.to("#s17-eq", { opacity: 0, duration: 0.12 }, T(179, 0.05)); K.pop(tl, "#s17-lt", T(179, 0.05), { impact: true });
+  K.ring(tl, "#s17-r1", T(180)); K.punch(tl, PUNCH, T(180), 0.03);
+  tl.fromTo("#s17-bR", { scale: 1.08, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, T(180));
+  K.exit(tl, CAM, BLUR, DUR, 480, 916, 1.08, "down");
+
+window.__timelines['s17']=tl;})();</script></template>

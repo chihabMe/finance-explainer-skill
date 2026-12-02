@@ -1,0 +1,52 @@
+<!-- s14 EFFORT (w142 - w149): "Effort decides how much you can do."
+     Drops in on a slope: the hero shoves a $ boulder uphill toward a MAX flag. Every shove moves it an inch and drains
+     the ENERGY bar (100% -> 15%). The pill swaps EFFORT -> HOW MUCH YOU CAN DO. -->
+<!--@world-->
+  <path d="M300 860 L450 820 L1700 495 L1700 1800 L300 1800 Z" fill="#0c0c0c"/>
+  <path id="s14-slope" d="M300 859 L450 820 L1700 495" fill="none" stroke="#bdbdbd" stroke-width="2.5" stroke-linecap="round" pathLength="1"/>
+  <g transform="translate(-260 80)"><g id="s14-flag">
+    <line x1="1560" y1="532" x2="1560" y2="396" stroke="#8c8c8c" stroke-width="3"/>
+    <path d="M1562 398 L1650 420 L1562 444 Z" fill="none" stroke="#e6e6e6" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <text x="1560" y="384" text-anchor="middle" font-size="28" font-weight="800" letter-spacing="2" fill="#e6e6e6">MAX</text>
+  </g></g>
+  <g transform="translate(965 578)"><g id="s14-rock">
+    <circle r="105" fill="#0e0e0e" stroke="#fff" stroke-width="3" filter="url(#KP_glow-s)"/>
+    <circle r="84" fill="none" stroke="#3a3a3a" stroke-width="2"/>
+    <text y="40" text-anchor="middle" font-size="112" font-weight="900" fill="#fff">$</text>
+  </g></g>
+  <g transform="rotate(12 820 724)"><!--@pawn id=s14-hero x=820 y=724 kind=hero arms=point prop=sweat--></g>
+  <!--@card id=s14-en x=1030 y=345 w=380 h=140 title="ENERGY"-->
+    <rect x="-160" y="16" width="250" height="24" rx="12" fill="#1a1a1a"/>
+    <rect id="s14-bar" x="-160" y="16" width="250" height="24" rx="12" fill="#fff" filter="url(#KP_glow-s)"/>
+    <text id="s14-pct" x="168" y="38" text-anchor="end" font-size="30" font-weight="900" fill="#fff" style="font-variant-numeric: tabular-nums">100%</text>
+  <!--@/card-->
+  <!--@ring id=s14-r0 x=965 y=578 r=110-->
+  <!--@pill id=s14-pill x=1030 y=200 text="EFFORT" text2="HOW MUCH YOU CAN DO" size=26-->
+<!--@/world-->
+<script>
+  K.enter(tl, CAM, BLUR, 1030, 622, 1.4, "down");
+  K.camMove(tl, CAM, 0.3, DUR - 0.3, 1035, 620, 1.45, "none");
+  K.drift(tl, "#s14-bk", DUR, 40, 14, 3);
+  tl.set(["#s14-pill", "#s14-en"], { opacity: 0 }, 0);
+
+  K.draw(tl, "#s14-slope", 0.02, 0.35);
+  K.pop(tl, "#s14-rock", 0.04, { impact: true, from: 0.8 });
+  K.pop(tl, "#s14-flag", 0.12);
+  K.pop(tl, "#s14-pill", T(142, -0.05), { impact: true });
+  K.pop(tl, "#s14-en", T(142, 0.1), { impact: true }); K.draw(tl, "#s14-en > rect", T(142, 0.1), 0.3);
+  K.counter("s14e", "#s14-pct", 100, function (v) { return Math.round(v) + "%"; });
+  // shove after shove: the boulder creeps an inch up the slope, the energy drains
+  var shoves = [0.32, 0.72, 1.12, 1.52, 1.92], left = [82, 64, 45, 30, 15];
+  shoves.forEach(function (t, k) {
+    tl.fromTo("#s14-hero", { x: 0, y: 0 }, { x: 14, y: -3, duration: 0.12, ease: "power2.out", immediateRender: false }, t)
+      .to("#s14-hero", { x: 0, y: 0, duration: 0.24, ease: "power2.inOut" }, t + 0.14);
+    tl.to("#s14-rock", { x: 6.8 * (k + 1), y: -1.8 * (k + 1), rotation: 7 * (k + 1), svgOrigin: "0 0", duration: 0.16, ease: "power2.out" }, t + 0.06);
+    tl.to("#s14-bar", { attr: { width: 250 * left[k] / 100 }, duration: 0.2, ease: "power2.out" }, t + 0.08);
+    K.step(tl, "s14e", t + 0.08, left[k], "#s14-pct");
+  });
+  tl.to("#s14-bar", { attr: { fill: "#8c8c8c" }, duration: 0.2 }, 1.6);
+  // "decides HOW MUCH YOU CAN DO"
+  K.swapPill(tl, "#s14-pill", "#s14-pill-a", "#s14-pill-b", T(144, -0.05));
+  K.ring(tl, "#s14-r0", T(148), { to: 1.6 }); K.punch(tl, PUNCH, T(148), 0.025);
+  K.exit(tl, CAM, BLUR, DUR, 1035, 620, 1.45);
+</script>

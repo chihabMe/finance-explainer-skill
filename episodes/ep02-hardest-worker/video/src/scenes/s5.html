@@ -1,0 +1,72 @@
+<!-- s5 THE DEAL (w47 - w55): "But there's a ceiling built into that deal."
+     Zoomed out of the jar: THE DEAL card ($25 PER HOUR, signed), and income bars climbing beside it. A glass ceiling
+     slams down on "ceiling", the tallest bars are crushed flat to it, and a dashed line ties the ceiling to the deal. -->
+<!--@world-->
+  <!--@floor x1=200 x2=1760 y=780 dash=1-->
+  <!--@card id=s5-deal x=700 y=540 w=380 h=360 title="THE DEAL"-->
+    <text id="s5-rate" y="20" text-anchor="middle" font-size="104" font-weight="900" fill="#fff" filter="url(#KP_glow-m)">$25</text>
+    <text y="66" text-anchor="middle" font-size="24" font-weight="700" letter-spacing="5" fill="#bdbdbd">PER HOUR</text>
+    <line x1="-130" y1="132" x2="130" y2="132" stroke="#5a5a5a" stroke-width="2"/>
+    <path id="s5-sign" d="M-110 124 q14 -34 26 -6 q10 22 22 -10 q10 -26 20 4 q8 18 22 -2 q12 -14 30 6" fill="none" stroke="#e6e6e6"
+          stroke-width="3" stroke-linecap="round" pathLength="1"/>
+    <!--@icon id=s5-lock name=lock x=150 y=-140 size=54-->
+  <!--@/card-->
+
+  <g id="s5-bars"></g>
+  <!--@label id=s5-inc x=1250 y=836 text="INCOME" size=22 color=#9a9a9a-->
+  <g transform="translate(1250 400)"><g id="s5-ceil">
+    <rect x="-260" y="-44" width="520" height="40" fill="#fff" opacity="0.06"/>
+    <rect x="-260" y="-4" width="520" height="8" rx="4" fill="#fff" filter="url(#KP_glow-s)"/>
+  </g></g>
+  <rect id="s5-flash" x="990" y="388" width="520" height="24" fill="#fff" opacity="0" filter="url(#KP_glow-l)"/>
+  <!--@label id=s5-max x=1530 y="410" text="MAX" anchor=start size=24 color=#d8d8d8-->
+  <path id="s5-tie" d="M990 400 Q940 400 905 450" fill="none" stroke="#bdbdbd" stroke-width="2.5" stroke-dasharray="8 8"/>
+  <!--@ring id=s5-r0 x=1250 y=400 r=70-->
+  <!--@ring id=s5-r1 x=700 y=540 r=120-->
+  <!--@pill id=s5-pill x=980 y=200 text="A BUILT-IN CEILING"-->
+<!--@/world-->
+<script>
+  var H = [110, 170, 240, 310, 390, 470];
+  (function () {   // six income bars, drawn bottom-up with attr y/height
+    var g = document.getElementById("s5-bars"), ns = "http://www.w3.org/2000/svg";
+    for (var i = 0; i < 6; i++) {
+      var r = document.createElementNS(ns, "rect");
+      r.setAttribute("id", "s5-b" + i); r.setAttribute("x", 1052 + i * 72); r.setAttribute("y", 780); r.setAttribute("width", 48);
+      r.setAttribute("height", 0); r.setAttribute("rx", 8); r.setAttribute("fill", i >= 4 ? "#fff" : "#1a1a1a");
+      r.setAttribute("stroke", i >= 4 ? "#fff" : "#bdbdbd"); r.setAttribute("stroke-width", 2);
+      if (i >= 4) r.setAttribute("filter", "url(#s5-glow-s)");
+      g.appendChild(r);
+    }
+  })();
+  K.enter(tl, CAM, BLUR, 990, 520, 1.3, "zoom");
+  K.camMove(tl, CAM, 0.34, DUR - 0.34, 1000, 520, 1.36, "none");
+  K.drift(tl, "#s5-bk", DUR, 40, 14, 3);
+  tl.set(["#s5-inc", "#s5-max", "#s5-tie", "#s5-lock"], { opacity: 0 }, 0);
+  tl.set("#s5-pill", { opacity: 0 }, 0);
+  tl.set("#s5-ceil", { y: -520, opacity: 0 }, 0);
+
+  K.pop(tl, "#s5-deal", 0.02, { impact: true, from: 0.75 }); K.draw(tl, "#s5-deal > rect", 0.02, 0.35);
+  K.draw(tl, "#s5-sign", 0.25, 0.45);
+  K.rise(tl, "#s5-inc", 0.15);
+  // "BUT there's...": income climbs, bar after bar
+  H.forEach(function (h, i) {
+    tl.to("#s5-b" + i, { attr: { y: 780 - h, height: h }, duration: 0.32, ease: "power3.out" }, 0.1 + i * 0.08);
+  });
+  // "a CEILING": the glass slams down, the two tallest bars are crushed flat to it
+  var hit = T(50, 0.08);
+  tl.set("#s5-ceil", { opacity: 1 }, T(50, -0.14));
+  tl.to("#s5-ceil", { y: 0, duration: 0.22, ease: "power4.in" }, T(50, -0.14));
+  tl.fromTo("#s5-flash", { opacity: 0 }, { opacity: 0.6, duration: 0.06, yoyo: true, repeat: 1, ease: "none", immediateRender: false }, hit);
+  [4, 5].forEach(function (i) {
+    tl.to("#s5-b" + i, { attr: { y: 404, height: 376 }, duration: 0.12, ease: "power4.out" }, hit);
+  });
+  K.ring(tl, "#s5-r0", hit, { to: 2.4 }); K.punch(tl, PUNCH, hit, 0.04);
+  K.pop(tl, "#s5-pill", T(50), { impact: true });
+  K.rise(tl, "#s5-max", hit + 0.1);
+  // "BUILT INTO THAT DEAL": a dashed tie from the glass to the card, the lock snaps on
+  tl.set("#s5-tie", { opacity: 1 }, T(51));
+  tl.fromTo("#s5-tie", { attr: { "stroke-dashoffset": 120 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out", immediateRender: false }, T(51));
+  K.stamp(tl, "#s5-lock", T(53)); K.ring(tl, "#s5-r1", T(54), { to: 1.6 });
+  K.hop(tl, "#s5-deal", T(54), { h: 18 });
+  K.exit(tl, CAM, BLUR, DUR, 1000, 520, 1.36, "down");
+</script>

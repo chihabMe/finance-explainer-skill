@@ -1,8 +1,22 @@
 # Kit: cryothum-style parts for HyperFrames
 
 Edit the sources in `src/`, then run `python3 -I build.py`. That writes `compositions/*.html`; never edit those by hand.
-Check with `npx hyperframes check --json`, look with `npx hyperframes snapshot --at …`, and render with
-`npx hyperframes render --fps 60 -o renders/x.mp4` (about 15 s of render per second of video).
+Check with `npx --yes hyperframes@0.10.4 check --json` and look with `npx --yes hyperframes@0.10.4 snapshot --at …`.
+Render **only** with `tools/render_nvidia.ps1` (NVIDIA GPU; see SKILL.md), never plain `npx hyperframes render`.
+
+## Episode macros (`episodes/*/video/build.py`)
+`@pawn` (kind=hero|grey|crowd, arms, `prop=chef|sweat`) · `@pill` (text, text2, kind=dark, size) · `@label` · `@money` ·
+`@icon` (Lucide name) · `@spot` · `@floor` · `@card … @/card` (card-local children) · `@jar` (coin layer `<id>-coins`) ·
+`@ring` (for `K.ring`) · `@world … @/world` (the camera world). The full syntax is in the docstring of `build.py`.
+Pill and label sizes are multiplied by `TS` (`format.ts` in `scenes.json`: 1.35 for 16:9, 1.45 for 9:16).
+
+## Frame size (16:9 and 9:16)
+`scenes.json` → `"format": {"w": 1080, "h": 1920, "ts": 1.45}` makes a vertical build. Leave it out for 1920×1080.
+`build.py` writes `window.KDIM = {w, h}` before the kit. The kit's `HW()` / `HH()` (half width and height) drive
+`camSet`, `camMove`, `enter`, `exit`, `whip` and the `punch` origin, so the same scene code frames correctly in both
+formats.
+- Camera maths: world point (x, y) sits at screen centre at scale s. The visible world is `W/s × H/s`.
+- Pill width ≈ `chars × 0.83 × size × TS + 60` world units.
 
 ## Files
 - `src/defs.svg.html`: glows (`glow-s` for figures, pills and icons; `glow-m` for big numbers; `glow-l` for payoffs), the
@@ -36,6 +50,14 @@ Check with `npx hyperframes check --json`, look with `npx hyperframes snapshot -
 `K.stamp(…, {flash})` · `K.hop` (hero hop with a squash) · `K.burst` (coins rising) · `K.counter(id, sel, start, fmt, prefix)` then
 `K.roll` (smooth money) / `K.step` (discrete step with a bump) · `K.swapPill` · `K.drift` (bokeh).
 
+**Scene seams** (vary them: the reference never uses the same cut twice in a row): `K.enter(tl, CAM, BLUR, x, y, s, mode)` and
+`K.exit(tl, CAM, BLUR, DUR, x, y, s, mode[, zx, zy])` with the same `mode` on both sides of a cut: `"right"` (whip pan, default),
+`"down"` (the next scene drops in from above with a vertical smear), `"zoom"` (zoom-through: the camera dives into point
+zx,zy and the next scene settles out of a close-up), `"none"` (carry-over: the next scene opens on this scene's last frame).
+
+**Props:** `K.type(tl, sel, t, text, cps)` typewriter with cursor · `K.seg(parentSel, id, x, y, digits, h)` builds a
+7-segment display, `K.segShow(tl, id, t, "08", on, off)` lights it (scoreboards, machine counters).
+
 ## Rules learned while building
 1. **Never animate an element that has its own `transform="translate(…)"`.** GSAP takes over the transform, and the
    element jumps to (0,0). Put the position on an outer `<g>` and animate an inner `<g id>`.
@@ -44,4 +66,14 @@ Check with `npx hyperframes check --json`, look with `npx hyperframes snapshot -
 3. HyperFrames' `data-motion-blur` doesn't see SVG camera moves. Use `K.whip` with the `KP_whip` filter instead.
 4. Keep glows subtle: a sharp shape on top, with the blurred copies at 35–55% alpha. Full-strength blooms turned the
    numbers into mush.
-5. Text on phones: nothing under 28 px at 1080p (16:9 is shown small inside TikTok's vertical player).
+5. Text on phones: pills and labels go through `TS`. Raw `<text>` on props must be ≥ 24 px in world units (16:9 is
+   shown small inside TikTok's vertical player).
+6. Never give a prop an id ending in `-cam`, `-punch`, `-bk`, `-motes` or `-whip-b`: after the `KP_` prefix swap it
+   collides with the scene camera (ep02's tripod camera `s9-cam` hijacked the camera and the shot slid 300 px).
+7. Props, not icons: the reference earns its retention with specific, multi-part machines (punch clock with a pipe to a
+   jar, stove with flames, copy machine with gears and a conveyor, 24-segment day dial, scoreboards), about 16 beats a
+   minute, each with its own move every 1.2–1.5 s. Background charcoal `#080808`, line work 2–2.5 px.
+8. Ids must be unique within a scene, including ids made by `K.seg`. In ep02, the 7-segment display `s17-hL` shared its
+   id with an hour block, so its digits never lit.
+9. `svgOrigin` is in the element's local space, so wrapping a group in an outer `<g transform="translate()">` (as the
+   vertical re-layout does) doesn't break its rotations or scales.

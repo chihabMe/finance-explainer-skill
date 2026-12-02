@@ -30,3 +30,6 @@ cartoon/
 research/*/asr/
 research/*/raw/
 *.log
+# third-party music (Pixabay): kept locally, not redistributed
+**/assets/audio/pixabay/
+episodes/ep02-hardest-worker/video*/assets/audio/music_bed.mp3

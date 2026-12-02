@@ -1,0 +1,106 @@
+{
+  "end": 69.1,
+  "music_volume": 0.14,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "beat": "hook: hardest worker vs calm hero"
+    },
+    {
+      "id": "s2",
+      "start": "w:13-0.15",
+      "beat": "belief graph: money follows effort"
+    },
+    {
+      "id": "s3",
+      "start": "w:19-0.15",
+      "beat": "work longer, push harder: the rope haul"
+    },
+    {
+      "id": "s4",
+      "start": "w:29-0.15",
+      "beat": "punch clock machine: paid by the hour"
+    },
+    {
+      "id": "s5",
+      "start": "w:47-0.15",
+      "beat": "the deal card and the glass ceiling"
+    },
+    {
+      "id": "s6",
+      "start": "w:55-0.15",
+      "beat": "the 24-hour day dial, sold out"
+    },
+    {
+      "id": "s7",
+      "start": "w:70-0.15",
+      "beat": "two cooks, five-star skill cards"
+    },
+    {
+      "id": "s8",
+      "start": "w:80-0.15",
+      "beat": "restaurant kitchen: paid per plate"
+    },
+    {
+      "id": "s9",
+      "start": "w:94-0.15",
+      "beat": "studio: films one recipe, one time"
+    },
+    {
+      "id": "s10",
+      "start": "w:101-0.15",
+      "beat": "night: views keep rolling while she sleeps"
+    },
+    {
+      "id": "s11",
+      "start": "w:113-0.15",
+      "beat": "split screen: same skill, same hour"
+    },
+    {
+      "id": "s12",
+      "start": "w:119-0.15",
+      "beat": "paid once vs keeps getting paid"
+    },
+    {
+      "id": "s13",
+      "start": "w:129-0.15",
+      "beat": "hourglass sold vs copy machine"
+    },
+    {
+      "id": "s14",
+      "start": "w:142-0.15",
+      "beat": "effort: pushing the $ boulder uphill, energy draining"
+    },
+    {
+      "id": "s15",
+      "start": "w:149-0.15",
+      "beat": "leverage: the lever launches the rock, xN"
+    },
+    {
+      "id": "s16",
+      "start": "w:159-0.15",
+      "beat": "busiest crowd vs richest hero at rest"
+    },
+    {
+      "id": "s17",
+      "start": "w:169-0.15",
+      "beat": "same 8 hours, his hour fans out to six earners"
+    },
+    {
+      "id": "s18",
+      "start": "w:181-0.15",
+      "beat": "the wheel callback: never how hard you work"
+    },
+    {
+      "id": "s19",
+      "start": "w:191-0.15",
+      "beat": "how many times it gets paid"
+    },
+    {
+      "id": "s20",
+      "start": "w:199-0.15",
+      "beat": "final image: the hour fills, then a field of hours to the horizon"
+    }
+  ]
+}

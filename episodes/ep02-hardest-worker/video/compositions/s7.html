@@ -1,0 +1,421 @@
+<template><style>#root{position:absolute;inset:0;overflow:hidden;background:#080808}#root svg{position:absolute;left:0;top:0}#root text{font-family:Inter,sans-serif}</style><div id="root" data-composition-id="s7" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-ignore>
+<defs>
+  
+  <filter id="s7-glow-s" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b1" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="b2" />
+    <feComponentTransfer in="b1" result="b1a"><feFuncA type="linear" slope="0.55" /></feComponentTransfer>
+    <feComponentTransfer in="b2" result="b2a"><feFuncA type="linear" slope="0.45" /></feComponentTransfer>
+    <feMerge><feMergeNode in="b2a" /><feMergeNode in="b1a" /><feMergeNode in="SourceGraphic" /></feMerge>
+  </filter>
+  <filter id="s7-glow-m" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b1" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="28" result="b2" />
+    <feComponentTransfer in="b1" result="b1a"><feFuncA type="linear" slope="0.4" /></feComponentTransfer>
+    <feComponentTransfer in="b2" result="b2a"><feFuncA type="linear" slope="0.35" /></feComponentTransfer>
+    <feMerge><feMergeNode in="b2a" /><feMergeNode in="b1a" /><feMergeNode in="SourceGraphic" /></feMerge>
+  </filter>
+  <filter id="s7-glow-l" x="-100%" y="-100%" width="300%" height="300%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="b1" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="60" result="b2" />
+    <feMerge><feMergeNode in="b2" /><feMergeNode in="b2" /><feMergeNode in="b1" /><feMergeNode in="SourceGraphic" /></feMerge>
+  </filter>
+  
+  <filter id="s7-whip" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feGaussianBlur id="s7-whip-b" stdDeviation="0 0" />
+  </filter>
+  <filter id="s7-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" /></filter>
+  <filter id="s7-bokeh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="34" /></filter>
+  <filter id="s7-grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" stitchTiles="stitch" />
+    <feColorMatrix type="saturate" values="0" />
+  </filter>
+
+  
+  <linearGradient id="s7-beam" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.30" />
+    <stop offset="0.55" stop-color="#fff" stop-opacity="0.10" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0.03" />
+  </linearGradient>
+  <radialGradient id="s7-pool" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.22" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+  </radialGradient>
+  <radialGradient id="s7-vignette" cx="0.5" cy="0.48" r="0.75">
+    <stop offset="0.45" stop-color="#000" stop-opacity="0" />
+    <stop offset="1" stop-color="#000" stop-opacity="0.92" />
+  </radialGradient>
+  <radialGradient id="s7-halo" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fff" stop-opacity="0.16" />
+    <stop offset="1" stop-color="#fff" stop-opacity="0" />
+  </radialGradient>
+
+  
+  <pattern id="s7-dots" width="44" height="44" patternUnits="userSpaceOnUse">
+    <circle cx="22" cy="22" r="1.6" fill="#3a3a3a" />
+  </pattern>
+
+  
+  <symbol id="s7-pawn-body" viewBox="-50 -100 100 100" overflow="visible">
+    <path d="M-46 0 L-46 -52 A46 46 0 0 1 46 -52 L46 0 Q46 0 40 0 L-40 0 Q-46 0 -46 0 Z" />
+  </symbol>
+</defs>
+<defs></defs><rect width="1920" height="1080" fill="#080808"/><!-- s7 TWO COOKS (w70 - w80): "Think about two people who are both great at cooking."
+     Two cooks pop in side by side, each under a SKILL rating card; the five stars fill in step on both cards at once,
+     an = sign lands between them. -->
+<g id="s7-bk" filter="url(#s7-bokeh)"><circle cx="260" cy="250" r="150" fill="#fff" opacity="0.06"/><circle cx="1650" cy="210" r="190" fill="#fff" opacity="0.055"/><circle cx="1500" cy="880" r="130" fill="#fff" opacity="0.05"/><circle cx="420" cy="900" r="210" fill="#fff" opacity="0.045"/><circle cx="980" cy="120" r="110" fill="#fff" opacity="0.04"/></g><g filter="url(#s7-whip)"><g id="s7-punch"><g id="s7-cam"><rect x="-3000" y="-2000" width="9000" height="5000" fill="url(#s7-dots)"/>
+  <line x1="200" y1="800" x2="1720" y2="800" stroke="#4d4d4d" stroke-width="2"/>
+  <!-- a counter per cook: a steaming pot for A, a cutting board with a chopping knife for B -->
+  <g stroke="#bdbdbd" stroke-width="2.5" fill="#0e0e0e" stroke-linejoin="round">
+    <rect x="330" y="704" width="230" height="96" rx="8"/><line x1="330" y1="726" x2="560" y2="726" stroke="#4a4a4a"/>
+    <rect x="1360" y="704" width="230" height="96" rx="8"/><line x1="1360" y1="726" x2="1590" y2="726" stroke="#4a4a4a"/>
+  </g>
+  <g id="s7-pot" stroke="#e6e6e6" stroke-width="2.5" fill="#0e0e0e" stroke-linejoin="round">
+    <path d="M385 704 L395 640 L495 640 L505 704 Z"/><rect x="378" y="630" width="134" height="14" rx="6"/>
+    <line x1="366" y1="652" x2="390" y2="652"/><line x1="500" y1="652" x2="524" y2="652"/>
+  </g>
+  <g id="s7-steam" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-opacity="0.75" filter="url(#s7-glow-s)">
+    <path d="M415 612 q-12 -22 0 -44 q12 -22 0 -44"/><path d="M445 612 q-12 -22 0 -44 q12 -22 0 -44"/><path d="M475 612 q-12 -22 0 -44 q12 -22 0 -44"/>
+  </g>
+  <rect x="1390" y="690" width="170" height="14" rx="5" fill="#1a1a1a" stroke="#d8d8d8" stroke-width="2"/>
+  <g fill="#0e0e0e" stroke="#e6e6e6" stroke-width="2.5"><circle cx="1420" cy="680" r="10"/><circle cx="1444" cy="682" r="8"/><path d="M1470 690 a14 12 0 0 1 28 0 Z"/></g>
+  <g transform="translate(1540 690)"><g id="s7-knife">
+    <path d="M-4 0 L-4 -60 Q14 -48 6 0 Z" fill="#0e0e0e" stroke="#fff" stroke-width="2.5" filter="url(#s7-glow-s)"/>
+    <rect x="-6" y="-92" width="10" height="34" rx="4" fill="#3a3a3a" stroke="#bdbdbd" stroke-width="2"/>
+  </g></g>
+  <g id="s7-spot0" class="spot"><polygon id="s7-spot0-beam" points="654.4,-60 705.6,-60 792,800 568,800" fill="url(#s7-beam)" filter="url(#s7-soft)"/><ellipse cx="680" cy="800" rx="152" ry="36" fill="url(#s7-pool)"/><ellipse id="s7-spot0-ring" cx="680" cy="802" rx="76.8" ry="19" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="9 8"/></g>
+  <g id="s7-spot1" class="spot"><polygon id="s7-spot1-beam" points="1214.4,-60 1265.6,-60 1352,800 1128,800" fill="url(#s7-beam)" filter="url(#s7-soft)"/><ellipse cx="1240" cy="800" rx="152" ry="36" fill="url(#s7-pool)"/><ellipse id="s7-spot1-ring" cx="1240" cy="802" rx="76.8" ry="19" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="9 8"/></g>
+  <g transform="translate(680 800) scale(1)"><g id="s7-a-idle"><g id="s7-a" fill="#8c8c8c"><path d="M-42 0 L-42 -56 A42 42 0 0 1 42 -56 L42 0 Z"/><circle cx="0" cy="-131" r="29"/><g id="s7-a-arm"><g transform="translate(34 -60) rotate(20)"><rect x="0" y="-7" width="50" height="14" rx="7"/></g></g><g id="s7-a-prop"><rect x="-24" y="-176" width="48" height="16" rx="3"/><circle cx="-16" cy="-184" r="14"/><circle cx="0" cy="-192" r="16"/><circle cx="16" cy="-184" r="14"/></g></g></g></g>
+  <g transform="translate(1240 800) scale(1)"><g id="s7-b-idle"><g id="s7-b" fill="#fff" filter="url(#s7-glow-s)"><path d="M-42 0 L-42 -56 A42 42 0 0 1 42 -56 L42 0 Z"/><circle cx="0" cy="-131" r="29"/><g id="s7-b-arm"><g transform="translate(34 -60) rotate(20)"><rect x="0" y="-7" width="50" height="14" rx="7"/></g></g><g id="s7-b-prop"><rect x="-24" y="-176" width="48" height="16" rx="3"/><circle cx="-16" cy="-184" r="14"/><circle cx="0" cy="-192" r="16"/><circle cx="16" cy="-184" r="14"/></g></g></g></g>
+  <text id="s7-al" x="680" y="858" text-anchor="middle" font-size="29.7" font-weight="700" letter-spacing="4.8" fill="#9a9a9a">COOK A</text>
+  <text id="s7-bl" x="1240" y="858" text-anchor="middle" font-size="29.7" font-weight="700" letter-spacing="4.8" fill="#d8d8d8">COOK B</text>
+  <g transform="translate(680 430)"><g id="s7-ca"><rect x="-170" y="-85" width="340" height="170" rx="24" fill="#0e0e0e" stroke="#d0d0d0" stroke-width="2" pathLength="1"/><text y="-33" text-anchor="middle" font-size="24" font-weight="700" letter-spacing="4.5" fill="#8f8f8f">SKILL</text>
+    <g id="s7-sa"></g>
+  </g></g>
+  <g transform="translate(1240 430)"><g id="s7-cb"><rect x="-170" y="-85" width="340" height="170" rx="24" fill="#0e0e0e" stroke="#d0d0d0" stroke-width="2" pathLength="1"/><text y="-33" text-anchor="middle" font-size="24" font-weight="700" letter-spacing="4.5" fill="#8f8f8f">SKILL</text>
+    <g id="s7-sb"></g>
+  </g></g>
+  <g transform="translate(960 430)"><g id="s7-eq" fill="#fff" filter="url(#s7-glow-s)">
+    <rect x="-34" y="-18" width="68" height="11" rx="5"/><rect x="-34" y="7" width="68" height="11" rx="5"/></g></g>
+  <circle id="s7-r0" class="ring" cx="960" cy="430" r="60" fill="none" stroke="#fff" stroke-width="3" opacity="0" filter="url(#s7-glow-s)"/>
+  <g transform="translate(960 200)"><g id="s7-pill" class="pill"><rect height="76" fill="#fff" filter="url(#s7-glow-s)"/><text id="s7-pill-a" y="15" text-anchor="middle" font-size="40.5" font-weight="700" letter-spacing="6.1" fill="#000">BOTH GREAT AT COOKING</text></g></g>
+</g></g></g><g id="s7-motes" opacity="0.85" filter="url(#s7-glow-s)"><circle cx="704" cy="232" r="2.7" fill="#fff"/><circle cx="1223" cy="605" r="1.2" fill="#fff"/><circle cx="1685" cy="716" r="2.8" fill="#fff"/><circle cx="1128" cy="480" r="2.2" fill="#fff"/><circle cx="738" cy="285" r="2.5" fill="#fff"/><circle cx="1186" cy="785" r="2.2" fill="#fff"/><circle cx="1047" cy="549" r="2.2" fill="#fff"/><circle cx="1401" cy="990" r="2.9" fill="#fff"/><circle cx="312" cy="1192" r="2.4" fill="#fff"/><circle cx="1791" cy="555" r="1.6" fill="#fff"/><circle cx="1109" cy="217" r="1.8" fill="#fff"/><circle cx="522" cy="1106" r="3.0" fill="#fff"/><circle cx="755" cy="355" r="3.1" fill="#fff"/><circle cx="1767" cy="957" r="1.8" fill="#fff"/><circle cx="1046" cy="565" r="3.0" fill="#fff"/><circle cx="1000" cy="1027" r="2.5" fill="#fff"/><circle cx="1082" cy="1027" r="3.1" fill="#fff"/><circle cx="268" cy="467" r="2.9" fill="#fff"/><circle cx="1877" cy="1196" r="1.5" fill="#fff"/><circle cx="1520" cy="590" r="3.1" fill="#fff"/><circle cx="244" cy="716" r="1.8" fill="#fff"/><circle cx="950" cy="139" r="1.7" fill="#fff"/><circle cx="1128" cy="502" r="3.0" fill="#fff"/><circle cx="508" cy="1115" r="1.8" fill="#fff"/><circle cx="1129" cy="580" r="1.3" fill="#fff"/><circle cx="1398" cy="1049" r="1.2" fill="#fff"/><circle cx="1546" cy="640" r="1.9" fill="#fff"/><circle cx="846" cy="559" r="2.0" fill="#fff"/><circle cx="366" cy="566" r="1.7" fill="#fff"/><circle cx="51" cy="1112" r="1.5" fill="#fff"/><circle cx="874" cy="1159" r="1.2" fill="#fff"/><circle cx="1776" cy="955" r="2.1" fill="#fff"/><circle cx="556" cy="1152" r="2.7" fill="#fff"/><circle cx="552" cy="806" r="2.2" fill="#fff"/><circle cx="652" cy="847" r="1.5" fill="#fff"/><circle cx="888" cy="632" r="1.7" fill="#fff"/><circle cx="1214" cy="534" r="3.1" fill="#fff"/><circle cx="888" cy="658" r="2.2" fill="#fff"/><circle cx="266" cy="867" r="2.6" fill="#fff"/><circle cx="1242" cy="535" r="2.6" fill="#fff"/><circle cx="1525" cy="1149" r="2.0" fill="#fff"/><circle cx="1081" cy="966" r="1.4" fill="#fff"/><circle cx="1371" cy="784" r="1.4" fill="#fff"/><circle cx="927" cy="1029" r="2.0" fill="#fff"/><circle cx="541" cy="177" r="2.2" fill="#fff"/><circle cx="220" cy="487" r="2.9" fill="#fff"/></g><rect width="1920" height="1080" fill="url(#s7-vignette)" pointer-events="none"/><rect width="1920" height="1080" filter="url(#s7-grain)" opacity="0.05" pointer-events="none"/>
+</svg></div><script>window.KDIM={w:1920,h:1080};/* cryothum-style motion kit. Pure functions of timeline time: every helper adds tweens to the scene's
+   paused timeline `tl`, so any frame renders on its own. Rules from STYLE_BIBLE §5. */
+var K = (function () {
+  var S = {}; // per-scene proxies for counters
+
+  // Frame size: 1920x1080 unless the build sets window.KDIM (e.g. {w:1080,h:1920} for a vertical cut).
+  function HW() { return (window.KDIM ? window.KDIM.w : 1920) / 2; }
+  function HH() { return (window.KDIM ? window.KDIM.h : 1080) / 2; }
+  function el(sel) { return typeof sel === "string" ? document.querySelector(sel) : sel; }
+
+  // Fit a pill's rounded rect to its text (measured once at build, before any tween).
+  function pillFit(sel, padX) {
+    var g = el(sel), t = g.querySelector("text"), r = g.querySelector("rect");
+    var b = t.getBBox(), h = +r.getAttribute("height"), px = padX == null ? h * 0.55 : padX;
+    r.setAttribute("width", b.width + px * 2);
+    r.setAttribute("x", -(b.width + px * 2) / 2);
+    r.setAttribute("rx", h / 2);
+    r.setAttribute("y", -h / 2);
+  }
+
+  // Arrival: scale 0.85 -> 1 + fade, small overshoot only when `impact` (pills, stamps, hero reveals).
+  function pop(tl, sel, t, o) {
+    o = o || {};
+    // Never animate an element that carries its own transform="translate(..)": wrap it and animate the inner <g>.
+    var a = { opacity: 0, scale: o.from || 0.85, transformOrigin: o.origin || "50% 50%" };
+    var b = { opacity: 1, scale: 1, duration: o.dur || 0.3, ease: o.impact ? "back.out(1.7)" : "expo.out" };
+    if (o.dy) { a.y = o.dy; b.y = 0; }
+    tl.fromTo(sel, a, b, t);
+  }
+  function out(tl, sel, t, o) {
+    o = o || {};
+    tl.to(sel, { opacity: 0, scale: o.to || 0.92, duration: o.dur || 0.16, ease: "power3.in", transformOrigin: "50% 50%" }, t);
+  }
+  // Label/value fade with a 6 px lift (micro labels).
+  function rise(tl, sel, t, o) {
+    o = o || {};
+    tl.fromTo(sel, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: o.dur || 0.25, ease: "power3.out" }, t);
+  }
+  // Drop in from above with a slight tilt (cards, blocks), landing on expo.out.
+  function drop(tl, sel, t, o) {
+    o = o || {};
+    tl.fromTo(sel, { opacity: 0, y: -(o.h || 260), rotation: o.rot == null ? -8 : o.rot, transformOrigin: "50% 50%" },
+      { opacity: 1, y: 0, rotation: 0, duration: o.dur || 0.34, ease: "power3.out" }, t);
+  }
+  // Stamp: big X / check slams down 1.6 -> 1 with a short white flash on the target.
+  function stamp(tl, sel, t, o) {
+    o = o || {};
+    tl.fromTo(sel, { opacity: 0, scale: 1.7, transformOrigin: "50% 50%" },
+      { opacity: 1, scale: 1, duration: 0.18, ease: "power4.out" }, t);
+    if (o.flash) tl.fromTo(o.flash, { opacity: 0.0 }, { opacity: 0.9, duration: 0.05, yoyo: true, repeat: 1, ease: "none" }, t + 0.04);
+  }
+  // Hero hop: up, squash on landing.
+  function hop(tl, sel, t, o) {
+    o = o || {};
+    var h = o.h || 34;
+    tl.fromTo(sel, { y: 0 }, { y: -h, duration: 0.16, ease: "power2.out", immediateRender: false }, t)
+      .fromTo(sel, { y: -h }, { y: 0, duration: 0.18, ease: "power2.in", immediateRender: false }, t + 0.16)
+      .fromTo(sel, { scaleY: 0.9, scaleX: 1.06, transformOrigin: "50% 100%" },
+        { scaleY: 1, scaleX: 1, duration: 0.22, ease: "back.out(2)" }, t + 0.34);
+  }
+  // Numbers. fmt: "$" money with commas, "n" plain, or a function.
+  function format(v, fmt) {
+    if (typeof fmt === "function") return fmt(v);
+    var n = Math.round(v), s = Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    if (fmt === "$") return (n < 0 ? "-$" : "$") + s;
+    return (n < 0 ? "-" : "") + s;
+  }
+  function counter(id, sel, start, fmt, prefix) {
+    var node = el(sel), p = { v: start };
+    S[id] = { p: p, node: node, fmt: fmt, prefix: prefix || "" };
+    node.textContent = (prefix || "") + format(start, fmt);
+    return S[id];
+  }
+  function render(c) { c.node.textContent = c.prefix + format(c.p.v, c.fmt); }
+  // Smooth roll (money). ease "power1.in" reads as compounding.
+  function roll(tl, id, t, to, dur, ease) {
+    var c = S[id];
+    tl.to(c.p, { v: to, duration: dur, ease: ease || "none", onUpdate: function () { render(c); } }, t);
+  }
+  // Discrete step with a bump + brightness flash on the number.
+  function step(tl, id, t, to, bumpSel) {
+    var c = S[id];
+    tl.to(c.p, { v: to, duration: 0.001, ease: "none", onUpdate: function () { render(c); } }, t);
+    if (bumpSel) tl.fromTo(bumpSel, { scale: 1.18, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.22, ease: "power3.out" }, t);
+  }
+  // Swap the text inside a pill: old text blurs out, rect re-fits, new text lands.
+  function swapPill(tl, pillSel, oldSel, newSel, t) {
+    tl.to(oldSel, { opacity: 0, duration: 0.12, ease: "power2.in" }, t)
+      .fromTo(newSel, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.2, ease: "expo.out" }, t + 0.1);
+    var g = el(pillSel), r = g.querySelector("rect"), n = el(newSel), b = n.getBBox(), h = +r.getAttribute("height");
+    var w = b.width + h * 1.1;
+    tl.to(r, { attr: { width: w, x: -w / 2 }, duration: 0.3, ease: "expo.out" }, t + 0.06)
+      .fromTo(pillSel, { scale: 1.08, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, t + 0.1);
+  }
+  // Camera. `cam` is a <g> holding the whole world; x/y in world px, s = zoom, around the frame centre.
+  function camSet(tl, cam, t, x, y, s) {
+    tl.set(cam, { x: HW() - x * s, y: HH() - y * s, scale: s, svgOrigin: "0 0" }, t);
+  }
+  // svgOrigin is set ONCE (camSet / enter). Repeating it in every tween makes GSAP's smoothOrigin compensation pile up,
+  // and after a few moves the camera lands 100+ px away from its target.
+  function camMove(tl, cam, t, dur, x, y, s, ease) {
+    tl.to(cam, { x: HW() - x * s, y: HH() - y * s, scale: s, duration: dur, ease: ease || "power2.inOut" }, t);
+  }
+  // Whip pan: fast both-ways ease; motion blur comes from data-motion-blur on the root.
+  // Pass blurSel = the feGaussianBlur inside the s7-whip filter wrapped around the world: it smears
+  // horizontally, peaking at the fastest frame (mid-move), then sharpens as the camera lands.
+  function whip(tl, cam, t, x, y, s, blurSel, dur) {
+    dur = dur || 0.36;
+    camMove(tl, cam, t, dur, x, y, s, "power3.inOut");
+    if (blurSel) {
+      tl.fromTo(blurSel, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "42 0" }, duration: dur / 2, ease: "power2.in", immediateRender: false }, t)
+        .fromTo(blurSel, { attr: { stdDeviation: "42 0" } }, { attr: { stdDeviation: "0 0" }, duration: dur / 2, ease: "power2.out", immediateRender: false }, t + dur / 2);
+    }
+  }
+  // Scene seams (STYLE_BIBLE §1: no hard cuts). The outgoing scene's exit and the next scene's enter use the same mode:
+  //   "right" (default): whip pan with a horizontal smear;  "down": the next scene drops in from above (vertical smear);
+  //   "zoom": zoom-through, the camera dives into a point and the next scene settles from a close-up;
+  //   "none": carry-over, the next scene starts exactly where this one ends (same layout), no camera move.
+  function enter(tl, cam, blurSel, x, y, s, mode) {
+    mode = mode || "right";
+    if (mode === "none") { camSet(tl, cam, 0, x, y, s); return; }
+    if (mode === "down") {
+      camSet(tl, cam, 0, x, y + HH() * 0.8 / s, s);
+      camMove(tl, cam, 0, 0.3, x, y, s, "power3.out");
+      tl.fromTo(blurSel, { attr: { stdDeviation: "0 40" } }, { attr: { stdDeviation: "0 0" }, duration: 0.26, ease: "power2.out" }, 0);
+      return;
+    }
+    if (mode === "zoom") {
+      camSet(tl, cam, 0, x, y, s * 2.6);
+      camMove(tl, cam, 0, 0.34, x, y, s, "expo.out");
+      tl.fromTo(blurSel, { attr: { stdDeviation: "14 14" } }, { attr: { stdDeviation: "0 0" }, duration: 0.26, ease: "power2.out" }, 0);
+      return;
+    }
+    camSet(tl, cam, 0, x + HW() * 0.54 / s, y, s);
+    camMove(tl, cam, 0, 0.24, x, y, s, "power3.out");
+    tl.fromTo(blurSel, { attr: { stdDeviation: "40 0" } }, { attr: { stdDeviation: "0 0" }, duration: 0.22, ease: "power2.out" }, 0);
+  }
+  // zx, zy: for "zoom", the world point the camera dives into (defaults to the frame centre x, y).
+  function exit(tl, cam, blurSel, tEnd, x, y, s, mode, zx, zy) {
+    mode = mode || "right";
+    if (mode === "none") return;
+    var d = mode === "zoom" ? 0.22 : 0.17;
+    if (mode === "down") {
+      tl.to(cam, { x: HW() - x * s, y: HH() - (y - HH() * 0.7 / s) * s, scale: s, duration: d, ease: "power3.in" }, tEnd - d);
+      tl.fromTo(blurSel, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "0 40" }, duration: d, ease: "power2.in", immediateRender: false }, tEnd - d);
+      return;
+    }
+    if (mode === "zoom") {
+      var s2 = s * 2.6, px = zx == null ? x : zx, py = zy == null ? y : zy;
+      tl.to(cam, { x: HW() - px * s2, y: HH() - py * s2, scale: s2, duration: d, ease: "power3.in" }, tEnd - d);
+      tl.fromTo(blurSel, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "14 14" }, duration: d, ease: "power2.in", immediateRender: false }, tEnd - d);
+      return;
+    }
+    tl.to(cam, { x: HW() - (x - HW() * 0.54 / s) * s, y: HH() - y * s, scale: s, duration: d, ease: "power3.in" }, tEnd - d);
+    tl.fromTo(blurSel, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "40 0" }, duration: d, ease: "power2.in", immediateRender: false }, tEnd - d);
+  }
+  // Typewriter: reveal `text` in `sel` one character at a time from t (cps characters per second), with a cursor.
+  function type(tl, sel, t, text, cps) {
+    var node = el(sel), p = { n: 0 };
+    node.textContent = "";
+    tl.to(p, { n: text.length, duration: text.length / (cps || 14), ease: "none",
+      onUpdate: function () { var k = Math.round(p.n); node.textContent = text.slice(0, k) + (k < text.length ? "|" : ""); } }, t);
+  }
+  // Seven-segment display: K.seg(parentSel, id, x, y, digits, h) builds it; K.segShow(tl, id, t, "24") lights it.
+  var SEG = { 0: "abcdef", 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg", 9: "abcdfg", " ": "" };
+  function seg(parentSel, id, x, y, digits, h) {
+    var ns = "http://www.w3.org/2000/svg", g = document.createElementNS(ns, "g"), w = h * 0.55, th = h * 0.11;
+    g.setAttribute("id", id); g.setAttribute("transform", "translate(" + x + " " + y + ")");
+    var P = { a: [0, 0, 1, 0], b: [1, 0, 1, 0.5], c: [1, 0.5, 1, 1], d: [0, 1, 1, 1], e: [0, 0.5, 0, 1], f: [0, 0, 0, 0.5], g: [0, 0.5, 1, 0.5] };
+    for (var i = 0; i < digits; i++) {
+      var ox = i * (w + h * 0.28);
+      for (var k in P) {
+        var q = P[k], l = document.createElementNS(ns, "line");
+        l.setAttribute("x1", ox + q[0] * w + (q[0] === q[2] ? 0 : th)); l.setAttribute("x2", ox + q[2] * w - (q[0] === q[2] ? 0 : th));
+        l.setAttribute("y1", q[1] * h + (q[1] === q[3] ? 0 : th)); l.setAttribute("y2", q[3] * h - (q[1] === q[3] ? 0 : th));
+        l.setAttribute("stroke-width", th); l.setAttribute("stroke-linecap", "round"); l.setAttribute("class", "seg7 d" + i + " s" + k);
+        g.appendChild(l);
+      }
+    }
+    el(parentSel).appendChild(g);
+  }
+  function segShow(tl, id, t, str, on, off) {
+    var g = el("#" + id), digits = g.querySelectorAll(".sa").length;
+    str = String(str); while (str.length < digits) str = " " + str;
+    for (var i = 0; i < digits; i++) for (var k = 0; k < 7; k++) {
+      var c = "abcdefg"[k], lit = SEG[str[i]].indexOf(c) >= 0;
+      tl.set(g.querySelector(".d" + i + ".s" + c), { attr: { stroke: lit ? (on || "#fff") : (off || "#1d1d1d") } }, t);
+    }
+  }
+  // ---------- life layer (STYLE_BIBLE §5: never a still frame) ----------
+  // Breathing + sway on a figure's idle wrapper (<id>-idle): two sine loops with different periods read as alive.
+  function idle(tl, sel, len, o) {
+    o = o || {};
+    var amp = o.amp == null ? 0.028 : o.amp, p = o.period || 1.7, ph = o.phase || 0;
+    var n = Math.max(1, Math.ceil(len / p));
+    tl.fromTo(sel, { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" },
+      { scaleY: 1 + amp, scaleX: 1 - amp * 0.5, transformOrigin: "50% 100%", duration: p / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, ph);
+    var q = p * 1.37, m = Math.max(1, Math.ceil(len / q));
+    tl.fromTo(sel, { rotation: -(o.sway || 1.6) }, { rotation: o.sway || 1.6, transformOrigin: "50% 100%", duration: q / 2, ease: "sine.inOut", yoyo: true, repeat: m * 2 - 1 }, ph * 0.5);
+  }
+  // Dust motes: every child of `sel` rises slowly and twinkles; positions are fixed in the markup, speeds from a seeded LCG.
+  function motes(tl, sel, len, seed) {
+    var kids = el(sel).children, s = seed || 7;
+    function rnd() { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }
+    for (var i = 0; i < kids.length; i++) {
+      var sp = 8 + rnd() * 22, dx = (rnd() - 0.5) * 40, tw = 1.1 + rnd() * 1.8, n = Math.max(1, Math.ceil(len / tw));
+      tl.fromTo(kids[i], { x: 0, y: 0 }, { x: dx, y: -sp * len, duration: len, ease: "none" }, 0);
+      tl.fromTo(kids[i], { opacity: 0.15 + rnd() * 0.2 }, { opacity: 0.55 + rnd() * 0.35, duration: tw / 2, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, rnd() * 0.8);
+    }
+  }
+  // Spotlight life: the dashed floor ring keeps turning, the beam breathes.
+  function spotLife(tl, id, len) {
+    var ring = el(id + "-ring"), beam = el(id + "-beam");
+    if (ring) tl.fromTo(ring, { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -17 * Math.ceil(len * 1.6) }, duration: len, ease: "none" }, 0);
+    if (beam) { var n = Math.max(1, Math.ceil(len / 2.6));
+      tl.fromTo(beam, { opacity: 0.8 }, { opacity: 1, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, 0); }
+  }
+  // Draw-on: strokes trace themselves (icons, cards, jars carry pathLength="1"); `sel` may match several elements.
+  function draw(tl, sel, t, dur, o) {
+    o = o || {};
+    tl.set(sel, { opacity: 1 }, t);
+    tl.fromTo(sel, { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": o.reverse ? -1 : 1 } },
+      { attr: { "stroke-dashoffset": 0 }, duration: dur || 0.6, ease: o.ease || "power2.inOut" }, t);
+  }
+  // Ripple ring at an impact (a pre-placed <circle class="ring">).
+  function ring(tl, sel, t, o) {
+    o = o || {};
+    tl.fromTo(sel, { scale: 0.3, opacity: 0.85, transformOrigin: "50% 50%" },
+      { scale: o.to || 2.0, opacity: 0, transformOrigin: "50% 50%", duration: o.dur || 0.6, ease: "power2.out", immediateRender: false }, t);
+  }
+  // Camera punch on a key word: a quick 3% zoom that settles (on the punch wrapper, so it stacks with camera moves).
+  function punch(tl, sel, t, amt) {
+    var a = 1 + (amt || 0.03);
+    tl.fromTo(sel, { scale: 1, svgOrigin: HW() + " " + HH() }, { scale: a, svgOrigin: HW() + " " + HH(), duration: 0.1, ease: "power2.out", immediateRender: false }, t)
+      .fromTo(sel, { scale: a, svgOrigin: HW() + " " + HH() }, { scale: 1, svgOrigin: HW() + " " + HH(), duration: 0.45, ease: "power2.out", immediateRender: false }, t + 0.1);
+  }
+  // Arm gesture: rotate an arm group to `deg` and back after `hold` seconds.
+  function gesture(tl, sel, t, deg, hold, from) {
+    tl.fromTo(sel, { rotation: from || 0, svgOrigin: "0 -64" }, { rotation: deg, svgOrigin: "0 -64", duration: 0.22, ease: "back.out(2)", immediateRender: false }, t);
+    if (hold) tl.fromTo(sel, { rotation: deg, svgOrigin: "0 -64" }, { rotation: from || 0, svgOrigin: "0 -64", duration: 0.3, ease: "power2.inOut", immediateRender: false }, t + 0.22 + hold);
+  }
+  // Move an element through points [[x,y],...] at constant speed (e.g. a marker riding a line as it draws).
+  function ride(tl, sel, t, dur, pts) {
+    var L = [0], tot = 0;
+    for (var i = 1; i < pts.length; i++) { tot += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(tot); }
+    tl.set(sel, { x: pts[0][0], y: pts[0][1] }, t);
+    for (var j = 1; j < pts.length; j++)
+      tl.to(sel, { x: pts[j][0], y: pts[j][1], duration: dur * (L[j] - L[j - 1]) / tot, ease: "none" }, t + dur * L[j - 1] / tot);
+  }
+  // Background life: bokeh drift as finite sine yoyos covering `len` seconds (no repeat:-1).
+  function drift(tl, sel, len, dx, dy, period) {
+    var n = Math.ceil(len / period);
+    tl.fromTo(sel, { x: -dx / 2, y: -dy / 2 }, { x: dx / 2, y: dy / 2, duration: period, ease: "sine.inOut", yoyo: true, repeat: n }, 0);
+  }
+  // A burst of coins rising from (x,y): each child of `sel` flies up on its own arc and fades.
+  function burst(tl, sel, t) {
+    var kids = el(sel).children;
+    for (var i = 0; i < kids.length; i++) {
+      var a = (-90 + (i - (kids.length - 1) / 2) * 28) * Math.PI / 180, d = 120 + (i % 2) * 50;
+      tl.fromTo(kids[i], { x: 0, y: 0, opacity: 0, scale: 0.6, transformOrigin: "50% 50%" },
+        { x: Math.cos(a) * d, y: Math.sin(a) * d, opacity: 1, scale: 1, duration: 0.42, ease: "power2.out" }, t + i * 0.03)
+        .to(kids[i], { opacity: 0, duration: 0.2, ease: "power1.in" }, t + 0.32 + i * 0.03);
+    }
+  }
+  return { pillFit: pillFit, pop: pop, out: out, rise: rise, drop: drop, stamp: stamp, hop: hop, counter: counter,
+    roll: roll, step: step, swapPill: swapPill, camSet: camSet, camMove: camMove, whip: whip, drift: drift, burst: burst,
+    enter: enter, exit: exit, idle: idle, motes: motes, spotLife: spotLife, draw: draw, ring: ring, punch: punch,
+    gesture: gesture, ride: ride, type: type, seg: seg, segShow: segShow,
+    format: format };
+})();
+
+(function(){var W=[0.0, 0.267, 0.627, 0.975, 1.115, 1.509, 1.741, 2.299, 2.589, 2.868, 3.007, 3.123, 3.448, 4.249, 4.54, 4.841, 5.213, 5.573, 5.991, 6.769, 7.129, 7.697, 8.022, 8.522, 8.707, 8.812, 8.998, 9.172, 9.462, 10.008, 10.217, 10.368, 10.426, 10.728, 10.844, 11.575, 11.889, 12.028, 12.249, 12.539, 12.701, 12.829, 13.293, 13.607, 14.036, 14.35, 14.594, 15.453, 15.708, 16.057, 16.161, 16.626, 16.904, 17.113, 17.322, 18.019, 18.181, 18.437, 18.831, 19.064, 19.551, 19.992, 20.178, 20.283, 20.468, 20.77, 21.13, 21.374, 21.653, 21.78, 22.43, 22.674, 22.953, 23.232, 23.603, 23.754, 23.917, 24.184, 24.451, 24.532, 25.321, 25.588, 25.867, 25.972, 26.065, 26.541, 26.982, 27.144, 27.388, 27.62, 27.818, 28.271, 28.584, 28.77, 29.49, 29.675, 29.896, 30.268, 30.5, 31.115, 31.394, 32.055, 32.276, 32.381, 32.636, 32.903, 33.24, 33.449, 33.959, 34.064, 34.377, 34.598, 34.772, 35.678, 36.026, 36.839, 37.187, 37.559, 37.698, 38.36, 38.65, 38.998, 39.219, 39.509, 40.264, 40.461, 40.81, 41.1, 41.402, 42.238, 42.586, 42.702, 43.097, 43.48, 43.84, 44.037, 44.467, 44.676, 45.024, 45.361, 45.547, 45.849, 46.859, 47.242, 47.764, 47.938, 48.159, 48.287, 48.496, 49.273, 49.877, 50.342, 50.481, 50.69, 50.98, 51.131, 51.305, 51.561, 51.793, 52.315, 52.536, 52.745, 52.873, 53.22, 53.592, 53.917, 54.149, 54.358, 54.474, 55.264, 55.484, 55.728, 56.123, 56.703, 56.97, 57.319, 57.563, 57.899, 58.224, 58.433, 58.642, 59.467, 59.664, 59.803, 60.082, 60.57, 60.964, 61.313, 61.568, 61.881, 62.056, 62.752, 62.984, 63.159, 63.391, 63.739, 63.913, 64.169, 64.412, 65.144, 65.481, 65.782, 66.131, 66.27, 67.001, 67.594, 68.29];var S0=22.28;var DUR=2.891;function T(i,d){return Math.max(0,W[i]-S0+(d||0));}var CAM='#s7-cam',BLUR='#s7-whip-b',PUNCH='#s7-punch';document.querySelectorAll('#root .pill').forEach(function(p){K.pillFit(p);});var tl=gsap.timeline({paused:true});
+K.motes(tl,'#s7-motes',DUR,900);K.idle(tl,'#s7-a-idle',DUR,{amp:0.022,period:1.55,phase:0.00});K.idle(tl,'#s7-b-idle',DUR,{amp:0.03,period:1.72,phase:0.21});K.spotLife(tl,'#s7-spot0',DUR);K.spotLife(tl,'#s7-spot1',DUR);
+
+  (function () {   // five stars per card (card-local), unlit
+    var ns = "http://www.w3.org/2000/svg", pts = [];
+    for (var k = 0; k < 10; k++) { var r = k % 2 ? 9.5 : 22, a = (-90 + k * 36) * Math.PI / 180; pts.push((r * Math.cos(a)).toFixed(1) + "," + (r * Math.sin(a)).toFixed(1)); }
+    ["a", "b"].forEach(function (s) {
+      var g = document.getElementById("s7-s" + s);
+      for (var i = 0; i < 5; i++) {
+        var o = document.createElementNS(ns, "g"), p = document.createElementNS(ns, "polygon");
+        o.setAttribute("transform", "translate(" + (-110 + i * 55) + " 28)");
+        p.setAttribute("id", "s7-" + s + "st" + i); p.setAttribute("points", pts.join(" "));
+        p.setAttribute("fill", "none"); p.setAttribute("stroke", "#5a5a5a"); p.setAttribute("stroke-width", "2"); p.setAttribute("stroke-linejoin", "round");
+        o.appendChild(p); g.appendChild(o);
+      }
+    });
+  })();
+  K.enter(tl, CAM, BLUR, 960, 530, 1.32);
+  K.camMove(tl, CAM, 0.24, DUR - 0.24, 960, 535, 1.38, "none");
+  K.drift(tl, "#s7-bk", DUR, 40, 14, 3);
+  tl.set(["#s7-al", "#s7-bl", "#s7-eq"], { opacity: 0 }, 0);
+  tl.set(["#s7-pill", "#s7-ca", "#s7-cb"], { opacity: 0 }, 0);
+  tl.set(["#s7-a", "#s7-b"], { opacity: 0 }, 0);
+
+  // the kitchen life: the pot steams, the knife chops, the whole scene
+  var sp = document.querySelectorAll("#s7-steam path");
+  for (var j = 0; j < 3; j++) tl.fromTo(sp[j], { y: 10, opacity: 0 }, { y: -40, opacity: 1, duration: 0.7, ease: "sine.out", repeat: Math.ceil(DUR / 0.7), immediateRender: false }, j * 0.23);
+  tl.fromTo("#s7-knife", { rotation: -28, svgOrigin: "0 0" }, { rotation: 0, svgOrigin: "0 0", duration: 0.14, ease: "power2.in", yoyo: true, repeat: Math.ceil(DUR / 0.14), immediateRender: false }, 0.1);
+  // "TWO PEOPLE"
+  K.pop(tl, "#s7-a", T(72, -0.05), { dy: 40, impact: true }); K.rise(tl, "#s7-al", T(72, 0.1));
+  K.pop(tl, "#s7-b", T(73, -0.05), { dy: 40, impact: true }); K.rise(tl, "#s7-bl", T(73, 0.1));
+  // "who are BOTH": a skill card over each
+  K.pop(tl, "#s7-ca", T(75), { impact: true }); K.draw(tl, "#s7-ca > rect", T(75), 0.35);
+  K.pop(tl, "#s7-cb", T(75, 0.08), { impact: true }); K.draw(tl, "#s7-cb > rect", T(75, 0.08), 0.35);
+  // "GREAT AT COOKING": five stars fill on both cards, in step
+  K.pop(tl, "#s7-pill", T(77, -0.05), { impact: true });
+  for (var i = 0; i < 5; i++) {
+    var t = T(77, 0.05) + i * 0.1;
+    ["a", "b"].forEach(function (s) {
+      tl.set("#s7-" + s + "st" + i, { attr: { fill: "#fff", stroke: "#fff", filter: "url(#s7-glow-s)" } }, t);
+      tl.fromTo("#s7-" + s + "st" + i, { scale: 1.7, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t);
+    });
+  }
+  K.stamp(tl, "#s7-eq", T(79)); K.ring(tl, "#s7-r0", T(79), { to: 2 }); K.punch(tl, PUNCH, T(79), 0.03);
+  K.hop(tl, "#s7-a", T(79, 0.1), { h: 18 }); K.hop(tl, "#s7-b", T(79, 0.16), { h: 18 });
+  K.exit(tl, CAM, BLUR, DUR, 960, 535, 1.38, "zoom", 680, 640);
+
+window.__timelines['s7']=tl;})();</script></template>

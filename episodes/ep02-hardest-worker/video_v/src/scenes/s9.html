@@ -1,0 +1,73 @@
+<!-- s9 THE STUDIO (w94 - w101): "The other films one recipe, one time,"
+     Whip to cook B's studio: a glowing ring light, a camera on a tripod with a blinking REC light, a clapperboard that
+     snaps shut on "one", and FILMED: 1. -->
+<!--@world-->
+  <!--@floor x1=380 x2=1400 y=800-->
+  <!-- ring light -->
+  <g id="s9-light">
+    <line x1="520" y1="618" x2="520" y2="790" stroke="#6a6a6a" stroke-width="4"/>
+    <path d="M470 800 L520 784 L570 800" fill="none" stroke="#6a6a6a" stroke-width="3"/>
+    <circle cx="520" cy="520" r="96" fill="none" stroke="#fff" stroke-width="13" filter="url(#KP_glow-m)" pathLength="1" id="s9-ring"/>
+    <circle cx="520" cy="520" r="72" fill="none" stroke="#5a5a5a" stroke-width="1.5"/>
+  </g>
+  <!--@pawn id=s9-chef x=760 y=800 kind=hero arms=point prop=chef-->
+  <!-- table with a bowl -->
+  <rect x="860" y="716" width="200" height="14" rx="5" fill="#1a1a1a" stroke="#8c8c8c" stroke-width="2"/>
+  <line x1="880" y1="730" x2="880" y2="800" stroke="#5a5a5a" stroke-width="3"/><line x1="1040" y1="730" x2="1040" y2="800" stroke="#5a5a5a" stroke-width="3"/>
+  <path d="M906 716 Q960 650 1014 716 Z" fill="#0e0e0e" stroke="#e6e6e6" stroke-width="2.5"/>
+
+  <!-- camera on a tripod, facing the cook -->
+  <g transform="translate(-90 0)"><g id="s9-rig">
+    <g stroke="#8c8c8c" stroke-width="3" stroke-linecap="round"><line x1="1300" y1="612" x2="1236" y2="800"/><line x1="1300" y1="612" x2="1300" y2="800"/><line x1="1300" y1="612" x2="1364" y2="800"/></g>
+    <rect x="1226" y="510" width="160" height="100" rx="12" fill="#0e0e0e" stroke="#e6e6e6" stroke-width="2.5"/>
+    <rect x="1250" y="486" width="64" height="26" rx="5" fill="#0e0e0e" stroke="#bdbdbd" stroke-width="2"/>
+    <rect x="1170" y="532" width="58" height="56" rx="6" fill="#141414" stroke="#e6e6e6" stroke-width="2.5"/>
+    <circle cx="1170" cy="560" r="22" fill="#050505" stroke="#fff" stroke-width="2.5" filter="url(#KP_glow-s)"/>
+    <circle cx="1166" cy="554" r="6" fill="#fff" opacity="0.6"/>
+  </g></g>
+  <g transform="translate(-90 0)"><g id="s9-rec"><circle cx="1350" cy="470" r="9" fill="#fff" filter="url(#KP_glow-s)"/>
+    <text x="1366" y="478" font-size="27" font-weight="800" letter-spacing="3" fill="#fff">REC</text></g></g>
+
+  <!-- clapperboard -->
+  <g transform="translate(1000 410)"><g id="s9-clap">
+    <rect x="-104" y="-48" width="208" height="122" rx="8" fill="#0e0e0e" stroke="#e6e6e6" stroke-width="2.5"/>
+    <line x1="-104" y1="-6" x2="104" y2="-6" stroke="#4a4a4a" stroke-width="2"/>
+    <text x="-86" y="26" font-size="25" font-weight="800" letter-spacing="2" fill="#bdbdbd">RECIPE</text>
+    <text x="-86" y="58" font-size="26" font-weight="900" letter-spacing="3" fill="#fff">TAKE 1</text>
+    <g transform="translate(-104 -50)"><g id="s9-stick">
+      <rect x="0" y="-26" width="208" height="26" rx="4" fill="#e6e6e6"/>
+      <g fill="#0e0e0e"><path d="M22 -26 L46 -26 L30 0 L6 0Z"/><path d="M72 -26 L96 -26 L80 0 L56 0Z"/><path d="M122 -26 L146 -26 L130 0 L106 0Z"/><path d="M172 -26 L196 -26 L180 0 L156 0Z"/></g>
+    </g></g>
+  </g></g>
+  <rect id="s9-flash" x="-200" y="-200" width="2400" height="1400" fill="#fff" opacity="0"/>
+  <!--@label id=s9-filmed x=885 y=900 text="FILMED: 0" size=34 color=#d8d8d8-->
+  <!--@ring id=s9-r0 x=1080 y=560 r=50-->
+  <!--@pill id=s9-pill x=885 y=150 text="ONE RECIPE. ONE TIME."-->
+<!--@/world-->
+<script>
+  K.enter(tl, CAM, BLUR, 885, 550, 1.07);
+  K.camMove(tl, CAM, 0.24, DUR - 0.24, 885, 545, 1.1, "none");
+  K.drift(tl, "#s9-bk", DUR, 40, 14, 3);
+  tl.set(["#s9-filmed", "#s9-rec"], { opacity: 0 }, 0);
+  tl.set(["#s9-pill", "#s9-clap"], { opacity: 0 }, 0);
+
+  K.draw(tl, "#s9-ring", 0.04, 0.45);
+  K.pop(tl, "#s9-rig", 0.1, { impact: true, from: 0.8 });
+  // "FILMS": REC starts blinking, the clapperboard comes up open
+  tl.set("#s9-rec", { opacity: 1 }, T(96));
+  var nb = Math.ceil((DUR - T(96)) / 0.5);
+  tl.fromTo("#s9-rec circle", { opacity: 1 }, { opacity: 0.15, duration: 0.25, yoyo: true, repeat: nb * 2 - 1, ease: "steps(1)", immediateRender: false }, T(96));
+  K.gesture(tl, "#s9-chef-arm", T(96, -0.1), -28, 0.5);
+  K.pop(tl, "#s9-clap", T(96, -0.15), { impact: true });
+  tl.set("#s9-stick", { rotation: -30, svgOrigin: "0 0" }, 0);
+  // "ONE recipe": snap
+  tl.to("#s9-stick", { rotation: 0, svgOrigin: "0 0", duration: 0.09, ease: "power4.in" }, T(97, -0.09));
+  tl.fromTo("#s9-flash", { opacity: 0 }, { opacity: 0.18, duration: 0.05, yoyo: true, repeat: 1, ease: "none", immediateRender: false }, T(97));
+  K.punch(tl, PUNCH, T(97), 0.035);
+  K.pop(tl, "#s9-pill", T(98, -0.05), { impact: true });
+  // "ONE TIME": the clapper is done, FILMED: 1
+  tl.to("#s9-clap", { y: 40, opacity: 0, duration: 0.3, ease: "power2.in" }, T(99, -0.1));
+  K.rise(tl, "#s9-filmed", T(98, 0.2)); K.counter("s9f", "#s9-filmed", 0, "n", "FILMED: ");
+  K.step(tl, "s9f", T(100), 1, "#s9-filmed"); K.ring(tl, "#s9-r0", T(100), { to: 1.8 });
+  K.exit(tl, CAM, BLUR, DUR, 885, 545, 1.1, "down");
+</script>

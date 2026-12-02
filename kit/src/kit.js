@@ -3,6 +3,9 @@
 var K = (function () {
   var S = {}; // per-scene proxies for counters
 
+  // Frame size: 1920x1080 unless the build sets window.KDIM (e.g. {w:1080,h:1920} for a vertical cut).
+  function HW() { return (window.KDIM ? window.KDIM.w : 1920) / 2; }
+  function HH() { return (window.KDIM ? window.KDIM.h : 1080) / 2; }
   function el(sel) { return typeof sel === "string" ? document.querySelector(sel) : sel; }
 
   // Fit a pill's rounded rect to its text (measured once at build, before any tween).
@@ -91,10 +94,12 @@ var K = (function () {
   }
   // Camera. `cam` is a <g> holding the whole world; x/y in world px, s = zoom, around the frame centre.
   function camSet(tl, cam, t, x, y, s) {
-    tl.set(cam, { x: 960 - x * s, y: 540 - y * s, scale: s, svgOrigin: "0 0" }, t);
+    tl.set(cam, { x: HW() - x * s, y: HH() - y * s, scale: s, svgOrigin: "0 0" }, t);
   }
+  // svgOrigin is set ONCE (camSet / enter). Repeating it in every tween makes GSAP's smoothOrigin compensation pile up,
+  // and after a few moves the camera lands 100+ px away from its target.
   function camMove(tl, cam, t, dur, x, y, s, ease) {
-    tl.to(cam, { x: 960 - x * s, y: 540 - y * s, scale: s, svgOrigin: "0 0", duration: dur, ease: ease || "power2.inOut" }, t);
+    tl.to(cam, { x: HW() - x * s, y: HH() - y * s, scale: s, duration: dur, ease: ease || "power2.inOut" }, t);
   }
   // Whip pan: fast both-ways ease; motion blur comes from data-motion-blur on the root.
   // Pass blurSel = the feGaussianBlur inside the KP_whip filter wrapped around the world: it smears
@@ -107,17 +112,80 @@ var K = (function () {
         .fromTo(blurSel, { attr: { stdDeviation: "42 0" } }, { attr: { stdDeviation: "0 0" }, duration: dur / 2, ease: "power2.out", immediateRender: false }, t + dur / 2);
     }
   }
-  // Scene seams: every scene enters from the right with a decaying smear and leaves to the left with a rising
-  // smear, so consecutive scenes read as one continuous whip pan (STYLE_BIBLE §1: no hard cuts).
-  function enter(tl, cam, blurSel, x, y, s) {
-    camSet(tl, cam, 0, x + 520 / s, y, s);
+  // Scene seams (STYLE_BIBLE §1: no hard cuts). The outgoing scene's exit and the next scene's enter use the same mode:
+  //   "right" (default): whip pan with a horizontal smear;  "down": the next scene drops in from above (vertical smear);
+  //   "zoom": zoom-through, the camera dives into a point and the next scene settles from a close-up;
+  //   "none": carry-over, the next scene starts exactly where this one ends (same layout), no camera move.
+  function enter(tl, cam, blurSel, x, y, s, mode) {
+    mode = mode || "right";
+    if (mode === "none") { camSet(tl, cam, 0, x, y, s); return; }
+    if (mode === "down") {
+      camSet(tl, cam, 0, x, y + HH() * 0.8 / s, s);
+      camMove(tl, cam, 0, 0.3, x, y, s, "power3.out");
+      tl.fromTo(blurSel, { attr: { stdDeviation: "0 40" } }, { attr: { stdDeviation: "0 0" }, duration: 0.26, ease: "power2.out" }, 0);
+      return;
+    }
+    if (mode === "zoom") {
+      camSet(tl, cam, 0, x, y, s * 2.6);
+      camMove(tl, cam, 0, 0.34, x, y, s, "expo.out");
+      tl.fromTo(blurSel, { attr: { stdDeviation: "14 14" } }, { attr: { stdDeviation: "0 0" }, duration: 0.26, ease: "power2.out" }, 0);
+      return;
+    }
+    camSet(tl, cam, 0, x + HW() * 0.54 / s, y, s);
     camMove(tl, cam, 0, 0.24, x, y, s, "power3.out");
     tl.fromTo(blurSel, { attr: { stdDeviation: "40 0" } }, { attr: { stdDeviation: "0 0" }, duration: 0.22, ease: "power2.out" }, 0);
   }
-  function exit(tl, cam, blurSel, tEnd, x, y, s) {
-    var d = 0.17;
-    tl.to(cam, { x: 960 - (x - 520 / s) * s, y: 540 - y * s, scale: s, svgOrigin: "0 0", duration: d, ease: "power3.in" }, tEnd - d);
+  // zx, zy: for "zoom", the world point the camera dives into (defaults to the frame centre x, y).
+  function exit(tl, cam, blurSel, tEnd, x, y, s, mode, zx, zy) {
+    mode = mode || "right";
+    if (mode === "none") return;
+    var d = mode === "zoom" ? 0.22 : 0.17;
+    if (mode === "down") {
+      tl.to(cam, { x: HW() - x * s, y: HH() - (y - HH() * 0.7 / s) * s, scale: s, duration: d, ease: "power3.in" }, tEnd - d);
+      tl.fromTo(blurSel, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "0 40" }, duration: d, ease: "power2.in", immediateRender: false }, tEnd - d);
+      return;
+    }
+    if (mode === "zoom") {
+      var s2 = s * 2.6, px = zx == null ? x : zx, py = zy == null ? y : zy;
+      tl.to(cam, { x: HW() - px * s2, y: HH() - py * s2, scale: s2, duration: d, ease: "power3.in" }, tEnd - d);
+      tl.fromTo(blurSel, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "14 14" }, duration: d, ease: "power2.in", immediateRender: false }, tEnd - d);
+      return;
+    }
+    tl.to(cam, { x: HW() - (x - HW() * 0.54 / s) * s, y: HH() - y * s, scale: s, duration: d, ease: "power3.in" }, tEnd - d);
     tl.fromTo(blurSel, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: "40 0" }, duration: d, ease: "power2.in", immediateRender: false }, tEnd - d);
+  }
+  // Typewriter: reveal `text` in `sel` one character at a time from t (cps characters per second), with a cursor.
+  function type(tl, sel, t, text, cps) {
+    var node = el(sel), p = { n: 0 };
+    node.textContent = "";
+    tl.to(p, { n: text.length, duration: text.length / (cps || 14), ease: "none",
+      onUpdate: function () { var k = Math.round(p.n); node.textContent = text.slice(0, k) + (k < text.length ? "|" : ""); } }, t);
+  }
+  // Seven-segment display: K.seg(parentSel, id, x, y, digits, h) builds it; K.segShow(tl, id, t, "24") lights it.
+  var SEG = { 0: "abcdef", 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg", 9: "abcdfg", " ": "" };
+  function seg(parentSel, id, x, y, digits, h) {
+    var ns = "http://www.w3.org/2000/svg", g = document.createElementNS(ns, "g"), w = h * 0.55, th = h * 0.11;
+    g.setAttribute("id", id); g.setAttribute("transform", "translate(" + x + " " + y + ")");
+    var P = { a: [0, 0, 1, 0], b: [1, 0, 1, 0.5], c: [1, 0.5, 1, 1], d: [0, 1, 1, 1], e: [0, 0.5, 0, 1], f: [0, 0, 0, 0.5], g: [0, 0.5, 1, 0.5] };
+    for (var i = 0; i < digits; i++) {
+      var ox = i * (w + h * 0.28);
+      for (var k in P) {
+        var q = P[k], l = document.createElementNS(ns, "line");
+        l.setAttribute("x1", ox + q[0] * w + (q[0] === q[2] ? 0 : th)); l.setAttribute("x2", ox + q[2] * w - (q[0] === q[2] ? 0 : th));
+        l.setAttribute("y1", q[1] * h + (q[1] === q[3] ? 0 : th)); l.setAttribute("y2", q[3] * h - (q[1] === q[3] ? 0 : th));
+        l.setAttribute("stroke-width", th); l.setAttribute("stroke-linecap", "round"); l.setAttribute("class", "seg7 d" + i + " s" + k);
+        g.appendChild(l);
+      }
+    }
+    el(parentSel).appendChild(g);
+  }
+  function segShow(tl, id, t, str, on, off) {
+    var g = el("#" + id), digits = g.querySelectorAll(".sa").length;
+    str = String(str); while (str.length < digits) str = " " + str;
+    for (var i = 0; i < digits; i++) for (var k = 0; k < 7; k++) {
+      var c = "abcdefg"[k], lit = SEG[str[i]].indexOf(c) >= 0;
+      tl.set(g.querySelector(".d" + i + ".s" + c), { attr: { stroke: lit ? (on || "#fff") : (off || "#1d1d1d") } }, t);
+    }
   }
   // ---------- life layer (STYLE_BIBLE §5: never a still frame) ----------
   // Breathing + sway on a figure's idle wrapper (<id>-idle): two sine loops with different periods read as alive.
@@ -163,8 +231,8 @@ var K = (function () {
   // Camera punch on a key word: a quick 3% zoom that settles (on the punch wrapper, so it stacks with camera moves).
   function punch(tl, sel, t, amt) {
     var a = 1 + (amt || 0.03);
-    tl.fromTo(sel, { scale: 1, svgOrigin: "960 540" }, { scale: a, svgOrigin: "960 540", duration: 0.1, ease: "power2.out", immediateRender: false }, t)
-      .fromTo(sel, { scale: a, svgOrigin: "960 540" }, { scale: 1, svgOrigin: "960 540", duration: 0.45, ease: "power2.out", immediateRender: false }, t + 0.1);
+    tl.fromTo(sel, { scale: 1, svgOrigin: HW() + " " + HH() }, { scale: a, svgOrigin: HW() + " " + HH(), duration: 0.1, ease: "power2.out", immediateRender: false }, t)
+      .fromTo(sel, { scale: a, svgOrigin: HW() + " " + HH() }, { scale: 1, svgOrigin: HW() + " " + HH(), duration: 0.45, ease: "power2.out", immediateRender: false }, t + 0.1);
   }
   // Arm gesture: rotate an arm group to `deg` and back after `hold` seconds.
   function gesture(tl, sel, t, deg, hold, from) {
@@ -197,6 +265,6 @@ var K = (function () {
   return { pillFit: pillFit, pop: pop, out: out, rise: rise, drop: drop, stamp: stamp, hop: hop, counter: counter,
     roll: roll, step: step, swapPill: swapPill, camSet: camSet, camMove: camMove, whip: whip, drift: drift, burst: burst,
     enter: enter, exit: exit, idle: idle, motes: motes, spotLife: spotLife, draw: draw, ring: ring, punch: punch,
-    gesture: gesture, ride: ride,
+    gesture: gesture, ride: ride, type: type, seg: seg, segShow: segShow,
     format: format };
 })();

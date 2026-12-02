@@ -1,0 +1,138 @@
+<!-- s13 THE DIFFERENCE (w129 - w142): "That's the difference between selling your time and selling something your time created."
+     Left: an hourglass draining, a $25 price tag swinging on a string flips to SOLD. Right: a copy machine (gears turning,
+     chimney puffing): the recipe drops into the hopper and glowing copies roll out onto a conveyor, COPIES climbing. -->
+<!--@world-->
+  <!--@floor x1=380 x2=800 y=800-->
+  <!-- hourglass -->
+  <g id="s13-hg">
+    <clipPath id="s13-clip"><path d="M452 392 C452 480 511 520 511 540 C511 560 452 600 452 688 L588 688 C588 600 529 560 529 540 C529 520 588 480 588 392 Z"/></clipPath>
+    <rect id="s13-top" x="440" y="440" width="160" height="96" fill="#e6e6e6" clip-path="url(#s13-clip)"/>
+    <rect id="s13-bot" x="440" y="688" width="160" height="0" fill="#e6e6e6" clip-path="url(#s13-clip)"/>
+    <line id="s13-stream" x1="520" y1="536" x2="520" y2="688" stroke="#e6e6e6" stroke-width="3"/>
+    <path d="M452 392 C452 480 511 520 511 540 C511 560 452 600 452 688 L588 688 C588 600 529 560 529 540 C529 520 588 480 588 392 Z"
+          fill="#ffffff" fill-opacity="0.03" stroke="#fff" stroke-width="2.5" filter="url(#KP_glow-s)"/>
+    <rect x="430" y="374" width="180" height="18" rx="6" fill="#141414" stroke="#d0d0d0" stroke-width="2.5"/>
+    <rect x="430" y="688" width="180" height="18" rx="6" fill="#141414" stroke="#d0d0d0" stroke-width="2.5"/>
+    <line x1="440" y1="392" x2="440" y2="688" stroke="#6a6a6a" stroke-width="3"/><line x1="600" y1="392" x2="600" y2="688" stroke="#6a6a6a" stroke-width="3"/>
+  </g>
+  <g transform="translate(700 500)"><g id="s13-price">
+    <line x1="-100" y1="-116" x2="-50" y2="-10" stroke="#9a9a9a" stroke-width="2"/>
+    <g id="s13-flip"><path d="M-52 -26 L28 -26 L52 0 L28 26 L-52 26 Z" fill="#e6e6e6"/><circle cx="32" cy="0" r="5" fill="#080808"/>
+    <text id="s13-pa" x="-14" y="10" text-anchor="middle" font-size="28" font-weight="900" fill="#080808">$25</text>
+    <text id="s13-pb" x="-16" y="10" text-anchor="middle" font-size="25" font-weight="900" letter-spacing="2" fill="#080808" opacity="0">SOLD</text>
+  </g></g></g>
+
+  <!-- VS -->
+  <g transform="translate(600 790)"><g id="s13-vs">
+    <circle r="48" fill="#0b0b0b" stroke="#fff" stroke-width="2.5" filter="url(#KP_glow-s)"/>
+    <text y="13" text-anchor="middle" font-size="36" font-weight="900" letter-spacing="2" fill="#fff">VS</text></g></g>
+
+  <g transform="translate(-700 760)"><!--@floor x1=1100 x2=1760 y=800-->
+  <!-- copy machine -->
+  <g id="s13-mach">
+    <rect x="1432" y="352" width="34" height="90" rx="4" fill="#141414" stroke="#bdbdbd" stroke-width="2"/>
+    <path d="M1196 442 L1176 382 L1344 382 L1324 442 Z" fill="#141414" stroke="#d0d0d0" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="1150" y="440" width="340" height="260" rx="18" fill="#0e0e0e" stroke="#d0d0d0" stroke-width="2.5"/>
+    <rect x="1170" y="474" width="148" height="140" rx="10" fill="#050505" stroke="#3a3a3a" stroke-width="2"/>
+    <g transform="translate(1216 520)"><g id="s13-g1" class="gear"></g></g>
+    <g transform="translate(1274 568)"><g id="s13-g2" class="gear"></g></g>
+    <text x="1414" y="492" text-anchor="middle" font-size="24" font-weight="800" letter-spacing="2" fill="#9a9a9a">COPIES</text>
+    <rect x="1344" y="504" width="132" height="66" rx="8" fill="#050505" stroke="#3a3a3a" stroke-width="2"/>
+    <g id="s13-segp"></g>
+    <rect x="1478" y="628" width="16" height="44" rx="4" fill="#000" stroke="#8c8c8c" stroke-width="2"/>
+    <rect x="1170" y="700" width="20" height="100" fill="#1a1a1a" stroke="#5a5a5a" stroke-width="2"/>
+    <rect x="1450" y="700" width="20" height="100" fill="#1a1a1a" stroke="#5a5a5a" stroke-width="2"/>
+    <line x1="1494" y1="680" x2="1730" y2="680" stroke="#8c8c8c" stroke-width="3" stroke-linecap="round"/>
+    <g id="s13-rollers" fill="#0e0e0e" stroke="#6a6a6a" stroke-width="2">
+      <circle cx="1520" cy="690" r="9"/><circle cx="1570" cy="690" r="9"/><circle cx="1620" cy="690" r="9"/><circle cx="1670" cy="690" r="9"/><circle cx="1720" cy="690" r="9"/></g>
+  </g>
+  <g transform="translate(1260 300)"><g id="s13-recipe">
+    <rect x="-46" y="-32" width="92" height="64" rx="6" fill="#fff" filter="url(#KP_glow-m)"/>
+    <g stroke="#080808" stroke-width="3" stroke-linecap="round"><line x1="-30" y1="-12" x2="30" y2="-12"/><line x1="-30" y1="2" x2="22" y2="2"/><line x1="-30" y1="16" x2="10" y2="16"/></g>
+  </g></g>
+  <g id="s13-copies"></g>
+  <g id="s13-smoke" fill="#bdbdbd"></g>
+  </g>
+  <!--@ring id=s13-r0 x=600 y=790 r=50-->
+  <!--@pill id=s13-time x=560 y=250 text="SELLING YOUR TIME" kind=dark size=24-->
+  <!--@pill id=s13-made x=730 y=890 text="SOMETHING YOUR TIME CREATED" size=24-->
+<!--@/world-->
+<script>
+  var NC = 7, CV = [1, 3, 8, 16, 32, 64, 128];
+  (function () {
+    var ns = "http://www.w3.org/2000/svg";
+    function gear(id, r, teeth) {   // a gear: ring + teeth + hub
+      var g = document.getElementById(id), h = '<circle r="' + r + '" fill="#141414" stroke="#d0d0d0" stroke-width="2.5"/>';
+      for (var i = 0; i < teeth; i++) h += '<rect x="-5" y="' + (-r - 9) + '" width="10" height="12" rx="2" fill="#d0d0d0" transform="rotate(' + (i * 360 / teeth) + ')"/>';
+      g.innerHTML = h + '<circle r="' + (r * 0.32) + '" fill="#d0d0d0"/>';
+    }
+    gear("s13-g1", 30, 10); gear("s13-g2", 20, 7);
+    var c = document.getElementById("s13-copies");   // copies that roll out onto the conveyor
+    for (var k = 0; k < NC; k++) {
+      var o = document.createElementNS(ns, "g"), p = document.createElementNS(ns, "g");
+      o.setAttribute("transform", "translate(1494 650)"); p.setAttribute("id", "s13-c" + k);
+      p.innerHTML = '<rect x="-30" y="-22" width="60" height="44" rx="5" fill="#fff" filter="url(#s13-glow-s)"/>' +
+        '<g stroke="#080808" stroke-width="2.5" stroke-linecap="round"><line x1="-18" y1="-8" x2="18" y2="-8"/><line x1="-18" y1="4" x2="10" y2="4"/></g>';
+      o.appendChild(p); c.appendChild(o);
+    }
+    var s = document.getElementById("s13-smoke");
+    for (var q = 0; q < 4; q++) {
+      var o2 = document.createElementNS(ns, "g"), p2 = document.createElementNS(ns, "circle");
+      o2.setAttribute("transform", "translate(1449 340)"); p2.setAttribute("id", "s13-s" + q); p2.setAttribute("r", 14);
+      o2.appendChild(p2); s.appendChild(o2);
+    }
+  })();
+  K.seg("#s13-segp", "s13-seg", 1360, 514, 3, 46);
+  K.enter(tl, CAM, BLUR, 730, 968, 0.97);
+  K.camMove(tl, CAM, 0.24, DUR - 0.24, 730, 965, 1.0, "none");
+  K.drift(tl, "#s13-bk", DUR, 40, 14, 3);
+  K.segShow(tl, "s13-seg", 0, "000", "#fff", "#1c1c1c");
+  tl.set(["#s13-time", "#s13-made", "#s13-vs", "#s13-recipe"], { opacity: 0 }, 0);
+  for (var k = 0; k < NC; k++) tl.set("#s13-c" + k, { opacity: 0 }, 0);
+  for (var q = 0; q < 4; q++) tl.set("#s13-s" + q, { opacity: 0 }, 0);
+
+  // left: the hour is draining away from frame 0; the price tag swings on its string
+  K.pop(tl, "#s13-hg", 0.03, { impact: true, from: 0.8 });
+  K.rise(tl, "#s13-price", 0.12);
+  var drain = T(135, 0.1);
+  tl.to("#s13-top", { attr: { y: 536, height: 0 }, duration: drain, ease: "none" }, 0);
+  tl.to("#s13-bot", { attr: { y: 596, height: 92 }, duration: drain, ease: "none" }, 0);
+  tl.to("#s13-stream", { opacity: 0, duration: 0.1 }, drain);
+  var ns2 = Math.ceil(DUR / 1.2);
+  tl.fromTo("#s13-price", { rotation: -6, svgOrigin: "-100 -116" }, { rotation: 6, svgOrigin: "-100 -116", duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: ns2 * 2 - 1, immediateRender: false }, 0.3);
+  // right: the machine idles, gears turning slowly
+  K.pop(tl, "#s13-mach", 0.1, { impact: true, from: 0.85 });
+  tl.fromTo("#s13-g1", { rotation: 0, svgOrigin: "0 0" }, { rotation: 140, svgOrigin: "0 0", duration: T(138), ease: "none" }, 0);
+  tl.fromTo("#s13-g2", { rotation: 0, svgOrigin: "0 0" }, { rotation: -210, svgOrigin: "0 0", duration: T(138), ease: "none" }, 0);
+  // "the DIFFERENCE between"
+  K.stamp(tl, "#s13-vs", T(131)); K.ring(tl, "#s13-r0", T(131, 0.05), { to: 2.2 }); K.punch(tl, PUNCH, T(131), 0.025);
+  // "selling YOUR TIME": the tag flips to SOLD as the last grain falls
+  K.pop(tl, "#s13-time", T(133), { impact: true });
+  tl.to("#s13-flip", { scaleX: 0, transformOrigin: "50% 50%", duration: 0.1, ease: "power2.in" }, T(135))
+    .set("#s13-pa", { opacity: 0 }, T(135, 0.1)).set("#s13-pb", { opacity: 1 }, T(135, 0.1))
+    .to("#s13-flip", { scaleX: 1, transformOrigin: "50% 50%", duration: 0.14, ease: "back.out(2)" }, T(135, 0.1));
+  tl.to("#s13-hg", { opacity: 0.45, duration: 0.4 }, T(136));
+  // "selling SOMETHING YOUR TIME CREATED": the recipe drops into the hopper, copies pour out
+  K.pop(tl, "#s13-made", T(137, 0.05), { impact: true });
+  tl.set("#s13-recipe", { opacity: 1 }, T(138, -0.2));
+  tl.fromTo("#s13-recipe", { y: -80, scale: 1 }, { y: 70, scale: 0.7, duration: 0.3, ease: "power2.in", immediateRender: false }, T(138, -0.2));
+  tl.to("#s13-recipe", { opacity: 0, duration: 0.08 }, T(138, 0.1));
+  tl.fromTo("#s13-g1", { rotation: 140, svgOrigin: "0 0" }, { rotation: 140 + 900, svgOrigin: "0 0", duration: DUR - T(138), ease: "power1.in", immediateRender: false }, T(138));
+  tl.fromTo("#s13-g2", { rotation: -210, svgOrigin: "0 0" }, { rotation: -210 - 1350, svgOrigin: "0 0", duration: DUR - T(138), ease: "power1.in", immediateRender: false }, T(138));
+  var c0 = T(138, 0.15), cs = (DUR - 0.2 - c0) / NC;
+  for (var j = 0; j < NC; j++) {
+    var t = c0 + j * cs;
+    tl.set("#s13-c" + j, { opacity: 1 }, t);
+    tl.fromTo("#s13-c" + j, { x: -20, y: 0, scale: 0.5, transformOrigin: "50% 50%" }, { x: 30, y: 0, scale: 1, duration: 0.12, ease: "power3.out", immediateRender: false }, t)
+      .to("#s13-c" + j, { x: 200, duration: 0.55, ease: "none" }, t + 0.12)
+      .to("#s13-c" + j, { opacity: 0, duration: 0.12 }, t + 0.55);
+    K.segShow(tl, "s13-seg", t + 0.05, ("00" + CV[j]).slice(-3), "#fff", "#1c1c1c");
+    if (j % 2 === 0) {
+      var sq = "#s13-s" + ((j / 2) % 4);
+      tl.fromTo(sq, { opacity: 0.7, x: 0, y: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 0, x: 18, y: -90, scale: 1.8, duration: 0.9, ease: "power1.out", immediateRender: false }, t);
+    }
+    tl.fromTo("#s13-mach", { y: 0 }, { y: -3, duration: 0.05, yoyo: true, repeat: 1, ease: "none", immediateRender: false }, t);
+  }
+  K.punch(tl, PUNCH, T(141), 0.025);
+  K.exit(tl, CAM, BLUR, DUR, 730, 965, 1.0, "down");
+</script>

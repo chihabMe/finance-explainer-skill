@@ -1,0 +1,87 @@
+<!-- s10 NIGHT (w101 - w113): "and it keeps getting watched by thousands of people while she sleeps."
+     The recipe plays on a big phone, its progress bar looping; eyes and hearts gather, VIEWS roll to 48,210. On "while she
+     sleeps" the moon rises and the cook is asleep in bed, z's floating, while the number keeps climbing. -->
+<!--@world-->
+  <!--@floor x1=500 x2=1450 y=1360-->
+  <!-- night sky -->
+  <!--@icon id=s10-moon name=moon x=1250 y=1130 size=96-->
+  <g transform="translate(700 700)"><g id="s10-stars" fill="#fff" filter="url(#KP_glow-s)">
+    <circle cx="420" cy="270" r="3"/><circle cx="520" cy="360" r="2.5"/><circle cx="380" cy="430" r="2"/><circle cx="600" cy="300" r="3"/><circle cx="240" cy="470" r="2.5"/>
+  </g></g>
+  <!-- the bed and the sleeping cook -->
+  <g transform="translate(830 1360) scale(1.45) translate(-530 -800)"><g id="s10-bed">
+    <rect x="400" y="762" width="280" height="38" rx="8" fill="#141414" stroke="#8c8c8c" stroke-width="2"/>
+    <rect x="388" y="700" width="16" height="100" rx="5" fill="#1a1a1a" stroke="#8c8c8c" stroke-width="2"/>
+    <rect x="420" y="744" width="70" height="20" rx="9" fill="#e6e6e6" opacity="0.8"/>
+    <g transform="rotate(-90 640 720)"><!--@pawn id=s10-cook x=640 y=720 kind=hero s=0.8 prop=chef--></g>
+    <path d="M520 762 L520 712 Q600 690 676 712 L676 762 Z" fill="#2a2a2a" stroke="#8c8c8c" stroke-width="2"/>
+  </g></g>
+  <g transform="translate(230 500)"><g id="s10-z" fill="#d8d8d8" font-weight="800">
+    <text x="470" y="660" font-size="28">z</text><text x="492" y="626" font-size="34">z</text><text x="518" y="586" font-size="40">z</text>
+  </g></g>
+
+  <!-- the phone, playing the recipe -->
+  <g transform="translate(960 520)"><g id="s10-phone">
+    <rect x="-130" y="-230" width="260" height="460" rx="36" fill="#0e0e0e" stroke="#e6e6e6" stroke-width="3" filter="url(#KP_glow-s)"/>
+    <rect x="-112" y="-200" width="224" height="400" rx="14" fill="#050505" stroke="#3a3a3a" stroke-width="1.5"/>
+    <rect x="-30" y="-216" width="60" height="8" rx="4" fill="#3a3a3a"/>
+    <text y="-160" text-anchor="middle" font-size="28" font-weight="800" letter-spacing="3" fill="#bdbdbd">RECIPE</text>
+    <circle cx="0" cy="-40" r="58" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <path d="M-18 -72 L32 -40 L-18 -8 Z" fill="#fff" filter="url(#KP_glow-s)"/>
+    <rect x="-90" y="150" width="180" height="8" rx="4" fill="#2a2a2a"/>
+    <rect id="s10-prog" x="-90" y="150" width="0" height="8" rx="4" fill="#fff"/>
+    <g fill="#5a5a5a"><rect x="-90" y="80" width="120" height="10" rx="5"/><rect x="-90" y="102" width="80" height="10" rx="5"/></g>
+  </g></g>
+  <g id="s10-hearts"></g>
+  <!--@icon id=s10-e0 name=eye x=720 y=380 size=60--><!--@icon id=s10-e1 name=eye x=700 y=560 size=60-->
+  <!--@icon id=s10-e2 name=eye x=1200 y=330 size=60--><!--@icon id=s10-e3 name=eye x=1210 y=690 size=60-->
+  <!--@label id=s10-vl x=960 y=815 text="VIEWS" size=24 color=#9a9a9a-->
+  <!--@money id=s10-views x=960 y=930 text="0" size=120-->
+  <!--@ring id=s10-r0 x=960 y=890 r=90-->
+  <!--@pill id=s10-pill x=960 y=150 text="WHILE SHE SLEEPS"-->
+<!--@/world-->
+<script>
+  /* @icon heart */
+  (function () {   // hearts that float up off the phone
+    var g = document.getElementById("s10-hearts"), ns = "http://www.w3.org/2000/svg";
+    for (var i = 0; i < 6; i++) {
+      var o = document.createElementNS(ns, "g"), c = document.createElementNS(ns, "g");
+      o.setAttribute("transform", "translate(" + (1060 + (i % 3) * 16) + " " + (560 - (i % 2) * 40) + ")"); c.setAttribute("id", "s10-h" + i);
+      c.innerHTML = '<use href="#s10-ic-heart" x="-20" y="-20" width="40" height="40" stroke="#fff" stroke-width="2.4" fill="#fff" filter="url(#s10-glow-s)"/>';
+      o.appendChild(c); g.appendChild(o);
+    }
+  })();
+  K.enter(tl, CAM, BLUR, 970, 812, 1.05, "down");
+  K.camMove(tl, CAM, 0.3, DUR - 0.3, 970, 808, 1.08, "none");
+  K.drift(tl, "#s10-bk", DUR, 40, 14, 3);
+  tl.set(["#s10-vl", "#s10-views", "#s10-z", "#s10-stars"], { opacity: 0 }, 0);
+  tl.set(["#s10-pill", "#s10-moon", "#s10-bed"], { opacity: 0 }, 0);
+  for (var e = 0; e < 4; e++) tl.set("#s10-e" + e, { opacity: 0 }, 0);
+  for (var h = 0; h < 6; h++) tl.set("#s10-h" + h, { opacity: 0 }, 0);
+
+  K.pop(tl, "#s10-phone", 0.04, { impact: true, from: 0.8 });
+  // the recipe plays on a loop
+  var lp = 1.1, nl = Math.ceil(DUR / lp);
+  tl.fromTo("#s10-prog", { attr: { width: 0 } }, { attr: { width: 180 }, duration: lp, ease: "none", repeat: nl }, 0.1);
+  // "it KEEPS getting WATCHED": VIEWS appear and never stop climbing; eyes gather
+  K.rise(tl, "#s10-vl", T(103)); K.pop(tl, "#s10-views", T(103, 0.05), { impact: true });
+  K.counter("s10v", "#s10-views", 0, "n");
+  K.roll(tl, "s10v", T(103, 0.15), 48210, DUR - T(103, 0.15), "power2.in");
+  for (var j = 0; j < 4; j++) { tl.set("#s10-e" + j, { opacity: 1 }, T(105, j * 0.12)); K.draw(tl, "#s10-e" + j + " use", T(105, j * 0.12), 0.3); }
+  for (var k = 0; k < 9; k++) {
+    var t = T(104) + k * 0.33, hid = "#s10-h" + (k % 6);
+    tl.fromTo(hid, { opacity: 0, x: 0, y: 0, scale: 0.5, transformOrigin: "50% 50%" },
+      { opacity: 1, x: 40 + (k % 3) * 20, y: -120, scale: 1, duration: 0.45, ease: "power2.out", immediateRender: false }, t)
+      .to(hid, { opacity: 0, y: -170, duration: 0.25, ease: "power1.in" }, t + 0.45);
+  }
+  // "by THOUSANDS of people"
+  K.ring(tl, "#s10-r0", T(107), { to: 1.7 }); K.punch(tl, PUNCH, T(107), 0.03);
+  // "while she SLEEPS": night falls on the left, the cook is asleep, z's float
+  K.pop(tl, "#s10-moon", T(110, -0.1), { impact: true });
+  tl.to("#s10-stars", { opacity: 1, duration: 0.3 }, T(110));
+  K.pop(tl, "#s10-pill", T(110, 0.05), { impact: true });
+  K.pop(tl, "#s10-bed", T(111, -0.1), { dy: 20 });
+  tl.set("#s10-z", { opacity: 1 }, T(112, -0.05));
+  tl.fromTo("#s10-z text", { opacity: 0, y: 10 }, { opacity: 1, y: -6, duration: 0.3, stagger: 0.12, ease: "power2.out", immediateRender: false }, T(112, -0.05));
+  K.exit(tl, CAM, BLUR, DUR, 970, 808, 1.08, "zoom", 960, 480);
+</script>

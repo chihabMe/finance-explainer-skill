@@ -1,0 +1,54 @@
+<!-- s19 THE RIGHT QUESTION (w191 - w199): "It's how many times your work gets paid."
+     The hero under the light, one glowing hour block above. Coins join an orbit around it one per word and TIMES PAID
+     ticks up. Exits by zooming into the block (the final scene opens inside it). -->
+<!--@world-->
+  <!--@floor x1=560 x2=1360 y=860-->
+  <!--@spot x=960 y=860-->
+  <!--@pawn id=s19-hero x=960 y=860 kind=hero arms=cheer-->
+  <g transform="translate(960 500)">
+    <circle r="170" fill="none" stroke="#3a3a3a" stroke-width="2" stroke-dasharray="6 10"/>
+    <g id="s19-orb"></g>
+    <g id="s19-block">
+      <rect x="-62" y="-62" width="124" height="124" rx="16" fill="#0e0e0e" stroke="#fff" stroke-width="3.5" filter="url(#KP_glow-s)"/>
+      <text y="13" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">1H</text>
+    </g>
+  </g>
+  <!--@money id=s19-x x=960 y=1010 text="×1" size=110-->
+  <!--@label id=s19-tp x=960 y=1090 text="TIMES PAID" size=30 color=#9a9a9a-->
+  <!--@pill id=s19-pill x=960 y=230 text="HOW MANY TIMES IT GETS PAID" size=22-->
+  <!--@ring id=s19-r0 x=960 y=500 r=90-->
+<!--@/world-->
+<script>
+  (function () {   // six coins parked around the orbit; each joins on a word
+    var g = document.getElementById("s19-orb"), ns = "http://www.w3.org/2000/svg";
+    for (var i = 0; i < 6; i++) {
+      var a = (-90 + i * 60) * Math.PI / 180, o = document.createElementNS(ns, "g"), p = document.createElementNS(ns, "g");
+      o.setAttribute("transform", "translate(" + (Math.cos(a) * 170).toFixed(1) + " " + (Math.sin(a) * 170).toFixed(1) + ")");
+      p.setAttribute("id", "s19-c" + i);
+      p.innerHTML = '<circle r="28" fill="#0e0e0e" stroke="#fff" stroke-width="3" filter="url(#s19-glow-s)"/>' +
+        '<text y="11" text-anchor="middle" font-size="32" font-weight="900" fill="#fff">$</text>';
+      o.appendChild(p); g.appendChild(o);
+    }
+  })();
+  K.enter(tl, CAM, BLUR, 960, 691, 1.27);
+  K.camMove(tl, CAM, 0.24, DUR - 0.24, 960, 688, 1.31, "none");
+  K.drift(tl, "#s19-bk", DUR, 40, 14, 3);
+  tl.set(["#s19-pill", "#s19-x", "#s19-tp"], { opacity: 0 }, 0);
+  for (var i = 0; i < 6; i++) tl.set("#s19-c" + i, { opacity: 0 }, 0);
+
+  tl.fromTo("#s19-orb", { rotation: 0, svgOrigin: "0 0" }, { rotation: 150, svgOrigin: "0 0", duration: DUR, ease: "none" }, 0);
+  for (var k = 0; k < 6; k++) tl.fromTo("#s19-c" + k, { rotation: 0, transformOrigin: "50% 50%" }, { rotation: -150, duration: DUR, ease: "none" }, 0);
+  tl.fromTo("#s19-block", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.06, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(DUR / 0.4) }, 0);
+  // "It's HOW MANY TIMES your work gets PAID"
+  K.pop(tl, "#s19-pill", T(192, -0.08), { impact: true });
+  K.pop(tl, "#s19-x", T(192)); K.rise(tl, "#s19-tp", T(192, 0.08));
+  K.counter("s19x", "#s19-x", 1, function (v) { return "×" + Math.round(v); });
+  [T(192, 0.05), T(193), T(194), T(196), T(197), T(198)].forEach(function (t, k) {
+    tl.fromTo("#s19-c" + k, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, t);
+    K.step(tl, "s19x", t + 0.05, [1, 2, 3, 5, 8, 12][k], "#s19-x");
+    K.ring(tl, "#s19-r0", t, { to: 1.6 });
+  });
+  K.gesture(tl, "#s19-hero-arm", T(193), -20, 0.3, 0);
+  K.punch(tl, PUNCH, T(198), 0.03);
+  K.exit(tl, CAM, BLUR, DUR, 960, 688, 1.31, "zoom", 960, 500);
+</script>

@@ -1,0 +1,83 @@
+<!-- s6 THE DAY DIAL (w55 - w70): "A day only has twenty-four hours, and you can only sell so many of them."
+     A 24-segment day dial lights up hour by hour to 24. Then price tags ($25) peel off the dial into an HOURS SOLD board
+     until it reads 24/24, and SOLD OUT stamps across it. -->
+<!--@world-->
+  <!--@label id=s6-day x=720 y=262 text="ONE DAY" size=24 color=#bdbdbd-->
+  <g id="s6-dial">
+    <circle cx="720" cy="520" r="232" fill="none" stroke="#2e2e2e" stroke-width="2"/>
+    <circle cx="720" cy="520" r="152" fill="#0b0b0b" stroke="#2e2e2e" stroke-width="2"/>
+    <g id="s6-segs" filter="url(#KP_glow-s)"></g>
+  </g>
+  <!--@money id=s6-n x=720 y=562 text="0" size=130-->
+  <!--@label id=s6-hl x=720 y=622 text="HOURS" size=22 color=#9a9a9a-->
+
+  <g id="s6-tags"></g>
+  <g transform="translate(-620 470)">
+  <!--@card id=s6-board x=1340 y=540 w=380 h=300 title="HOURS SOLD"-->
+    <text id="s6-sold" y="50" text-anchor="middle" font-size="96" font-weight="900" fill="#fff" filter="url(#KP_glow-m)"
+          style="font-variant-numeric: tabular-nums">0/24</text>
+  <!--@/card-->
+  </g>
+  <g transform="translate(-620 470)"><g transform="rotate(-9 1340 560)"><g transform="translate(1340 560)"><g id="s6-out">
+    <rect x="-200" y="-46" width="400" height="92" rx="12" fill="#080808" fill-opacity="0.85" stroke="#fff" stroke-width="5" filter="url(#KP_glow-s)"/>
+    <text y="20" text-anchor="middle" font-size="58" font-weight="900" letter-spacing="9" fill="#fff">SOLD OUT</text>
+  </g></g></g></g>
+  <!--@ring id=s6-r0 x=720 y=520 r=150-->
+  <!--@ring id=s6-r1 x=720 y=1030 r=140-->
+  <!--@pill id=s6-pill x=720 y=150 text="ONLY 24 HOURS" text2="ONLY SO MANY TO SELL"-->
+<!--@/world-->
+<script>
+  (function () {
+    var ns = "http://www.w3.org/2000/svg", g = document.getElementById("s6-segs"), cx = 720, cy = 520, R = 218, r = 166;
+    function p(rad, a) { a = a * Math.PI / 180; return (cx + rad * Math.cos(a)).toFixed(1) + " " + (cy + rad * Math.sin(a)).toFixed(1); }
+    for (var i = 0; i < 24; i++) {
+      var a0 = -90 + i * 15 + 1.8, a1 = -90 + (i + 1) * 15 - 1.8, s = document.createElementNS(ns, "path");
+      s.setAttribute("d", "M" + p(R, a0) + " A" + R + " " + R + " 0 0 1 " + p(R, a1) + " L" + p(r, a1) + " A" + r + " " + r + " 0 0 0 " + p(r, a0) + " Z");
+      s.setAttribute("id", "s6-g" + i); s.setAttribute("fill", "#161616"); s.setAttribute("stroke", "#3a3a3a"); s.setAttribute("stroke-width", "1.5");
+      g.appendChild(s);
+    }
+    var t = document.getElementById("s6-tags");   // eight $25 price tags waiting at the dial's edge
+    for (var k = 0; k < 8; k++) {
+      var o = document.createElementNS(ns, "g"), c = document.createElementNS(ns, "g");
+      o.setAttribute("transform", "translate(950 " + (500 + (k % 3 - 1) * 26) + ")"); c.setAttribute("id", "s6-t" + k);
+      c.innerHTML = '<path d="M-46 -24 L26 -24 L48 0 L26 24 L-46 24 Z" fill="#e6e6e6"/><circle cx="28" cy="0" r="5" fill="#080808"/>' +
+        '<text x="-10" y="9" text-anchor="middle" font-size="26" font-weight="900" fill="#080808">$25</text>';
+      o.appendChild(c); t.appendChild(o);
+    }
+  })();
+  K.enter(tl, CAM, BLUR, 720, 688, 1.26, "down");
+  K.camMove(tl, CAM, 0.3, DUR - 0.3, 720, 684, 1.3, "none");
+  K.drift(tl, "#s6-bk", DUR, 40, 14, 3);
+  tl.set(["#s6-day", "#s6-hl", "#s6-out"], { opacity: 0 }, 0);
+  tl.set("#s6-pill", { opacity: 0 }, 0);
+  for (var k = 0; k < 8; k++) tl.set("#s6-t" + k, { opacity: 0 }, 0);
+
+  K.pop(tl, "#s6-dial", 0.02, { impact: true, from: 0.7 });
+  K.pop(tl, "#s6-board", 0.12, { impact: true, from: 0.8 }); K.draw(tl, "#s6-board > rect", 0.12, 0.35);
+  K.rise(tl, "#s6-day", T(56)); K.rise(tl, "#s6-hl", 0.15);
+  // "A DAY only has TWENTY-FOUR HOURS": the dial lights up hour by hour
+  K.counter("s6n", "#s6-n", 0, "n");
+  var a = T(56, 0.05), b = T(60, 0.25), st = (b - a) / 24;
+  for (var i = 0; i < 24; i++) {
+    tl.set("#s6-g" + i, { attr: { fill: "#fff", stroke: "#fff" } }, a + i * st);
+    K.step(tl, "s6n", a + i * st, i + 1, i % 6 === 5 ? "#s6-n" : null);
+  }
+  K.pop(tl, "#s6-pill", T(57, -0.05), { impact: true });
+  K.ring(tl, "#s6-r0", b, { to: 1.8 }); K.punch(tl, PUNCH, b, 0.035);
+  // "and you can only SELL SO MANY of them": tags peel off the dial into the board, 3 hours a tag, to 24/24
+  K.swapPill(tl, "#s6-pill", "#s6-pill-a", "#s6-pill-b", T(64, -0.05));
+  K.counter("s6s", "#s6-sold", 0, function (v) { return Math.round(v) + "/24"; });
+  var f0 = T(61, -0.05), f1 = T(67, -0.25);
+  for (var j = 0; j < 8; j++) {
+    var t = f0 + j * (f1 - f0) / 7, dy = 40 - ((j % 3) - 1) * 26;
+    tl.set("#s6-t" + j, { opacity: 1 }, t);
+    tl.fromTo("#s6-t" + j, { x: 0, y: 0, rotation: 0, scale: 1, transformOrigin: "50% 50%" },
+      { x: -230 + ((j % 3) - 1) * 50, y: 520 + dy * 0.5, rotation: j % 2 ? 12 : -10, scale: 0.6, duration: 0.3, ease: "power2.in", immediateRender: false }, t);
+    tl.set("#s6-t" + j, { opacity: 0 }, t + 0.3);
+    K.step(tl, "s6s", t + 0.3, 3 * (j + 1), "#s6-sold");
+    for (var q = 0; q < 3; q++) tl.set("#s6-g" + (j * 3 + q), { attr: { fill: "#262626", stroke: "#4a4a4a" } }, t);
+  }
+  // "MANY of them": SOLD OUT
+  K.stamp(tl, "#s6-out", T(67, 0.05)); K.ring(tl, "#s6-r1", T(67, 0.1), { to: 1.8 }); K.punch(tl, PUNCH, T(67, 0.1), 0.04);
+  K.exit(tl, CAM, BLUR, DUR, 720, 684, 1.3);
+</script>

@@ -1,0 +1,92 @@
+<!-- s4 PUNCH CLOCK (w29 - w47): "And for a while it does, because when you're paid by the hour, more hours means more money."
+     A punch-clock machine: the worker feeds a time card into the top, the clock hand turns, the 7-segment HOURS display
+     ticks, and a coin rolls down the pipe into a glass jar (PAID climbs). Then the hours speed up. -->
+<!--@world-->
+  <!--@floor x1=120 x2=1800 y=806-->
+  <!--@spot x=700 y=806 w=0.9-->
+  <!--@pawn id=s4-worker x=420 y=806 kind=grey arms=hold-->
+
+  <!-- the time card (behind the machine, so it disappears into the slot) -->
+  <g transform="translate(700 318)"><g id="s4-card">
+    <rect x="-38" y="-50" width="76" height="100" rx="6" fill="#e6e6e6"/>
+    <rect x="-28" y="-38" width="56" height="12" rx="3" fill="#0e0e0e"/>
+    <g stroke="#7a7a7a" stroke-width="2"><line x1="-26" y1="-6" x2="26" y2="-6"/><line x1="-26" y1="10" x2="26" y2="10"/><line x1="-26" y1="26" x2="14" y2="26"/></g>
+  </g></g>
+  <!-- the machine -->
+  <g id="s4-machine">
+    <rect x="560" y="400" width="280" height="392" rx="22" fill="#0e0e0e" stroke="#d0d0d0" stroke-width="2.5"/>
+    <rect x="640" y="394" width="120" height="12" rx="4" fill="#000" stroke="#8c8c8c" stroke-width="2"/>
+    <circle cx="700" cy="516" r="84" fill="#080808" stroke="#e6e6e6" stroke-width="2.5" filter="url(#KP_glow-s)"/>
+    <g stroke="#8c8c8c" stroke-width="3" stroke-linecap="round">
+      <line x1="700" y1="442" x2="700" y2="454"/><line x1="774" y1="516" x2="762" y2="516"/><line x1="700" y1="590" x2="700" y2="578"/><line x1="626" y1="516" x2="638" y2="516"/>
+    </g>
+    <g transform="translate(700 516)"><g id="s4-hand"><line x1="0" y1="8" x2="0" y2="-62" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></g>
+    <circle cx="700" cy="516" r="7" fill="#fff"/>
+    <text x="700" y="636" text-anchor="middle" font-size="26" font-weight="800" letter-spacing="3" fill="#9a9a9a">HOURS</text>
+    <rect x="628" y="648" width="144" height="74" rx="10" fill="#050505" stroke="#3a3a3a" stroke-width="2"/>
+    <g id="s4-segp"></g>
+    <circle cx="600" cy="760" r="8" fill="#fff" filter="url(#KP_glow-s)" id="s4-led"/>
+    <rect x="540" y="790" width="320" height="16" rx="6" fill="#1a1a1a" stroke="#6a6a6a" stroke-width="2"/>
+  </g>
+
+  <!-- the pipe to the jar -->
+  <path d="M840 700 L960 700 Q1000 700 1000 660 L1000 470 Q1000 430 1040 430 L1210 430 Q1250 430 1250 470 L1250 515"
+        fill="none" stroke="#3a3a3a" stroke-width="24" stroke-linecap="round"/>
+  <path id="s4-pipe" d="M840 700 L960 700 Q1000 700 1000 660 L1000 470 Q1000 430 1040 430 L1210 430 Q1250 430 1250 470 L1250 515"
+        fill="none" stroke="#0e0e0e" stroke-width="16" stroke-linecap="round"/>
+  <path id="s4-flow" d="M840 700 L960 700 Q1000 700 1000 660 L1000 470 Q1000 430 1040 430 L1210 430 Q1250 430 1250 470 L1250 515"
+        fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" filter="url(#KP_glow-s)" pathLength="1"/>
+  <!--@jar id=s4-jar x=1250 y=806 s=0.85-->
+  <!--@label id=s4-paidl x=1470 y=570 text="PAID" color=#bdbdbd size=24-->
+  <!--@money id=s4-paid x=1470 y=660 text="$0" size=84-->
+  <!--@ring id=s4-r0 x=1250 y=640 r=80-->
+  <!--@pill id=s4-pill x=930 y=235 text="PAID BY THE HOUR" text2="MORE HOURS = MORE $"-->
+<!--@/world-->
+<script>
+  (function () {   // nine coins waiting inside the jar (jar-local coordinates, base at 0)
+    var g = document.getElementById("s4-jar-coins"), ns = "http://www.w3.org/2000/svg";
+    for (var k = 0; k < 9; k++) {
+      var o = document.createElementNS(ns, "g"), c = document.createElementNS(ns, "g");
+      o.setAttribute("transform", "translate(0 " + (-20 - k * 25) + ")"); c.setAttribute("id", "s4-k" + k);
+      c.innerHTML = '<ellipse rx="64" ry="15" fill="#0e0e0e" stroke="#fff" stroke-width="3"/><ellipse rx="40" ry="8" fill="none" stroke="#6a6a6a" stroke-width="2"/>';
+      o.appendChild(c); g.appendChild(o);
+    }
+  })();
+  K.seg("#s4-segp", "s4-seg", 662, 660, 2, 50);
+  K.enter(tl, CAM, BLUR, 920, 560, 1.3);
+  K.camMove(tl, CAM, 0.24, DUR - 0.24, 935, 560, 1.36, "none");
+  K.drift(tl, "#s4-bk", DUR, 40, 14, 3);
+  K.segShow(tl, "s4-seg", 0, "00", "#fff", "#1c1c1c");
+  tl.set(["#s4-paidl", "#s4-card"], { opacity: 0 }, 0);
+  tl.set("#s4-pill", { opacity: 0 }, 0);
+  for (var i = 0; i < 9; i++) tl.set("#s4-k" + i, { opacity: 0 }, 0);
+  tl.set("#s4-flow", { attr: { "stroke-dasharray": "0.06 0.94", "stroke-dashoffset": 0.06 } }, 0);
+
+  K.pop(tl, "#s4-machine", 0.04, { impact: true, from: 0.8 });
+  K.pop(tl, "#s4-jar", 0.14, { impact: true, from: 0.8 });
+  K.rise(tl, "#s4-paidl", 0.25);
+  K.counter("s4p", "#s4-paid", 0, "$");
+  K.pop(tl, "#s4-pill", T(38, -0.05), { impact: true });                  // "paid by the HOUR"
+  K.swapPill(tl, "#s4-pill", "#s4-pill-a", "#s4-pill-b", T(42));           // "MORE HOURS means MORE MONEY"
+  K.punch(tl, PUNCH, T(41), 0.025);
+
+  // every hour: a card goes in, the hand turns once, HOURS ticks, a coin runs down the pipe and lands in the jar
+  var ticks = [T(30, 0.1), T(32), T(34), T(37), T(40), T(42, 0.1), T(43, 0.05), T(44, 0.05), T(45, 0.05)];
+  var prev = 0;
+  ticks.forEach(function (t, k) {
+    var fast = k >= 5;
+    tl.set("#s4-card", { opacity: 1 }, t - 0.22);
+    tl.fromTo("#s4-card", { y: -40 }, { y: 100, duration: 0.22, ease: "power2.in", immediateRender: false }, t - 0.22);
+    tl.set("#s4-card", { opacity: 0 }, t);
+    if (!fast) K.gesture(tl, "#s4-worker-arm", t - 0.3, -40, 0.05);
+    tl.to("#s4-hand", { rotation: 360 * (k + 1), svgOrigin: "0 0", duration: Math.max(0.2, t - prev), ease: fast ? "none" : "power1.inOut" }, prev);
+    prev = t;
+    K.segShow(tl, "s4-seg", t, (k + 1 < 10 ? "0" : "") + (k + 1), "#fff", "#1c1c1c");
+    tl.fromTo("#s4-led", { opacity: 1 }, { opacity: 0.25, duration: 0.12, yoyo: true, repeat: 1, ease: "none", immediateRender: false }, t);
+    tl.fromTo("#s4-flow", { attr: { "stroke-dashoffset": 0.06 } }, { attr: { "stroke-dashoffset": -0.94 }, duration: 0.3, ease: "power1.in", immediateRender: false }, t);
+    tl.fromTo("#s4-k" + k, { opacity: 0, y: -260 + k * 25 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.in", immediateRender: false }, t + 0.28);
+    K.step(tl, "s4p", t + 0.5, 25 * (k + 1), "#s4-paid");
+    if (k === 2 || k === 8) K.ring(tl, "#s4-r0", t + 0.5, { to: 1.6 });
+  });
+  K.exit(tl, CAM, BLUR, DUR, 935, 560, 1.36, "zoom", 1250, 650);
+</script>

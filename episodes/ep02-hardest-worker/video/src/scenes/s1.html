@@ -1,0 +1,67 @@
+<!-- s1 HOOK (0 - w13): "The hardest worker you know is probably getting paid for the wrong thing."
+     Frame 0 already moving: grey worker sprints in a wheel, HOURS race, PAID crawls. The white hero barely moves and
+     his money races. Two opposite things side by side + a big moving number (STYLE_BIBLE §6). -->
+<!--@world-->
+  <!--@floor x1=120 x2=1800 y=800-->
+  <!--@spot x=1330 y=800-->
+
+  <!-- the wheel -->
+  <rect x="470" y="790" width="300" height="12" rx="6" fill="#2a2a2a" stroke="#6a6a6a" stroke-width="2"/>
+  <g transform="translate(620 600)"><g id="s1-wheel" fill="none" stroke="#8c8c8c" stroke-width="3">
+    <circle r="190" stroke-width="5"/>
+    <circle r="176" stroke-dasharray="10 12" stroke="#5f5f5f"/>
+    <line x1="-190" y1="0" x2="190" y2="0"/><line x1="0" y1="-190" x2="0" y2="190"/>
+    <line x1="-134" y1="-134" x2="134" y2="134"/><line x1="-134" y1="134" x2="134" y2="-134"/>
+    <circle r="16" fill="#1a1a1a"/>
+  </g></g>
+  <!--@pawn id=s1-worker x=620 y=776 kind=grey arms=point prop=sweat-->
+  <g transform="translate(620 610)"><g id="s1-drops" fill="#9a9a9a">
+    <path d="M0 0 q6 9 0 12 q-6 -3 0 -12Z"/><path d="M0 0 q6 9 0 12 q-6 -3 0 -12Z"/><path d="M0 0 q6 9 0 12 q-6 -3 0 -12Z"/>
+  </g></g>
+  <!--@pill id=s1-pill x=640 y=290 text="HARDEST WORKER" text2="WRONG THING" kind=dark size=26-->
+  <!--@label id=s1-hours x=620 y=388 text="HOURS: 9"-->
+  <!--@label id=s1-paid x=620 y=858 text="PAID: $180"-->
+
+  <!-- the hero -->
+  <!--@pawn id=s1-hero x=1330 y=800 kind=hero arms=hold-->
+  <!--@icon id=s1-laptop name=laptop x=1470 y=748 size=100-->
+  <g transform="translate(1470 700)"><g id="s1-coins" data-layout-ignore fill="none" stroke="#fff" stroke-width="2.5" filter="url(#KP_glow-s)">
+    <g><circle r="15"/><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g>
+    <g><circle r="15"/><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g>
+    <g><circle r="15"/><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g>
+    <g><circle r="15"/><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g>
+    <g><circle r="15"/><text y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" stroke="none">$</text></g>
+  </g></g>
+  <!--@ring id=s1-r0 x=1470 y=748 r=50-->
+  <!--@money id=s1-big x=1330 y=380 text="$0"-->
+  <!--@label id=s1-hhours x=1330 y=858 text="HOURS: 1" color=#d8d8d8-->
+<!--@/world-->
+<script>
+  K.camSet(tl, CAM, 0, 985, 585, 1.36);
+  K.camMove(tl, CAM, 0, DUR, 990, 590, 1.42, "none");
+  K.drift(tl, "#s1-bk", DUR, 40, 14, 3);
+
+  // the wheel never stops; the worker sprints in place
+  tl.fromTo("#s1-wheel", { rotation: 0, svgOrigin: "0 0" }, { rotation: -720, svgOrigin: "0 0", duration: DUR, ease: "none" }, 0);
+  var n = Math.ceil(DUR / 0.26);
+  tl.fromTo("#s1-worker", { y: 0 }, { y: -14, duration: 0.13, ease: "sine.out", yoyo: true, repeat: n * 2 - 1 }, 0);
+  tl.fromTo("#s1-worker-arm", { rotation: -25, svgOrigin: "0 -64" }, { rotation: 25, svgOrigin: "0 -64", duration: 0.26, ease: "sine.inOut", yoyo: true, repeat: n - 1 }, 0);
+  var drops = document.querySelectorAll("#s1-drops > path");
+  for (var k = 0; k < 6; k++) {
+    var d = drops[k % 3], t = 0.2 + k * 0.62, dx = (k % 2 ? 1 : -1) * (40 + k * 6);
+    tl.fromTo(d, { x: 0, y: 0, opacity: 0 }, { x: dx, y: -30, opacity: 1, duration: 0.25, ease: "power2.out", immediateRender: k < 3 }, t)
+      .to(d, { y: 40, opacity: 0, duration: 0.3, ease: "power2.in" }, t + 0.25);
+  }
+  // HOURS race, PAID crawls
+  K.counter("s1h", "#s1-hours", 9, "n", "HOURS: ");
+  [0.5, 1.3, 2.1, 2.9, 3.6].forEach(function (t, i) { K.step(tl, "s1h", t, 10 + i, "#s1-hours"); });
+  K.counter("s1p", "#s1-paid", 180, "$", "PAID: ");
+  K.roll(tl, "s1p", 0, 196, DUR, "none");
+  // hero: calm, money racing
+  K.counter("s1big", "#s1-big", 2140, "$");
+  K.roll(tl, "s1big", 0, 84350, DUR - 0.2, "power1.in");
+  [0.35, 1.25, 2.15, 3.05].forEach(function (t) { K.burst(tl, "#s1-coins", t); K.ring(tl, "#s1-r0", t + 0.05, { to: 1.6 }); });
+  K.swapPill(tl, "#s1-pill", "#s1-pill-a", "#s1-pill-b", T(11, -0.05));   // "the WRONG THING"
+  K.punch(tl, PUNCH, T(1), 0.02); K.punch(tl, PUNCH, T(11), 0.035);
+  K.exit(tl, CAM, BLUR, DUR, 990, 590, 1.42);
+</script>

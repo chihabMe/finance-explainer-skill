@@ -1,0 +1,45 @@
+<!-- s18 THE WRONG QUESTION (w181 - w191): "So the real question was never how hard you work."
+     Back to the opening's wheel: the worker still running, the hours still climbing (8H -> 16H) while TIMES PAID stays 1.
+     HOW HARD YOU WORK pops up and gets struck through on "never". -->
+<!--@world-->
+  <!--@floor x1=300 x2=1600 y=800-->
+  <g id="s18-left">
+    <g transform="translate(760 620) scale(0.85)"><g id="s18-wheel" fill="none" stroke="#8c8c8c" stroke-width="4">
+      <circle r="210" stroke-width="6"/><circle r="194" stroke-dasharray="10 12" stroke="#5f5f5f"/>
+      <line x1="-210" y1="0" x2="210" y2="0"/><line x1="0" y1="-210" x2="0" y2="210"/>
+      <line x1="-148" y1="-148" x2="148" y2="148"/><line x1="-148" y1="148" x2="148" y2="-148"/>
+      <circle r="16" fill="#1a1a1a"/>
+    </g></g>
+    <polygon points="700,800 820,800 760,640" fill="none" stroke="#5a5a5a" stroke-width="3" stroke-linejoin="round"/>
+    <!--@pawn id=s18-worker x=760 y=795 kind=grey s=0.85 arms=point prop=sweat-->
+  </g>
+  <!--@money id=s18-h x=1250 y=560 text="8H" size=120-->
+  <!--@label id=s18-paid x=1250 y=660 text="TIMES PAID: 1" size=34 color=#9a9a9a-->
+  <!--@pill id=s18-q x=930 y=265 text="HOW HARD YOU WORK" kind=dark-->
+  <g transform="translate(930 265)"><g id="s18-x" stroke="#fff" stroke-width="8" stroke-linecap="round" filter="url(#KP_glow-s)">
+    <line x1="-300" y1="-24" x2="300" y2="24"/></g></g>
+  <!--@ring id=s18-r0 x=930 y=265 r=120-->
+<!--@/world-->
+<script>
+  K.enter(tl, CAM, BLUR, 920, 560, 1.36, "down");
+  K.camMove(tl, CAM, 0.3, DUR - 0.3, 930, 555, 1.45, "none");
+  K.drift(tl, "#s18-bk", DUR, 40, 14, 3);
+  tl.set(["#s18-q", "#s18-x", "#s18-h", "#s18-paid"], { opacity: 0 }, 0);
+
+  // the opening, mirrored: the wheel spinning, the worker running
+  tl.fromTo("#s18-wheel", { rotation: 0, svgOrigin: "0 0" }, { rotation: -560, svgOrigin: "0 0", duration: DUR, ease: "none" }, 0);
+  var n = Math.ceil(DUR / 0.26);
+  tl.fromTo("#s18-worker", { y: 0 }, { y: -12, duration: 0.13, ease: "sine.out", yoyo: true, repeat: n * 2 - 1 }, 0);
+  tl.fromTo("#s18-worker-arm", { rotation: -25, svgOrigin: "0 -64" }, { rotation: 25, svgOrigin: "0 -64", duration: 0.26, ease: "sine.inOut", yoyo: true, repeat: n - 1 }, 0);
+  // the hours keep climbing, the pay doesn't move
+  K.pop(tl, "#s18-h", 0.2, { impact: true }); K.rise(tl, "#s18-paid", 0.35);
+  K.counter("s18h", "#s18-h", 8, function (v) { return Math.round(v) + "H"; });
+  for (var h = 9; h <= 16; h++) K.step(tl, "s18h", 0.35 + (h - 8) * 0.3, h, "#s18-h");
+  // "the real QUESTION was NEVER how hard you work"
+  K.pop(tl, "#s18-q", T(184, -0.05), { impact: true });
+  tl.fromTo("#s18-x", { opacity: 0, scaleX: 0, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.2, ease: "power3.out", immediateRender: false }, T(186, 0.05));
+  K.ring(tl, "#s18-r0", T(186, 0.2), { to: 2 }); K.punch(tl, PUNCH, T(186, 0.2), 0.035);
+  tl.to("#s18-q", { opacity: 0.55, duration: 0.25 }, T(187));
+  tl.to("#s18-left", { opacity: 0.45, duration: 0.4 }, T(188));
+  K.exit(tl, CAM, BLUR, DUR, 930, 555, 1.45);
+</script>

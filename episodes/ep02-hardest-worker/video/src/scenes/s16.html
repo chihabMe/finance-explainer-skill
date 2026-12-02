@@ -1,0 +1,84 @@
+<!-- s16 BUSY vs RICH (w159 - w169): "It's why the richest people often don't look the busiest."
+     Split frame. Right: the hero sits back in an armchair with a coffee while a laptop on the side table keeps
+     popping +$ (RICHEST). Left: a grey crowd in a frenzy, phones ringing, alarms shaking, papers flying (BUSIEST). -->
+<!--@world-->
+  <!--@floor x1=200 x2=1720 y=820-->
+  <line x1="960" y1="250" x2="960" y2="900" stroke="#4d4d4d" stroke-width="2" stroke-dasharray="10 9"/>
+
+  <!-- left: the frenzy -->
+  <!--@pawn id=s16-g0 x=330 y=820 kind=grey s=0.85 arms=point prop=sweat-->
+  <!--@pawn id=s16-g1 x=500 y=820 kind=grey s=0.85 arms=hold prop=sweat-->
+  <!--@pawn id=s16-g2 x=670 y=820 kind=grey s=0.85 arms=point prop=sweat-->
+  <!--@icon id=s16-i0 name=phone-call x=320 y=540 size=72 color=#d8d8d8-->
+  <!--@icon id=s16-i1 name=alarm-clock x=500 y=500 size=80 color=#d8d8d8-->
+  <!--@icon id=s16-i2 name=mail x=680 y=540 size=72 color=#d8d8d8-->
+  <g id="s16-papers" data-layout-ignore>
+    <!--@icon id=s16-p0 name=file-text x=380 y=700 size=48 color=#9a9a9a-->
+    <!--@icon id=s16-p1 name=file-text x=560 y=700 size=48 color=#9a9a9a-->
+    <!--@icon id=s16-p2 name=file-text x=720 y=700 size=48 color=#9a9a9a-->
+    <!--@icon id=s16-p3 name=file-text x=450 y=700 size=48 color=#9a9a9a-->
+  </g>
+  <!--@pill id=s16-busy x=500 y=330 text="BUSIEST" kind=dark-->
+
+  <!-- right: calm -->
+  <!--@spot x=1300 y=820-->
+  <g fill="#0e0e0e" stroke="#d8d8d8" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M1196 790 L1196 560 Q1196 530 1226 530 L1374 530 Q1404 530 1404 560 L1404 790"/>
+  </g>
+  <!--@pawn id=s16-hero x=1300 y=790 kind=hero arms=hold-->
+  <g fill="#0e0e0e" stroke="#e6e6e6" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="1170" y="740" width="260" height="50" rx="14"/>
+    <rect x="1150" y="680" width="44" height="110" rx="14"/><rect x="1406" y="680" width="44" height="110" rx="14"/>
+    <line x1="1180" y1="790" x2="1180" y2="820"/><line x1="1420" y1="790" x2="1420" y2="820"/>
+  </g>
+  <g transform="translate(1238 676)"><g id="s16-cup">
+    <!--@icon id=s16-coffee name=coffee x=0 y=0 size=60 color=#fff-->
+  </g></g>
+  <!-- side table + laptop -->
+  <g stroke="#bdbdbd" stroke-width="2.5" fill="#0e0e0e">
+    <rect x="1500" y="700" width="170" height="14" rx="5"/><line x1="1585" y1="714" x2="1585" y2="820"/>
+    <line x1="1545" y1="820" x2="1625" y2="820"/>
+  </g>
+  <!--@icon id=s16-lap name=laptop x=1585 y=660 size=96-->
+  <g id="s16-plus" fill="#fff" font-size="40" font-weight="900" text-anchor="middle" filter="url(#KP_glow-s)">
+    <text x="1555" y="590">+$</text><text x="1615" y="590">+$</text><text x="1585" y="590">+$</text>
+    <text x="1555" y="590">+$</text><text x="1615" y="590">+$</text><text x="1585" y="590">+$</text>
+  </g>
+  <!--@pill id=s16-rich x=1340 y=330 text="RICHEST"-->
+  <!--@ring id=s16-r0 x=1585 y=650 r=70-->
+<!--@/world-->
+<script>
+  K.enter(tl, CAM, BLUR, 975, 570, 1.3, "zoom");
+  K.camMove(tl, CAM, 0.34, DUR - 0.34, 980, 570, 1.35, "none");
+  K.drift(tl, "#s16-bk", DUR, 40, 14, 3);
+  tl.set(["#s16-busy", "#s16-rich", "#s16-plus text"], { opacity: 0 }, 0);
+
+  // left: never still. Hops, back-and-forth, ringing icons, papers flying off
+  for (var c = 0; c < 3; c++) {
+    var per = 0.3 + c * 0.05, n = Math.ceil(DUR / per);
+    tl.fromTo("#s16-g" + c, { y: 0 }, { y: -20, duration: per / 2, ease: "sine.out", yoyo: true, repeat: n * 2 - 1 }, c * 0.06);
+    var sw = 0.55 + c * 0.12;
+    tl.fromTo("#s16-g" + c, { x: -26 }, { x: 26, duration: sw, ease: "sine.inOut", yoyo: true, repeat: Math.ceil(DUR / sw) }, 0);
+    tl.fromTo("#s16-i" + c, { rotation: -12, transformOrigin: "50% 50%" }, { rotation: 12, duration: 0.06, ease: "none", yoyo: true, repeat: Math.ceil(DUR / 0.06) }, c * 0.02);
+  }
+  for (var p = 0; p < 10; p++) {
+    var t = 0.1 + p * 0.27, id = "#s16-p" + (p % 4), dx = (p % 2 ? 1 : -1) * (40 + (p % 3) * 30);
+    if (t > DUR - 0.3) break;
+    tl.fromTo(id, { x: 0, y: 0, rotation: 0, opacity: 1, transformOrigin: "50% 50%" },
+      { x: dx, y: -260, rotation: dx > 0 ? 160 : -160, opacity: 0, duration: 0.55, ease: "power1.out", immediateRender: false }, t);
+  }
+  // right: calm. A sip of coffee, and the laptop keeps paying
+  tl.fromTo("#s16-cup", { y: 0, rotation: 0, svgOrigin: "0 0" }, { y: -34, rotation: -18, svgOrigin: "0 0", duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: 1, repeatDelay: 0.3, immediateRender: false }, 1.2);
+  var pl = document.querySelectorAll("#s16-plus text");
+  for (var q = 0; q < 12; q++) {
+    var tq = T(162, -0.05) + q * 0.2, el = pl[q % 6];
+    if (tq > DUR - 0.25) break;
+    tl.fromTo(el, { opacity: 0, y: 20 }, { opacity: 1, y: -30, duration: 0.25, ease: "power2.out", immediateRender: false }, tq)
+      .to(el, { opacity: 0, y: -80, duration: 0.3, ease: "power1.in" }, tq + 0.25);
+  }
+  // "the RICHEST people"
+  K.pop(tl, "#s16-rich", T(162, -0.05), { impact: true }); K.ring(tl, "#s16-r0", T(162));
+  // "don't look the BUSIEST"
+  K.pop(tl, "#s16-busy", T(168, -0.05), { impact: true }); K.punch(tl, PUNCH, T(168), 0.025);
+  K.exit(tl, CAM, BLUR, DUR, 980, 570, 1.35);
+</script>
