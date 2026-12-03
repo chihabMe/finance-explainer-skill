@@ -43,6 +43,10 @@ for s in sentences:
             acc = sum(plen[wi:wi + n])
             if abs(acc - glen) < abs(sum(plen[wi:wi + best]) - glen): best = n
         if gi_ == len(groups) - 1: best = len(spoken) - wi
+        best = min(best, len(spoken) - wi)
+        if best <= 0:                                       # more phoneme groups than words ("1999" is spoken as
+            if spans: spans[-1][1] = g[-1].end              # several words): fold the extra group into the last word
+            continue
         cut = np.cumsum([0] + plen[wi:wi + best]) / max(1, sum(plen[wi:wi + best]))
         for j in range(best):
             a_i = min(len(g) - 1, int(round(cut[j] * len(g)))); b_i = max(a_i, min(len(g) - 1, int(round(cut[j + 1] * len(g))) - 1))

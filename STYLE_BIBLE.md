@@ -28,7 +28,9 @@ median save rate 4.2%. All videos are 49–82 s (median 67 s), landscape, posted
 - **One continuous shot.** Cut detection found **zero hard cuts** in v1 and v3, and one flash cut in v2 at 3.1 s.
   Every scene change is a camera move (whip pan, push in, pull out or slide), an object that carries over into the next
   scene, or a morph or dissolve.
-- **No captions.** Text appears only as diagram labels and white "pill" callouts on key phrases.
+- ~~No captions.~~ **Changed 2026-12-03 (our analytics: 8.6 s average watch):** our videos now use big word-by-word
+  captions in the middle of the screen, plus the labels and pills. See `HOOKS_AND_RETENTION.md` §0. (The reference
+  channel uses none; that was measured from them, not from us.)
 - The voice starts at **0.00 s** and ends at the **last frame**. No intro, no outro, no logo, no call to action.
 
 ## 2. Color and light (sampled from full-res frames)
@@ -94,6 +96,7 @@ median save rate 4.2%. All videos are 49–82 s (median 67 s), landscape, posted
   **word**, not the sentence.
 
 ## 6. The hook (first 3 s)
+- **Our hooks are always "poor man vs rich man"** and the first 3 s change picture on every phrase (`HOOKS_AND_RETENTION.md` §0, rules 1 and 4). The notes below describe the reference channel.
 - **Frame 0 is already moving, mid-action, and already shows the answer to the hook as a picture.**
   - v1: an A+ student stuck on `FAILS: 0` next to a glowing hero climbing stairs made of F cards; `$0 → $918K`
     counting fast; the pill swaps `FAILS THE MOST` → `MAKES THE MOST MONEY`.
@@ -127,6 +130,8 @@ median save rate 4.2%. All videos are 49–82 s (median 67 s), landscape, posted
   timestamped lists are in `shotlogs/`.
 
 ## 8. Script shape (all 3 follow it)
+Hook scoring, a hook bank and the retention timing (open loops, re-hooks, swipe test) are in `HOOKS_AND_RETENTION.md`.
+
 | Beat | Time | Job | v1 example |
 |---|---|---|---|
 | 1. Paradox hook | 0–3.5 s | A claim that sounds wrong; no question, no "how" | "Student who fails the most will end up making the most money." |

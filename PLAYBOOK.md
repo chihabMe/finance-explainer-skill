@@ -103,10 +103,13 @@ powershell -ExecutionPolicy Bypass -File "$HOME\.claude\skills\finance-explainer
 ```
 - Use absolute paths and a short output name. The script fails if a frame was not drawn on the NVIDIA card.
 - Expect about 6 min for 69 s of 16:9 and about 20 min for 9:16.
+- Check the output is Full HD vertical (1080×1920, 60 fps) with ffprobe before sending.
 - Never use plain `npx hyperframes render`: it lands on the AMD iGPU or software rendering.
 
-## 8. The vertical cut (9:16, 1080×1920)
-Make the 16:9 version first and get it approved. Then:
+## 8. Vertical 9:16 (1080×1920): the only delivered format
+Every video is delivered as one 9:16 Full HD file (1080×1920, 60 fps), nothing else unless the user asks. For a new
+video, copy `episodes/ep02-hardest-worker/video_v/` (already set to 1080×1920) and lay every scene out with the rules in
+step 3 from the start. To turn an existing 16:9 build into 9:16:
 1. Copy `video/` to `video_v/` without `renders/`, `node_modules/` or `.hyperframes/`. Set `"id"` in `meta.json` to
    something new.
 2. In `src/scenes.json` add `"format": {"w": 1080, "h": 1920, "ts": 1.45}`.
@@ -128,4 +131,4 @@ Make the 16:9 version first and get it approved. Then:
      buttons, and the right ~15% under its buttons.
    - Hide decoration that no longer fits; ep02 hid the kitchen's heat lamps.
 4. Edit the vertical scene files directly from then on. Don't re-run the converter on an edited copy.
-5. Check, take snapshots of every scene, then render, normalize and send both versions.
+5. Check, take snapshots of every scene, then render, normalize and send the 9:16 file.
